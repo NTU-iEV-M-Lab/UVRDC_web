@@ -26,6 +26,8 @@ npm run preview
 
 Search Console採HTML檔案驗證，指定檔案位於public/google2d29a02616a73239.html，發布後可由網站根目錄直接讀取。content/site-verification.json列出允許的驗證檔，建置會核對內容並拒絕未選定HTML。請持續保留此檔以維持驗證有效。
 
+各語言頁面的og:site_name採中心正式名稱。Google搜尋結果的網站名稱由Google自動決定，且目前只支援網域或子網域層級，無法為/UVRDC_web/子目錄獨立指定網站名稱。此設定提供名稱提示，不保證搜尋結果會採用；若中心改用專屬網域或子網域，應再依Google官方網站名稱指引設定根首頁。
+
 ## 內容維護
 
 繁中公開內容在 content/catalog.ts，素材清單在 content/media.json。英文中心與活動翻譯在 content/en，介面字串在 content/en/messages.json。相關連結在 content/related-links.ts。新增活動時提供唯一slug、日期、角色、來源識別、完整正文及英文翻譯，並通過建置檢查。

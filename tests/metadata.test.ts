@@ -18,6 +18,7 @@ test('所有正式頁的 canonical、分享圖片與描述依同一網站根網�
    const image=route.kind==='event'?catalog.events.find(e=>e.slug===route.slug)?.image:'assets/event-forum-2024-main.webp';
    assert.equal($('meta[property="og:image"]').attr('content'),image?site+'/'+image:undefined);
    assert.equal($('meta[name=description]').attr('content'),route.description);
+   assert.equal($('meta[property="og:site_name"]').attr('content'),catalog.institution.name);
    assert.equal($('meta[name=robots]').attr('content'),'index,follow');
   }
  }

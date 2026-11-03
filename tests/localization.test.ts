@@ -62,5 +62,6 @@ test('正式雙語metadata有各自canonical、互指hreflang與正確locale',()
   assert.equal($('link[rel=canonical]').attr('href'),site+route.path);
   for(const locale of ['zh-Hant','en'] as const)assert.equal($(`link[hreflang="${locale}"]`).attr('href'),site+languagePath(route.path,locale));
   assert.equal($('meta[property="og:locale"]').attr('content'),route.locale==='en'?'en_US':'zh_TW');
+  assert.equal($('meta[property="og:site_name"]').attr('content'),(route.locale==='en'?en:zh).institution.name);
  }
 });
