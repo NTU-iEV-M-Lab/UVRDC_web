@@ -1,7 +1,7 @@
 import type {SiteData} from './types';
 // 公開內容快照；完整來源對照與原始編輯資料留於本機。
 export const catalog:SiteData = {
-  "asOf": "2026-10-28",
+  "asOf": "2026-11-03",
   "institution": {
     "name": "國立臺灣大學無人載具研發設計中心",
     "shortName": "臺大無人載具研發設計中心",
@@ -233,6 +233,12 @@ export const catalog:SiteData = {
       "title": "公開內容依據 S20",
       "version": "2026-10-27",
       "accessedAt": "2026-10-27"
+    },
+    {
+      "id": "S38",
+      "title": "公開內容依據 S38",
+      "version": "2026-11-03",
+      "accessedAt": "2026-11-03"
     },
     {
       "id": "S37",
@@ -555,10 +561,11 @@ export const catalog:SiteData = {
       "title": "臺美無人機與先進空中運輸圓桌會議",
       "summary": "與 SelectFlorida 及佛州代表團交流 UAV／AAM 生態系、測試部署、基礎設施及產學合作方向。",
       "publicationState": "published",
-      "updatedAt": "2026-10-27",
+      "updatedAt": "2026-11-03",
       "sourceIds": [
         "S10",
-        "S11"
+        "S11",
+        "S38"
       ],
       "category": "活動交流",
       "international": true,
@@ -576,7 +583,13 @@ export const catalog:SiteData = {
         "研究合作、商業化與產業連結",
         "國防應用、先進技術與供應鏈韌性"
       ],
-      "gallery": [],
+      "image": "assets/event-uav-aam-2026-group.webp",
+      "gallery": [
+        "assets/event-uav-aam-2026-discussion.webp",
+        "assets/event-uav-aam-2026-exchange.webp",
+        "assets/event-uav-aam-2026-networking.webp",
+        "assets/event-uav-aam-2026-presentation.webp"
+      ],
       "sections": [
         {
           "title": "佛州與臺灣無人機及先進空中運輸交流",
@@ -1579,6 +1592,51 @@ export const catalog:SiteData = {
       "width": 812,
       "height": 426,
       "kind": "concept"
+    },
+    {
+      "file": "assets/event-uav-aam-2026-group.webp",
+      "sourceId": "S38",
+      "caption": "2026 年 9 月 3 日臺美無人機與先進空中運輸圓桌會議與會者合影。",
+      "alt": "圓桌會議與會者於臺大會場合影，後方投影顯示 SelectFlorida 標誌。",
+      "width": 1477,
+      "height": 1108,
+      "kind": "photo"
+    },
+    {
+      "file": "assets/event-uav-aam-2026-discussion.webp",
+      "sourceId": "S38",
+      "caption": "圓桌會議討論現場。",
+      "alt": "與會代表圍坐於會議桌旁，聆聽現場發言並進行討論。",
+      "width": 1477,
+      "height": 1108,
+      "kind": "photo"
+    },
+    {
+      "file": "assets/event-uav-aam-2026-exchange.webp",
+      "sourceId": "S38",
+      "caption": "與會代表於會場交換意見。",
+      "alt": "與會代表於會議桌旁交談，現場設有名牌與簡報設備。",
+      "width": 1477,
+      "height": 1108,
+      "kind": "photo"
+    },
+    {
+      "file": "assets/event-uav-aam-2026-networking.webp",
+      "sourceId": "S38",
+      "caption": "臺美與會代表之個別交流。",
+      "alt": "兩位與會代表於座位旁交換意見。",
+      "width": 1477,
+      "height": 1108,
+      "kind": "photo"
+    },
+    {
+      "file": "assets/event-uav-aam-2026-presentation.webp",
+      "sourceId": "S38",
+      "caption": "先進空中運輸發展議題簡報與現場交流。",
+      "alt": "講者於會場前方簡報，投影呈現 AAM 航線構想，與會者面向螢幕聆聽。",
+      "width": 1350,
+      "height": 1800,
+      "kind": "photo"
     }
   ]
 };

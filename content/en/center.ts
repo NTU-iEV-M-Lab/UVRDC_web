@@ -141,6 +141,11 @@ export const englishCenter:CenterTranslation={
   }
 ],
  media:{
+  'assets/event-uav-aam-2026-group.webp':{caption:'Group photo at the Taiwan–U.S. UAV and Advanced Air Mobility Roundtable, September 3, 2026.',alt:'Roundtable participants pose at the NTU venue, with the SelectFlorida logo projected behind them.'},
+  'assets/event-uav-aam-2026-discussion.webp':{caption:'Discussion during the roundtable.',alt:'Delegates seated around conference tables listen to a participant speaking and exchange views.'},
+  'assets/event-uav-aam-2026-exchange.webp':{caption:'Participants exchange views at the venue.',alt:'Participants converse beside conference tables equipped with nameplates and presentation equipment.'},
+  'assets/event-uav-aam-2026-networking.webp':{caption:'Individual exchange between Taiwanese and U.S. participants.',alt:'Two participants exchange views beside their seats.'},
+  'assets/event-uav-aam-2026-presentation.webp':{caption:'Presentation and exchange on advanced air mobility development.',alt:'A speaker presents at the front of the room while participants view a projection showing proposed AAM routes.'},
   'assets/center-icon.png':{caption:'Center icon, refined from the user-provided artwork; the wordmark is rendered as HTML text.',alt:'Blue diamond Center icon with sensing arcs.'},
   'assets/platform-amr-concept.webp':{caption:'AMR model illustration | Laboratory introduction, 2024.',alt:'Rendered model of an autonomous mobile robot with a blue-and-white upper body and a wheeled mobile base.'},
   'assets/platform-autonomous-bus.webp':{caption:'Autonomous bus photograph | Laboratory introduction, 2024.',alt:'Photograph of a white autonomous bus with sensors mounted on the roof and front of the vehicle.'},

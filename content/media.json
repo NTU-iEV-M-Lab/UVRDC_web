@@ -169,5 +169,50 @@
     "width": 812,
     "height": 426,
     "kind": "concept"
+  },
+  {
+    "file": "assets/event-uav-aam-2026-group.webp",
+    "sourceId": "S38",
+    "caption": "2026 年 9 月 3 日臺美無人機與先進空中運輸圓桌會議與會者合影。",
+    "alt": "圓桌會議與會者於臺大會場合影，後方投影顯示 SelectFlorida 標誌。",
+    "width": 1477,
+    "height": 1108,
+    "kind": "photo"
+  },
+  {
+    "file": "assets/event-uav-aam-2026-discussion.webp",
+    "sourceId": "S38",
+    "caption": "圓桌會議討論現場。",
+    "alt": "與會代表圍坐於會議桌旁，聆聽現場發言並進行討論。",
+    "width": 1477,
+    "height": 1108,
+    "kind": "photo"
+  },
+  {
+    "file": "assets/event-uav-aam-2026-exchange.webp",
+    "sourceId": "S38",
+    "caption": "與會代表於會場交換意見。",
+    "alt": "與會代表於會議桌旁交談，現場設有名牌與簡報設備。",
+    "width": 1477,
+    "height": 1108,
+    "kind": "photo"
+  },
+  {
+    "file": "assets/event-uav-aam-2026-networking.webp",
+    "sourceId": "S38",
+    "caption": "臺美與會代表之個別交流。",
+    "alt": "兩位與會代表於座位旁交換意見。",
+    "width": 1477,
+    "height": 1108,
+    "kind": "photo"
+  },
+  {
+    "file": "assets/event-uav-aam-2026-presentation.webp",
+    "sourceId": "S38",
+    "caption": "先進空中運輸發展議題簡報與現場交流。",
+    "alt": "講者於會場前方簡報，投影呈現 AAM 航線構想，與會者面向螢幕聆聽。",
+    "width": 1350,
+    "height": 1800,
+    "kind": "photo"
   }
 ]
