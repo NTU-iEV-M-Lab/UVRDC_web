@@ -214,5 +214,23 @@
     "width": 1350,
     "height": 1800,
     "kind": "photo"
+  },
+  {
+    "file": "assets/event-ubc-2026-group.webp",
+    "sourceId": "S47",
+    "kind": "photo",
+    "caption": "臺大工學院率團與 UBC 交流合影。照片來源：臺大工學院官方報導。",
+    "alt": "臺大與 UBC 交流代表於會場前方合影，背景投影顯示 NTU–UBC Collaboration Visit。",
+    "width": 1000,
+    "height": 667
+  },
+  {
+    "file": "assets/event-chang-2026-poster.webp",
+    "sourceId": "S49",
+    "kind": "figure",
+    "caption": "張福國教授「Structures That Feel」專題演講海報：2026 年 11 月 4 日 15:30，ME103 進學講堂。",
+    "alt": "臺大機械系專題演講海報，載有史丹佛大學張福國教授、Structures That Feel 題目、演講摘要、時間與地點。",
+    "width": 1262,
+    "height": 1785
   }
 ]

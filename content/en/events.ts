@@ -1,7 +1,9 @@
 import type {EventTranslation} from '../localization';
 import {additionalEnglishEvents} from './additional-events';
+import {currentEnglishEvents} from './current-events';
 
 export const englishEvents:Record<string,EventTranslation>={
+ ...currentEnglishEvents,
  ...additionalEnglishEvents,
   'university-of-guam-exchange-2026':{
   "title": "University of Guam Exchange Visit",

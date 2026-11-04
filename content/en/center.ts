@@ -1,8 +1,10 @@
 import type {CenterTranslation} from '../localization';
 import {englishAdvisory} from './advisory';
+import {englishTeam} from './team';
 
 export const englishCenter:CenterTranslation={
  advisoryMembers:englishAdvisory,
+ teamMembers:englishTeam,
  institution:{
   name:'Unmanned Vehicles Research and Development Center, NTU',
   shortName:'NTU Unmanned Vehicles R&D Center',
@@ -141,6 +143,8 @@ export const englishCenter:CenterTranslation={
   }
 ],
  media:{
+  'assets/event-ubc-2026-group.webp':{caption:'NTU delegation and UBC representatives. Photo: NTU College of Engineering’s official visit report.',alt:'NTU and UBC representatives pose at the venue, with “NTU–UBC Collaboration Visit” projected behind them.'},
+  'assets/event-chang-2026-poster.webp':{caption:'Poster for Professor Fu-Kuo Chang’s “Structures That Feel” seminar: November 4, 2026, 15:30, ME103 Lecture Hall.',alt:'NTU Mechanical Engineering seminar poster with Stanford Professor Fu-Kuo Chang, the title Structures That Feel, an abstract, time and venue.'},
   'assets/event-uav-aam-2026-group.webp':{caption:'Group photo at the Taiwan–U.S. UAV and Advanced Air Mobility Roundtable, September 3, 2026.',alt:'Roundtable participants pose at the NTU venue, with the SelectFlorida logo projected behind them.'},
   'assets/event-uav-aam-2026-discussion.webp':{caption:'Discussion during the roundtable.',alt:'Delegates seated around conference tables listen to a participant speaking and exchange views.'},
   'assets/event-uav-aam-2026-exchange.webp':{caption:'Participants exchange views at the venue.',alt:'Participants converse beside conference tables equipped with nameplates and presentation equipment.'},

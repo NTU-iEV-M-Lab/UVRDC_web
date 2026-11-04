@@ -1,7 +1,7 @@
 import type {SiteData} from './types';
 // 公開內容快照；完整來源對照與原始編輯資料留於本機。
 export const catalog:SiteData = {
-  "asOf": "2026-11-03",
+  "asOf": "2026-11-04",
   "institution": {
     "name": "國立臺灣大學無人載具研發設計中心",
     "shortName": "臺大無人載具研發設計中心",
@@ -163,6 +163,12 @@ export const catalog:SiteData = {
       "accessedAt": "2026-10-21"
     },
     {
+      "id": "S39",
+      "title": "公開內容依據 S39",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
       "id": "S36",
       "title": "公開內容依據 S36",
       "version": "2026-10-29",
@@ -299,9 +305,185 @@ export const catalog:SiteData = {
       "title": "公開內容依據 S26",
       "version": "2026-10-27",
       "accessedAt": "2026-10-27"
+    },
+    {
+      "id": "S40",
+      "title": "公開內容依據 S40",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S41",
+      "title": "公開內容依據 S41",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S42",
+      "title": "公開內容依據 S42",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S44",
+      "title": "公開內容依據 S44",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S45",
+      "title": "公開內容依據 S45",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S46",
+      "title": "公開內容依據 S46",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S47",
+      "title": "公開內容依據 S47",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S49",
+      "title": "公開內容依據 S49",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S50",
+      "title": "公開內容依據 S50",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S51",
+      "title": "公開內容依據 S51",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S52",
+      "title": "公開內容依據 S52",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
+    },
+    {
+      "id": "S53",
+      "title": "公開內容依據 S53",
+      "version": "2026-11-04",
+      "accessedAt": "2026-11-04"
     }
   ],
   "events": [
+    {
+      "kind": "event",
+      "slug": "rayvatek-uav-industry-visit-2026",
+      "title": "睿智科技無人機產業參訪（預定）",
+      "summary": "中心預定於 2026 年 11 月 5 日參訪睿智科技，進行無人機產業交流。",
+      "publicationState": "published",
+      "updatedAt": "2026-11-04",
+      "sourceIds": [
+        "S51"
+      ],
+      "category": "活動交流",
+      "international": true,
+      "date": "2026-11-05",
+      "endDate": "2026-11-05",
+      "venue": "睿智科技",
+      "organizers": "睿智科技（參訪對象）",
+      "format": "產業參訪",
+      "region": "國際產學交流",
+      "centerRole": "預定參與無人機產業參訪與交流。",
+      "participation": "visitor",
+      "recordType": "announcement",
+      "topics": [
+        "無人機產業交流"
+      ],
+      "gallery": [],
+      "sections": [
+        {
+          "title": "預定參訪行程",
+          "paragraphs": [
+            "中心預定於 2026 年 11 月 5 日參訪無人機公司睿智科技，透過產業參訪促進學研與產業交流。"
+          ]
+        }
+      ],
+      "agenda": [],
+      "resources": []
+    },
+    {
+      "kind": "event",
+      "slug": "fu-kuo-chang-structures-that-feel-2026",
+      "title": "史丹佛大學張福國教授專題演講：Structures That Feel",
+      "summary": "以具備「物理自覺」能力的智慧結構為主題，探討感測網路、結構健康監測與 fly-by-feel 技術在無人機及 eVTOL 的應用。",
+      "publicationState": "published",
+      "updatedAt": "2026-11-04",
+      "sourceIds": [
+        "S49",
+        "S50"
+      ],
+      "category": "活動交流",
+      "international": true,
+      "date": "2026-11-04",
+      "endDate": "2026-11-04",
+      "venue": "國立臺灣大學機械工程學系 ME103 進學講堂",
+      "organizers": "國立臺灣大學機械工程學系；講者：史丹佛大學航太系張福國教授。",
+      "format": "專題演講",
+      "region": "臺灣—美國",
+      "centerRole": "參與國際學術交流，連結智慧結構、感測診斷與無人載具研究議題。",
+      "participation": "visitor",
+      "topics": [
+        "多功能材料與智慧感測網路",
+        "結構健康監測（SHM）",
+        "Fly-by-feel 與自主飛行"
+      ],
+      "image": "assets/event-chang-2026-poster.webp",
+      "gallery": [],
+      "sections": [
+        {
+          "title": "讓結構感知自身狀態",
+          "paragraphs": [
+            "史丹佛大學航太系張福國教授於 2026 年 11 月 4 日 15:30，於臺大機械系 ME103 進學講堂進行「Structures That Feel」專題演講。演講以生物神經系統為啟發，說明嵌入智慧感測網路的多功能材料，如何使航空結構與基礎設施感知自身狀態及健康情形。"
+          ]
+        },
+        {
+          "title": "結構健康監測與診斷",
+          "paragraphs": [
+            "結構健康監測（Structural Health Monitoring, SHM）透過分布式感測資訊，協助評估結構狀態、辨識損傷並支援維護決策。演講連結智慧感測診斷與多功能複合材料，探討提升操作安全、運作效率及降低停機時間的研究方向。"
+          ]
+        },
+        {
+          "title": "Fly-by-feel 與自主飛行",
+          "paragraphs": [
+            "Fly-by-feel 借鏡鳥類感知環境變化的方式，透過機翼等結構的分布式感測，使飛行器掌握氣動環境與自身反應。相關研究應用涵蓋無人航空載具（UAV）及電動垂直起降飛行器（eVTOL），強調感測資訊與自主操作之間的整合。"
+          ]
+        },
+        {
+          "title": "講者研究背景",
+          "paragraphs": [
+            "張福國教授任教於史丹佛大學航太系，研究領域包括多功能材料、智慧結構、結構健康監測及感測診斷，並為美國航太學會（AIAA）與美國機械工程師學會（ASME）會士。本次交流提供材料、結構、感測與控制等領域師生跨域討論的機會。"
+          ]
+        }
+      ],
+      "agenda": [
+        {
+          "time": "15:30",
+          "title": "Structures That Feel 專題演講",
+          "description": "張福國教授；ME103 進學講堂。"
+        }
+      ],
+      "resources": [
+        {
+          "label": "史丹佛大學張福國教授官方介紹",
+          "url": "https://profiles.stanford.edu/fu-kuo-chang"
+        }
+      ]
+    },
     {
       "kind": "event",
       "slug": "university-of-guam-exchange-2026",
@@ -751,6 +933,67 @@ export const catalog:SiteData = {
     },
     {
       "kind": "event",
+      "slug": "ntu-ubc-smart-port-exchange-2026",
+      "title": "工學院院長率團赴 UBC 與溫哥華港交流",
+      "summary": "江茂雄院長率中心及機械系團隊赴加拿大，交流數位雙生、智慧港埠與大型載具自主化，並考察港口作業場域。",
+      "publicationState": "published",
+      "updatedAt": "2026-11-04",
+      "sourceIds": [
+        "S47"
+      ],
+      "category": "活動交流",
+      "international": true,
+      "date": "2026-04",
+      "endDate": "2026-04",
+      "venue": "加拿大英屬哥倫比亞大學及溫哥華港",
+      "organizers": "臺大工學院、無人載具研發設計中心及機械工程學系團隊；交流對象包括 UBC 應用科學院及 Tony Yang 教授團隊。",
+      "format": "學研參訪",
+      "region": "臺灣—加拿大",
+      "centerRole": "隨工學院院長率領之團隊參與跨國研究交流及港埠場域考察。",
+      "participation": "visitor",
+      "topics": [
+        "智慧港埠與大型載具自主化",
+        "數位雙生與系統整合",
+        "國際學研合作與人才交流"
+      ],
+      "image": "assets/event-ubc-2026-group.webp",
+      "gallery": [],
+      "sections": [
+        {
+          "title": "跨國學研交流",
+          "paragraphs": [
+            "2026 年 4 月，臺大工學院院長江茂雄率中心與機械系團隊赴加拿大，與英屬哥倫比亞大學（UBC）進行學術交流。"
+          ]
+        },
+        {
+          "title": "數位雙生與載具自主化",
+          "paragraphs": [
+            "雙方就智慧結構、數位雙生及大型載具自主化交換研究經驗，並與 Tony Yang 教授團隊討論合作方向。"
+          ]
+        },
+        {
+          "title": "港埠場域考察",
+          "paragraphs": [
+            "團隊走訪溫哥華港及 Centerm 貨櫃碼頭，了解港埠作業流程、載具調度與場域安全需求。"
+          ]
+        },
+        {
+          "title": "計畫連結與後續合作",
+          "paragraphs": [
+            "此次交流銜接詹魁元教授主持的貨櫃場站數位雙生計畫，並研議學生交換、共同研究與場域驗證等合作方向。"
+          ]
+        }
+      ],
+      "agenda": [],
+      "resources": [
+        {
+          "label": "臺大工學院交流報導",
+          "url": "https://www.eng.ntu.edu.tw/TC/news_in.aspx?chk=f301fdc3-12d7-4c5f-827d-8a2c80bbf612&cid=81&id=6517&mid=9"
+        }
+      ]
+    },
+    {
+      "kind": "event",
       "slug": "taiwan-us-uas-supply-chain-workshop-2025",
       "title": "台美無人機供應鏈發展交流會議",
       "englishTitle": "U.S.-Taiwan UAS Supply Chain Development Workshop",
@@ -1163,6 +1406,39 @@ export const catalog:SiteData = {
   ],
   "advisoryMembers": [
     {
+      "id": "wu-tzong-lin",
+      "name": "吳宗霖",
+      "affiliation": "國立臺灣大學電機資訊學院院長",
+      "note": "當然委員兼召集人",
+      "appointment": "ex-officio",
+      "sourceIds": [
+        "S01",
+        "S39"
+      ]
+    },
+    {
+      "id": "chiang-mao-hsiung",
+      "name": "江茂雄",
+      "affiliation": "國立臺灣大學工學院院長",
+      "note": "當然委員兼共同召集人",
+      "appointment": "ex-officio",
+      "sourceIds": [
+        "S01",
+        "S39"
+      ]
+    },
+    {
+      "id": "lin-yu-pin",
+      "name": "林裕彬",
+      "affiliation": "國立臺灣大學生物資源暨農學院院長",
+      "note": "當然委員兼共同召集人",
+      "appointment": "ex-officio",
+      "sourceIds": [
+        "S01",
+        "S39"
+      ]
+    },
+    {
       "id": "lin-faa-jeng",
       "name": "林法正",
       "affiliation": "國家科學及技術委員會副主任委員",
@@ -1297,6 +1573,157 @@ export const catalog:SiteData = {
       "note": "115年新聘",
       "sourceIds": [
         "S32"
+      ]
+    }
+  ],
+  "teamMembers": [
+    {
+      "id": "liao-chun-hsiang",
+      "name": "廖浚翔",
+      "sourceIds": [
+        "S40"
+      ]
+    },
+    {
+      "id": "huang-jun-wei",
+      "name": "黃君偉",
+      "sourceIds": [
+        "S40"
+      ]
+    },
+    {
+      "id": "huang-yao-jun",
+      "name": "黃曜駿",
+      "role": "智慧載具與機電整合實驗室研究助理",
+      "sourceIds": [
+        "S40",
+        "S41"
+      ]
+    },
+    {
+      "id": "huang-chih-feng",
+      "name": "黃志峰",
+      "role": "智慧載具與機電整合實驗室研究助理",
+      "sourceIds": [
+        "S40",
+        "S41"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "lab-port-digital-twin",
+      "title": "貨櫃場站載具智動化與自主化之數位雙生跨平台協同研發計畫",
+      "summary": "由國立台灣大學與辰熙精密合作成立「建築與港口自動化載具研發子中心」，聚焦五類工業載具自主化。核心以數位雙生為基礎，涵蓋線控改裝、遠端操控、人機切換、多模態感知與跨平台調度。計畫並與加拿大英屬哥倫比亞大學（UBC）合作推動國際研發。",
+      "team": "lab",
+      "status": "completed",
+      "documentDate": "2026-05-28",
+      "investigator": "詹魁元",
+      "centerRole": "參與研究與國際學研交流",
+      "centerSourceId": "S47",
+      "sourceIds": [
+        "S42",
+        "S47"
+      ],
+      "url": "https://www.eng.ntu.edu.tw/TC/news_in.aspx?chk=f301fdc3-12d7-4c5f-827d-8a2c80bbf612&cid=81&id=6517&mid=9"
+    },
+    {
+      "id": "wu-rid-2025",
+      "title": "遙控無人機射頻識別規範與長程偵測及軟體安全晶片技術",
+      "summary": "研析 Remote ID 技術標準與國內規範調適方向，精進長程偵測之相位陣列天線及控制電路，並以可信任執行環境（TEE）探討無人機核心運算系統之安全晶片替代技術。期末報告記錄陣列天線設計調校及軟硬體原型實作成果。",
+      "team": "ruey-bee-wu",
+      "status": "completed",
+      "documentDate": "2025-03-10",
+      "investigator": "吳瑞北",
+      "centerRole": "期末報告署名研究單位",
+      "centerSourceId": "S46",
+      "sourceIds": [
+        "S46"
+      ],
+      "url": "https://www.cadf.org.tw/sites/default/files/CADF-RID研究案(III)-PMO-_期末報告書面.pdf"
+    },
+    {
+      "id": "wu-rid-2023",
+      "title": "遙控無人機射頻識別法規制定與長程偵測技術",
+      "summary": "研究射頻識別規範草案、運作與管理機制之資訊安全架構，以及地面端長程偵測技術。期末報告記錄空中發射端、地面接收端與手機端的識別訊息收發、簽章驗證及相位陣列天線設計工作。",
+      "team": "ruey-bee-wu",
+      "status": "completed",
+      "startDate": "2022-10-01",
+      "endDate": "2023-07-31",
+      "documentDate": "2023-07-31",
+      "investigator": "吳瑞北",
+      "centerRole": "期末報告署名研究單位",
+      "centerSourceId": "S45",
+      "sourceIds": [
+        "S45",
+        "S52"
+      ],
+      "url": "https://www.cadf.org.tw/sites/default/files/航發會RID研究計畫期末報告摘要.pdf"
+    },
+    {
+      "id": "wu-rid-2022",
+      "title": "遙控無人機射頻識別技術及法規制定研究案",
+      "summary": "研析歐美遙控無人機射頻識別法規與技術要求，整理國內規範建議，並探討射頻識別訊息、廣播接收及驗證方法，作為後續無人機識別制度與相關技術研究之基礎。",
+      "team": "ruey-bee-wu",
+      "status": "completed",
+      "startDate": "2021-07-01",
+      "endDate": "2022-06-30",
+      "documentDate": "2022-07-13",
+      "investigator": "吳瑞北",
+      "centerRole": "期末報告署名研究單位",
+      "centerSourceId": "S44",
+      "sourceIds": [
+        "S44",
+        "S52"
+      ],
+      "url": "https://www.cadf.org.tw/sites/default/files/CADF-民航局RID研究案-期末報告節錄.pdf"
+    },
+    {
+      "id": "wu-uwb-2021",
+      "title": "無人機高精度 UWB 定位與強健定位控制及其民生應用（1/3）",
+      "summary": "以超寬頻（UWB）精準定位與強健定位控制為核心，研究無人機在 GPS 不足及不規則強風環境下之定位與控制方法，並連結橋梁巡檢、智慧農業及室內群機展演等應用需求。",
+      "team": "ruey-bee-wu",
+      "status": "completed",
+      "startDate": "2021-08-01",
+      "endDate": "2022-07-31",
+      "investigator": "吳瑞北",
+      "centerRole": "中心評鑑報告所列執行計畫",
+      "centerSourceId": "S52",
+      "sourceIds": [
+        "S52",
+        "S53"
+      ]
+    },
+    {
+      "id": "wu-uwb-2022",
+      "title": "無人機高精度 UWB 定位與強健定位控制及其民生應用（2/3）",
+      "summary": "延續 UWB 定位與強健控制之整合研究，結合跨院研究能量，探討無人機於橋梁巡檢、智慧農業及室內群機展演等民生情境的應用方式。此項為中心資料明列之第二年度計畫。",
+      "team": "ruey-bee-wu",
+      "status": "historical",
+      "startDate": "2022-08-01",
+      "endDate": "2023-07-31",
+      "investigator": "吳瑞北",
+      "centerRole": "中心評鑑報告所列執行計畫",
+      "centerSourceId": "S52",
+      "sourceIds": [
+        "S52",
+        "S53"
+      ]
+    },
+    {
+      "id": "wu-uav-bridge-inspection",
+      "title": "UAV 智慧橋檢技術開發與整合示範計畫",
+      "summary": "發展無人機自動化巡檢技術，以改善橋梁人工巡檢方法，並整合定位、影像及載具操作等技術需求。中心業務報告將橋梁場域列為整合示範方向，連結研究驗證與實務應用。",
+      "team": "ruey-bee-wu",
+      "status": "historical",
+      "startDate": "2022-06-01",
+      "endDate": "2023-02-28",
+      "investigator": "吳瑞北",
+      "centerRole": "中心評鑑及成果報告所列執行計畫",
+      "centerSourceId": "S52",
+      "sourceIds": [
+        "S52",
+        "S53"
       ]
     }
   ],
@@ -1637,6 +2064,24 @@ export const catalog:SiteData = {
       "width": 1350,
       "height": 1800,
       "kind": "photo"
+    },
+    {
+      "file": "assets/event-ubc-2026-group.webp",
+      "sourceId": "S47",
+      "caption": "臺大工學院率團與 UBC 交流合影。照片來源：臺大工學院官方報導。",
+      "alt": "臺大與 UBC 交流代表於會場前方合影，背景投影顯示 NTU–UBC Collaboration Visit。",
+      "width": 1000,
+      "height": 667,
+      "kind": "photo"
+    },
+    {
+      "file": "assets/event-chang-2026-poster.webp",
+      "sourceId": "S49",
+      "caption": "張福國教授「Structures That Feel」專題演講海報：2026 年 11 月 4 日 15:30，ME103 進學講堂。",
+      "alt": "臺大機械系專題演講海報，載有史丹佛大學張福國教授、Structures That Feel 題目、演講摘要、時間與地點。",
+      "width": 1262,
+      "height": 1785,
+      "kind": "figure"
     }
   ]
 };

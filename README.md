@@ -1,6 +1,6 @@
 # 國立臺灣大學無人載具研發設計中心
 
-繁體中文與英文靜態網站，採 React、TypeScript、Vite、Tailwind CSS、Radix UI 與 Lucide。包含中心介紹、組織人員、設備平台、人才培育、產學合作及八篇交流紀錄，共34個內容頁與兩個404頁。
+繁體中文與英文靜態網站，採 React、TypeScript、Vite、Tailwind CSS、Radix UI 與 Lucide。包含中心介紹、組織人員、設備平台、人才培育、產學合作、7項明確掛名中心的研究計畫及11篇交流紀錄，共42個內容頁與兩個404頁。
 
 ## 開發與驗證
 
@@ -31,6 +31,12 @@ Search Console採HTML檔案驗證，指定檔案位於public/google2d29a02616a73
 ## 內容維護
 
 繁中公開內容在 content/catalog.ts，素材清單在 content/media.json。英文中心與活動翻譯在 content/en，介面字串在 content/en/messages.json。相關連結在 content/related-links.ts。新增活動時提供唯一slug、日期、角色、來源識別、完整正文及英文翻譯，並通過建置檢查。
+
+研究計畫位於 /collaboration/projects/，每項必須提供中心角色 centerRole 及對應掛名依據 centerSourceId；教授或實驗室主持的其他計畫不會自動視為中心計畫。英文計畫內容位於 content/en/projects.ts。報告日期與執行期間分欄維護，原始評鑑及行政資料不隨站發布。
+
+諮詢委員以 appointment: ex-officio 識別當然委員，分列三院院長及其召集人職務。中心成員支援照片與簡要學經歷；目前四位成員先列已確認姓名及身分，照片、學經歷及偏好的英文姓名待中心提供後補入，不推測填寫。
+
+僅知月份的活動可使用 YYYY-MM，畫面及時間標記保留月份精度；recordType: announcement 用於行程預告，保持預告標示並排除於已完成活動統計，待成行與內容確認後再更新。
 
 本儲存庫只收錄選定的公開內容與素材。原始簡報、名冊、私人聯繫資料、來源檔案位置及內部編輯紀錄不收錄；來源識別與完整編輯依據由維護者另行保存。
 

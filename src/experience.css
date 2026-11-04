@@ -546,6 +546,10 @@ html:lang(en) .intro-facts strong{display:flex;align-items:baseline;gap:8px;flex
 .advisory-content[data-state=closed]{display:none}
 .advisory-trigger[data-state=open]>svg,.advisory-native[open] summary svg{transform:rotate(180deg)}
 .roster-help{font-size:var(--text-meta);line-height:1.8;color:#536b80;margin:-20px 0 24px}
+.advisory-ex-officio{margin:0 0 40px}
+.advisory-ex-officio>h3{font-size:1.35rem;color:var(--navy);margin:0 0 14px}
+.advisory-ex-officio>.roster-help{margin:0 0 20px}
+@media(min-width:900px){.advisory-ex-officio .advisory-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1000px){.about-entry-grid{grid-template-columns:1fr}.primary-nav-list{gap:20px}}
 @media(max-width:600px){
  .about-page .section{padding:42px 0}
@@ -635,3 +639,14 @@ html:lang(en) .hero-heading-break{display:none}
  .impact-story{padding:25px 22px}.impact-story h3{font-size:1.5rem}.impact-story>p{font-size:var(--text-body)}
  .impact-evidence-link{gap:12px}.center-impact{scroll-margin-top:130px}
 }
+
+/* Research project records and member profiles. */
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.team-member{min-width:0;padding:28px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px}
+.team-member h3{font-size:1.5rem;color:var(--navy);margin:0 0 12px}.team-role,.team-bio p{font-size:var(--text-body);line-height:1.9;color:#4d6275}.team-role{margin:0}
+.team-member.has-portrait{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px}.team-portrait img{width:100%;height:auto;object-fit:contain;border-radius:8px}.team-bio{margin-top:22px}.team-bio h4{font-size:1.125rem;color:var(--navy);margin:0 0 10px}
+.project-entry{padding-top:32px}.project-navigation{display:flex;flex-wrap:wrap;gap:20px;padding-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line)}.project-navigation a{display:inline-flex;align-items:center;gap:8px;font-size:1.125rem;line-height:1.8;color:var(--blue)}
+.project-scope{max-width:900px;font-size:var(--text-body);line-height:1.9;color:#4d6275;margin:0 0 56px}.project-group{scroll-margin-top:160px;margin-bottom:64px}.project-group:last-child{margin-bottom:0}
+.project-list{display:grid;gap:18px}.project-card{border:1px solid var(--line);border-radius:12px;background:#f6f9fc;overflow:hidden}.project-card>summary{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:26px;cursor:pointer;list-style:none}.project-card>summary::-webkit-details-marker{display:none}.project-card>summary>svg{flex-shrink:0;margin-top:8px;transition:transform .2s}.project-card[open]>summary>svg{transform:rotate(180deg)}.project-card>summary:focus-visible{outline:3px solid #1486cf;outline-offset:-4px}
+.project-card h3{font-size:1.4rem;line-height:1.65;color:var(--navy);margin:10px 0;overflow-wrap:anywhere}.project-status,.project-date{font-size:var(--text-meta);line-height:1.8;color:#526b80}.project-status{color:#095f94;font-weight:600}.project-content{padding:0 26px 28px}.project-content dl{display:grid;gap:12px;margin:0 0 24px}.project-content dt{font-size:var(--text-meta);line-height:1.8;color:#526b80}.project-content dd{font-size:var(--text-body);line-height:1.8;margin:0;color:var(--navy)}.project-content>p{font-size:var(--text-body);line-height:1.95;color:#4d6275}.project-content .text-link{margin-top:16px}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr}.team-member{padding:24px}.team-member.has-portrait{grid-template-columns:1fr}.team-portrait{max-width:200px}.project-card>summary{padding:22px}.project-content{padding:0 22px 24px}.project-card h3{font-size:1.25rem}.project-navigation{gap:12px 20px}.project-navigation a{font-size:1rem}}

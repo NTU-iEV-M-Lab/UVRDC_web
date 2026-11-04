@@ -12,6 +12,7 @@ import { translate, countLabel } from './lib/i18n';
 import { contentPath, languagePath, localeFromPath } from './lib/locale';
 import { navigation, resolveRoute } from './lib/routes';
 import { withBase } from './lib/paths';
+import {eventHasEnded} from './lib/event-dates';
 import { Button } from './components/ui/button';
 import { useReveal } from './lib/use-reveal';
 import { centerActionGroups, summarizeCenterAction, participationLabels } from './lib/center-action';
@@ -107,7 +108,7 @@ function TopicGraphic({ item }: {
 function displayDate(date: string) { return date.replaceAll('-', '.'); }
 function EventStatus({ item }: {
     item: News;
-}) { const { t, data, locale } = useSite(); const [today, setToday] = useState(data.asOf); useEffect(() => { setToday(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())); }, []); return <span className="status">{item.endDate < today ? t(item.recordType === 'program' ? "歷史議程" : "活動回顧") : t("活動資訊")}</span>; }
+}) { const { t, data, locale } = useSite(); const [today, setToday] = useState(data.asOf); useEffect(() => { setToday(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())); }, []); return <span className="status">{item.recordType==='announcement'?t("活動預告"):eventHasEnded(item.endDate,today)?t(item.recordType==='program'?"歷史議程":"活動回顧"):t("活動資訊")}</span>; }
 function NewsRow({ item }: {
     item: News;
 }) { const { t, data, locale } = useSite(); return <article className="news-row"><time dateTime={item.date}>{displayDate(item.date)}</time><Link to={`/news/${item.slug}/`}><div className="news-row-meta"><span>{item.category}</span><EventStatus item={item}/></div><h3>{item.title}</h3><p>{item.summary}</p></Link><Link to={`/news/${item.slug}/`} className="round-link" aria-label={t("閱讀{0}", item.title)}><ArrowUpRight size={22}/></Link></article>; }
@@ -195,8 +196,29 @@ function People() {
    <a className="text-link" href={t("https://eecs.ntu.edu.tw/uploads/archive_file_multiple/file/5e5609791d41c8661400000b/無人載具研發設計中心設置辦法-3059次行政會議通過.pdf")} target="_blank" rel="noreferrer">{t("中心設置辦法")}<ArrowUpRight size={16}/></a>
   </div>
  </div></section>
+ <TeamRoster/>
  <CommitteeRoster/>
 </AboutFrame>;
+}
+function TeamRoster(){
+ const {t,data,locale}=useSite();
+ return <section className="section soft-section" id="center-members"><div className="container"><SectionTitle label="CENTER MEMBERS" title={t("中心成員")}/><div className="team-grid">{data.teamMembers.map(member=><article className={`team-member${member.image?' has-portrait':''}`} key={member.id} data-team-member={member.id}>
+  {member.image&&<div className="team-portrait"><Media file={member.image}/></div>}
+  <div><h3><span data-person-name lang={locale==='en'&&/\p{Script=Han}/u.test(member.name)?'zh-Hant':undefined}>{member.name}</span></h3>{member.role&&<p className="team-role">{member.role}</p>}
+   {member.education?.length?<div className="team-bio"><h4>{t("學歷")}</h4>{member.education.map(text=><p key={text}>{text}</p>)}</div>:null}
+   {member.experience?.length?<div className="team-bio"><h4>{t("經歷")}</h4>{member.experience.map(text=><p key={text}>{text}</p>)}</div>:null}
+   {member.interests?.length?<div className="team-bio"><h4>{t("研究專長")}</h4><div className="tags">{member.interests.map(text=><span key={text}>{text}</span>)}</div></div>:null}
+  </div>
+ </article>)}</div></div></section>;
+}
+function Projects(){
+ const {t,data}=useSite();
+ return <><PageIntro label="RESEARCH PROJECTS" title={t("研究計畫")} description={t("彙整中心參與之研究合作與歷年計畫，呈現主持人、研究內容及中心角色。") } section="/collaboration/"/>
+  <nav className="project-navigation container" aria-label={t("研究計畫導覽")}><Link to="/collaboration/">{t("產學合作")}<ArrowUpRight size={16}/></Link><a href="#collaborative-projects">{t("研究合作計畫")}</a><a href="#wu-projects">{t("吳瑞北教授主持計畫")}</a></nav>
+  <section className="section"><div className="container"><p className="project-scope">{t("本頁收錄計畫文件或官方資料明列中心之計畫。文件日期為報告或官方資料所載日期；執行期間僅於來源明載時列示。")}</p>
+  {(['lab','ruey-bee-wu'] as const).map(team=><section className="project-group" id={team==='lab'?'collaborative-projects':'wu-projects'} key={team}><SectionTitle label={team==='lab'?'COLLABORATIVE RESEARCH':'RESEARCH LED BY RUEY-BEE WU'} title={t(team==='lab'?'研究合作計畫':'吳瑞北教授主持計畫')}/><div className="project-list">{data.projects.filter(p=>p.team===team).sort((a,b)=>(b.documentDate||b.startDate||'').localeCompare(a.documentDate||a.startDate||'')).map(project=><details className="project-card" key={project.id} data-project={project.id} open={team==='lab'}><summary><div><span className="project-status">{t(project.status==='ongoing'?'執行中':project.status==='completed'?'已完成':'歷年紀錄')}</span><h3>{project.title}</h3>{project.documentDate&&<span className="project-date">{t("文件日期")}：<time dateTime={project.documentDate}>{displayDate(project.documentDate)}</time></span>}</div><ChevronDown size={20}/></summary><div className="project-content"><dl>{project.investigator&&<div><dt>{t("計畫主持人")}</dt><dd>{project.investigator}</dd></div>}<div><dt>{t("中心角色")}</dt><dd>{project.centerRole}</dd></div>{project.startDate&&<div><dt>{t("執行期間")}</dt><dd>{displayDate(project.startDate)}{project.endDate&&` — ${displayDate(project.endDate)}`}</dd></div>}</dl>{project.summary&&<p>{project.summary}</p>}{project.url&&<a className="text-link" href={project.url} target="_blank" rel="noreferrer">{t("公開計畫資料")}<ArrowUpRight size={16}/></a>}</div></details>)}</div></section>)}
+  </div></section><CollaborationBand/>
+ </>;
 }
 function Facilities() {
  const {t,data}=useSite();
@@ -241,7 +263,8 @@ function CommitteeRoster() {
  const {t,data}=useSite();
  const [enhanced,setEnhanced]=useState(false);
  useEffect(()=>setEnhanced(true),[]);
- const listed=data.advisoryMembers.filter(member=>!member.termEnd||member.termEnd>=data.asOf);
+ const exOfficio=data.advisoryMembers.filter(member=>member.appointment==='ex-officio'&&(!member.termEnd||member.termEnd>=data.asOf));
+ const listed=data.advisoryMembers.filter(member=>member.appointment!=='ex-officio'&&(!member.termEnd||member.termEnd>=data.asOf));
  const former=data.advisoryMembers.filter(member=>member.termEnd&&member.termEnd<data.asOf);
  const details=(member:typeof listed[number])=><><p>{member.affiliation}</p>{member.note&&<span className="advisory-note">{member.note}</span>}{member.termEnd&&<span className="advisory-note">{t("任期至 {0}",member.termEnd)}</span>}</>;
  const cards=(members:typeof listed)=>{
@@ -249,7 +272,8 @@ function CommitteeRoster() {
   return <Accordion.Root type="multiple" asChild><ul className="advisory-list">{members.map(member=><Accordion.Item value={member.id} key={member.id} asChild><li data-member={member.id}><Accordion.Header asChild><h3><Accordion.Trigger className="advisory-trigger">{member.name}<ChevronDown size={18} aria-hidden="true"/></Accordion.Trigger></h3></Accordion.Header><Accordion.Content className="advisory-content" forceMount>{details(member)}</Accordion.Content></li></Accordion.Item>)}</ul></Accordion.Root>;
  };
  return <section className="section" id="advisory-committee"><div className="container">
-  <SectionTitle label="ADVISORY COMMITTEE" title={t("諮詢委員")}>{t("諮詢委員為中心發展方針、工作規劃與業務推動提供專業建議。以下依115年名冊呈現，職稱與所屬單位沿用名冊記載。")}</SectionTitle>
+  <SectionTitle label="ADVISORY COMMITTEE" title={t("諮詢委員")}>{t("諮詢委員會負責中心發展方針、工作規劃與業務監督。三院院長依設置辦法擔任當然委員；其餘委員之職稱與所屬單位依115年名冊列示。")}</SectionTitle>
+  {exOfficio.length>0&&<div className="advisory-ex-officio"><h3>{t("當然委員")}</h3><p className="roster-help">{t("電機資訊學院院長擔任召集人，工學院及生物資源暨農學院院長擔任共同召集人。")}</p>{cards(exOfficio)}</div>}
   <p className="roster-help">{t("點選姓名查看名冊所列單位與職稱。")}</p>
   <div className="advisory-current">{cards(listed)}</div>
   <details className="advisory-former"><summary>{t("任期已屆委員紀錄（{0} 位）",former.length)}</summary>{cards(former)}</details>
@@ -304,6 +328,7 @@ function Collaboration() {
   [t("驗證與回饋"),t("依約定的情境與指標檢視測試資料，整理達成情形、限制與改善方向，作為後續合作是否延伸的依據。")],
  ];
  return <><PageIntro label="INDUSTRY & ACADEMIC COLLABORATION" title={t("產學研合作")} description={t("從應用情境、現有系統與驗證需求切入，討論共同研究、工程整合及人才交流的合作方向。")}/>
+  <div className="container reading-actions project-entry"><Button asChild><Link to="/collaboration/projects/">{t("研究計畫")}<ArrowUpRight size={18}/></Link></Button></div>
   <section className="section"><div className="container">
    <div className="collaboration-overview prose"><h2>{t("合作範圍與技術評估")}</h2><p>{t("合作評估涵蓋載具本體、感測與控制、通訊介面及任務流程之整合需求。依應用情境、既有系統架構與測試資料，分析技術瓶頸、研究方法及驗證條件，並研議工作範圍、分工及階段成果。")}</p></div>
    <div className="collaboration-list">{data.collaborations.map((item,i)=><article key={item.title}><span className="large-index">0{i+1}</span><div><h2>{item.title}</h2><p>{item.text}</p><div className="tags">{item.areas.map(area=><span key={area}>{area}</span>)}</div></div><Link to="/contact/#inquiry" className="round-link" aria-label={t("洽詢{0}",item.title)}><ArrowUpRight/></Link></article>)}</div>
@@ -384,7 +409,7 @@ export function App({ base = '/', path = '/' }: {
     else if (route.kind === 'not-found')
         page = <NotFound />;
     else
-        page = ({ '/': <Home />, '/about/': <About />, '/about/people/': <People />, '/about/facilities/': <Facilities />, '/education/': <Education />, '/collaboration/': <Collaboration />, '/international/': <International />, '/news/': <NewsPage />, '/contact/': <Contact /> } as Record<string, ReactNode>)[pagePath];
+        page = ({ '/': <Home />, '/about/': <About />, '/about/people/': <People />, '/about/facilities/': <Facilities />, '/education/': <Education />, '/collaboration/': <Collaboration />, '/collaboration/projects/':<Projects/>, '/international/': <International />, '/news/': <NewsPage />, '/contact/': <Contact /> } as Record<string, ReactNode>)[pagePath];
     return <SiteContext.Provider value={{ base, path: pagePath, locale, data, t }}><Header /><main id="main" tabIndex={-1}>{page}</main><Footer /></SiteContext.Provider>;
 }
 

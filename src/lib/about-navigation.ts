@@ -4,7 +4,7 @@ export const aboutNavigation = [
  {path:'/about/facilities/',label:'設備與平台',description:'載具平台、研究基礎與 AVL 設備',icon:'facilities'},
 ] as const;
 
-const peopleAnchors=new Set(['#director','#organization','#advisory-committee']);
+const peopleAnchors=new Set(['#director','#organization','#advisory-committee','#center-members']);
 const facilityAnchors=new Set(['#research-foundation','#vehicle-platforms','#equipment-avl']);
 export function aboutAnchorTarget(hash:string){
  if(peopleAnchors.has(hash))return '/about/people/'+hash;

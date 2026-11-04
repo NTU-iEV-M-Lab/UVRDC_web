@@ -2,6 +2,7 @@ import type {SiteData,News} from '../content/types';
 import type {CenterTranslation,EventTranslation} from '../content/localization';
 import {englishCenter} from '../content/en/center';
 import {englishEvents} from '../content/en/events';
+import {englishProjects} from '../content/en/projects';
 import {translate} from '../src/lib/i18n';
 import {projectContent} from './content';
 function sameLength(a:unknown[],b:unknown[]|undefined,label:string){if(!b||a.length!==b.length)throw new Error(`English translation structure mismatch: ${label}`);}
@@ -21,6 +22,14 @@ export function localizeEnglish(zh:SiteData,center:CenterTranslation=englishCent
   };
  });
  const media=zh.media.map(item=>{const en=center.media[item.file];if(!en)throw new Error(`Missing English media translation: ${item.file}`);return {...item,...en};});
+ const teamMembers=zh.teamMembers.map(member=>{
+  const en=center.teamMembers[member.id];if(!en)throw new Error(`Missing English team member: ${member.id}`);
+  if(member.role&&!en.role)throw new Error(`Missing English team role: ${member.id}`);
+  for(const field of ['education','experience','interests'] as const)if(member[field])sameLength(member[field]!,en[field],`team ${member.id} ${field}`);
+  englishText(en,`team ${member.id}`);
+  return {...member,name:member.englishName||member.name,role:en.role,education:en.education,experience:en.experience,interests:en.interests};
+ });
+ const projects=zh.projects.map(project=>{const en=englishProjects[project.id];if(!en)throw new Error(`Missing English project: ${project.id}`);englishText(en,`project ${project.id}`);if(project.summary&&!en.summary)throw new Error(`Missing English project summary: ${project.id}`);return {...project,title:en.title,summary:en.summary,investigator:en.investigator,centerRole:en.centerRole};});
  const advisoryMembers=zh.advisoryMembers.map(member=>{
   const en=center.advisoryMembers[member.id];if(!en)throw new Error(`Missing English advisory member: ${member.id}`);
   if(member.note&&!en.note?.trim())throw new Error(`Missing English advisory note: ${member.id}`);
@@ -29,7 +38,7 @@ export function localizeEnglish(zh:SiteData,center:CenterTranslation=englishCent
  const result=projectContent({...zh,
   institution:{...zh.institution,...center.institution},
   director:{...zh.director,...center.director,resources:zh.director.resources.map((r,i)=>({...r,label:center.director.resourceLabels[i]}))},
-  facilities:{...zh.facilities,...center.facilities},advisoryMembers,colleges:center.colleges,missions:center.missions,courses:center.courses,collaborations:center.collaborations,events,media,
+  facilities:{...zh.facilities,...center.facilities},advisoryMembers,teamMembers,projects,colleges:center.colleges,missions:center.missions,courses:center.courses,collaborations:center.collaborations,events,media,
  });
  englishText({
   institution:{name:result.institution.name,shortName:result.institution.shortName,intro:result.institution.intro,description:result.institution.description},
@@ -37,6 +46,8 @@ export function localizeEnglish(zh:SiteData,center:CenterTranslation=englishCent
   facilities:{provider:result.facilities.provider,description:result.facilities.description,areas:result.facilities.areas},
   events:result.events.map(e=>({title:e.title,summary:e.summary,venue:e.venue,organizers:e.organizers,centerRole:e.centerRole,format:e.format,region:e.region,topics:e.topics,sections:e.sections,agenda:e.agenda,...e.agendaLabel?{agendaLabel:e.agendaLabel}:{},resources:e.resources.map(r=>r.label)})),
   advisoryMembers:result.advisoryMembers.map(m=>({name:m.name,affiliation:m.affiliation,...m.note?{note:m.note}:{}})),
+  teamMembers:result.teamMembers.map(m=>({...m.role?{role:m.role}:{},...m.education?{education:m.education}:{},...m.experience?{experience:m.experience}:{},...m.interests?{interests:m.interests}:{}})),
+  projects:result.projects.map(p=>({title:p.title,centerRole:p.centerRole,...p.summary?{summary:p.summary}:{},...p.investigator?{investigator:p.investigator}:{}})),
   media:result.media.map(m=>({alt:m.alt,caption:m.caption})),colleges:result.colleges,missions:result.missions,courses:result.courses,collaborations:result.collaborations,
  },'public English');
  return result;

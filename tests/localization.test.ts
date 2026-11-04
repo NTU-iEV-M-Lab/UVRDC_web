@@ -14,7 +14,7 @@ test('中英名冊共用識別、任期與來源，缺少委員翻譯拒絕建�
  const zh=projectContent(catalog),en=localizeEnglish(zh);
  for(const member of zh.advisoryMembers){
   const translated=en.advisoryMembers.find(m=>m.id===member.id)!;
-  assert.equal(translated.termEnd,member.termEnd);assert.deepEqual(translated.sourceIds,member.sourceIds);
+  assert.equal(translated.termEnd,member.termEnd);assert.equal(translated.appointment,member.appointment);assert.deepEqual(translated.sourceIds,member.sourceIds);
   assert.doesNotMatch(translated.name+translated.affiliation+(translated.note||''),/\p{Script=Han}/u);
  }
  const missing=structuredClone(englishCenter);delete missing.advisoryMembers[zh.advisoryMembers[0].id];
@@ -26,9 +26,9 @@ test('中英名冊共用識別、任期與來源，缺少委員翻譯拒絕建�
  assert.equal(protectedMember.termEnd,'2026-06-30');assert.deepEqual(protectedMember.sourceIds,['S32']);
 });
 
-test('中英共用日期、照片、slug與來源，產生34個內容網址',()=>{
+test('中英共用日期、照片、slug與來源，產生42個內容網址',()=>{
  const zh=projectContent(catalog),en=localizeEnglish(zh);
- assert.equal(getAllRoutes({zh,en}).length,34);
+ assert.equal(getAllRoutes({zh,en}).length,42);
  for(const original of zh.events){
   const translated=en.events.find(e=>e.slug===original.slug)!;
   for(const field of ['date','endDate','image','sourceIds','gallery','participation','recordType'] as const)assert.deepEqual(translated[field],original[field]);
