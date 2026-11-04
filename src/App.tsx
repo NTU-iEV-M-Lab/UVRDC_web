@@ -263,8 +263,7 @@ function CommitteeRoster() {
  const {t,data}=useSite();
  const [enhanced,setEnhanced]=useState(false);
  useEffect(()=>setEnhanced(true),[]);
- const exOfficio=data.advisoryMembers.filter(member=>member.appointment==='ex-officio'&&(!member.termEnd||member.termEnd>=data.asOf));
- const listed=data.advisoryMembers.filter(member=>member.appointment!=='ex-officio'&&(!member.termEnd||member.termEnd>=data.asOf));
+ const listed=data.advisoryMembers.filter(member=>!member.termEnd||member.termEnd>=data.asOf);
  const former=data.advisoryMembers.filter(member=>member.termEnd&&member.termEnd<data.asOf);
  const details=(member:typeof listed[number])=><><p>{member.affiliation}</p>{member.note&&<span className="advisory-note">{member.note}</span>}{member.termEnd&&<span className="advisory-note">{t("任期至 {0}",member.termEnd)}</span>}</>;
  const cards=(members:typeof listed)=>{
@@ -273,7 +272,6 @@ function CommitteeRoster() {
  };
  return <section className="section" id="advisory-committee"><div className="container">
   <SectionTitle label="ADVISORY COMMITTEE" title={t("諮詢委員")}>{t("諮詢委員會負責中心發展方針、工作規劃與業務監督。三院院長依設置辦法擔任當然委員；其餘委員之職稱與所屬單位依115年名冊列示。")}</SectionTitle>
-  {exOfficio.length>0&&<div className="advisory-ex-officio"><h3>{t("當然委員")}</h3><p className="roster-help">{t("電機資訊學院院長擔任召集人，工學院及生物資源暨農學院院長擔任共同召集人。")}</p>{cards(exOfficio)}</div>}
   <p className="roster-help">{t("點選姓名查看名冊所列單位與職稱。")}</p>
   <div className="advisory-current">{cards(listed)}</div>
   <details className="advisory-former"><summary>{t("任期已屆委員紀錄（{0} 位）",former.length)}</summary>{cards(former)}</details>

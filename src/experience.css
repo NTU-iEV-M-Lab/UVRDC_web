@@ -546,10 +546,6 @@ html:lang(en) .intro-facts strong{display:flex;align-items:baseline;gap:8px;flex
 .advisory-content[data-state=closed]{display:none}
 .advisory-trigger[data-state=open]>svg,.advisory-native[open] summary svg{transform:rotate(180deg)}
 .roster-help{font-size:var(--text-meta);line-height:1.8;color:#536b80;margin:-20px 0 24px}
-.advisory-ex-officio{margin:0 0 40px}
-.advisory-ex-officio>h3{font-size:1.35rem;color:var(--navy);margin:0 0 14px}
-.advisory-ex-officio>.roster-help{margin:0 0 20px}
-@media(min-width:900px){.advisory-ex-officio .advisory-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1000px){.about-entry-grid{grid-template-columns:1fr}.primary-nav-list{gap:20px}}
 @media(max-width:600px){
  .about-page .section{padding:42px 0}

@@ -175,11 +175,12 @@ test('中心主任、組織架構及實體設備來源各自清楚',async({page}
   await expect(page.locator('.director-experience')).toContainText('Berkeley DeepDrive');
   await expect(page.locator('.director-experience')).toContainText('2019–2023');
   expect(await page.locator('.director-portrait img').evaluate(async(image:HTMLImageElement)=>{image.loading='eager';await image.decode();return image.naturalWidth;})).toBe(492);
-  await expect(page.locator('.advisory-current li')).toHaveCount(14);
-  await expect(page.locator('.advisory-ex-officio li')).toHaveCount(3);
+  await expect(page.locator('.advisory-current li')).toHaveCount(17);
+  await expect(page.locator('.advisory-ex-officio')).toHaveCount(0);
   await expect(page.locator('[data-team-member]')).toHaveCount(4);
-  const convener=page.locator('[data-member="wu-tzong-lin"]');await convener.locator('.advisory-trigger').click();
-  await expect(convener).toContainText(language?'Ex officio member and Convener':'當然委員兼召集人');
+  const dean=page.locator('.advisory-current [data-member="wu-tzong-lin"]');await dean.locator('.advisory-trigger').click();
+  await expect(dean).toContainText(language?'Ex officio member':'當然委員');
+  await expect(page.locator('#advisory-committee')).not.toContainText(/Convener|召集人/);
   const former=page.locator('.advisory-former');await former.locator('summary').click();
   await expect(former.locator('li')).toHaveCount(2);await expect(former).toContainText('2026-06-30');
   expect(await page.locator('main').innerText()).not.toMatch(/@|住址|Email:|簽新聘|簽縮減/);

@@ -1409,7 +1409,7 @@ export const catalog:SiteData = {
       "id": "wu-tzong-lin",
       "name": "吳宗霖",
       "affiliation": "國立臺灣大學電機資訊學院院長",
-      "note": "當然委員兼召集人",
+      "note": "當然委員",
       "appointment": "ex-officio",
       "sourceIds": [
         "S01",
@@ -1420,7 +1420,7 @@ export const catalog:SiteData = {
       "id": "chiang-mao-hsiung",
       "name": "江茂雄",
       "affiliation": "國立臺灣大學工學院院長",
-      "note": "當然委員兼共同召集人",
+      "note": "當然委員",
       "appointment": "ex-officio",
       "sourceIds": [
         "S01",
@@ -1431,7 +1431,7 @@ export const catalog:SiteData = {
       "id": "lin-yu-pin",
       "name": "林裕彬",
       "affiliation": "國立臺灣大學生物資源暨農學院院長",
-      "note": "當然委員兼共同召集人",
+      "note": "當然委員",
       "appointment": "ex-officio",
       "sourceIds": [
         "S01",

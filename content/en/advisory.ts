@@ -1,8 +1,8 @@
 import type {AdvisoryMember} from '../types';
 export const englishAdvisory:Record<string,Pick<AdvisoryMember,'name'|'affiliation'|'note'>>={
- 'wu-tzong-lin':{name:'Tzong-Lin Wu',affiliation:'Dean, College of Electrical Engineering and Computer Science, National Taiwan University',note:'Ex officio member and Convener'},
- 'chiang-mao-hsiung':{name:'Mao-Hsiung Chiang',affiliation:'Dean, College of Engineering, National Taiwan University',note:'Ex officio member and Co-Convener'},
- 'lin-yu-pin':{name:'Yu-Pin Lin',affiliation:'Dean, College of Bioresources and Agriculture, National Taiwan University',note:'Ex officio member and Co-Convener'},
+ 'wu-tzong-lin':{name:'Tzong-Lin Wu',affiliation:'Dean, College of Electrical Engineering and Computer Science, National Taiwan University',note:'Ex officio member'},
+ 'chiang-mao-hsiung':{name:'Mao-Hsiung Chiang',affiliation:'Dean, College of Engineering, National Taiwan University',note:'Ex officio member'},
+ 'lin-yu-pin':{name:'Yu-Pin Lin',affiliation:'Dean, College of Bioresources and Agriculture, National Taiwan University',note:'Ex officio member'},
  'lin-faa-jeng':{name:'Faa-Jeng Lin',affiliation:'Deputy Minister, National Science and Technology Council'},
  'ho-shu-ping':{name:'Shu-Ping Ho',affiliation:'Director General, Civil Aviation Administration, Ministry of Transportation and Communications',note:'First-term Advisory Committee member'},
  'tu-wen-jane':{name:'Wen-Jane Tu',affiliation:'Administrative Deputy Minister, Ministry of Agriculture',note:'First-term Advisory Committee member'},
