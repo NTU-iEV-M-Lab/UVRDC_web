@@ -361,12 +361,6 @@ export const catalog:SiteData = {
       "accessedAt": "2026-11-04"
     },
     {
-      "id": "S51",
-      "title": "公開內容依據 S51",
-      "version": "2026-11-04",
-      "accessedAt": "2026-11-04"
-    },
-    {
       "id": "S52",
       "title": "公開內容依據 S52",
       "version": "2026-11-04",
@@ -380,42 +374,6 @@ export const catalog:SiteData = {
     }
   ],
   "events": [
-    {
-      "kind": "event",
-      "slug": "rayvatek-uav-industry-visit-2026",
-      "title": "睿智科技無人機產業參訪（預定）",
-      "summary": "中心預定於 2026 年 11 月 5 日參訪睿智科技，進行無人機產業交流。",
-      "publicationState": "published",
-      "updatedAt": "2026-11-04",
-      "sourceIds": [
-        "S51"
-      ],
-      "category": "活動交流",
-      "international": true,
-      "date": "2026-11-05",
-      "endDate": "2026-11-05",
-      "venue": "睿智科技",
-      "organizers": "睿智科技（參訪對象）",
-      "format": "產業參訪",
-      "region": "國際產學交流",
-      "centerRole": "預定參與無人機產業參訪與交流。",
-      "participation": "visitor",
-      "recordType": "announcement",
-      "topics": [
-        "無人機產業交流"
-      ],
-      "gallery": [],
-      "sections": [
-        {
-          "title": "預定參訪行程",
-          "paragraphs": [
-            "中心預定於 2026 年 11 月 5 日參訪無人機公司睿智科技，透過產業參訪促進學研與產業交流。"
-          ]
-        }
-      ],
-      "agenda": [],
-      "resources": []
-    },
     {
       "kind": "event",
       "slug": "fu-kuo-chang-structures-that-feel-2026",
