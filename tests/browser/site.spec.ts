@@ -1,9 +1,12 @@
 import { test,expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile,mkdir } from 'node:fs/promises';
+import type {News} from '../../content/types';
 const config=JSON.parse(await readFile('.local/generated/build-info.json','utf8'));
 const bilingualContent=JSON.parse(await readFile('.local/generated/public-content.json','utf8'));
 const content=bilingualContent.zh;
+const historical=(content.events as News[]).filter(event=>event.publicationState==='published'&&event.recordType!=='announcement'&&event.endDate<content.asOf.slice(0,event.endDate.length));
+const organized=historical.filter(event=>event.recordType!=='program'&&(event.participation==='host'||event.participation==='co-organizer'));
 const base=config.base;
 const origin=process.env.TEST_BASE_URL||'http://127.0.0.1:4173';
 const retired=['research/','research/rain-fog-perception/','research/localization-integrity/','research/port-autonomy/','research/fiber-optic-gyroscope/','research/robust-uav-control/','research/savlink/','news/rayvatek-uav-industry-visit-2026/'];
@@ -59,15 +62,16 @@ test('交流年份篩選、消息分類空結果重設與共用詳細網址',asy
  await expect(page.getByRole('link',{name:'立即報名'})).toHaveCount(0);
 });
 
-test('雙語首頁先呈現實績與九筆依據，停用JS仍可閱讀與開啟',async({page,browser})=>{
+test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱讀與開啟',async({page,browser})=>{
  test.setTimeout(90000);
  for(const locale of ['zh','en']){
   await page.goto(base+(locale==='en'?'en/':''));
   const impact=page.locator('#center-impact');
-  await expect(impact.locator('[data-impact="organized"]')).toHaveText(locale==='en'?'6 events':'6場');
-  await expect(impact.locator('[data-impact="records"]')).toHaveText(locale==='en'?'9 records':'9筆');
+  await expect(impact.locator('[data-impact="organized"]')).toHaveText(locale==='en'?`${organized.length} events`:`${organized.length}場`);
+  await expect(impact.locator('[data-impact="records"]')).toHaveText(locale==='en'?`${historical.length} records`:`${historical.length}筆`);
   await expect(impact.locator('[data-impact="years"]')).toHaveText('2024–2026');
-  await expect(impact.locator('.impact-story')).toHaveCount(4);await expect(impact.locator('.impact-evidence-link')).toHaveCount(9);
+  await expect(impact.locator('.impact-story')).toHaveCount(4);await expect(impact.locator('.impact-evidence-link')).toHaveCount(historical.length);
+  for(const event of historical)await expect(impact.locator(`.impact-evidence-link[href$="/news/${event.slug}/"]`)).toHaveCount(1);
   await expect(impact.locator('.impact-story>.media img')).toHaveCount(2);
   await expect(impact.locator('#impact-taiwan-europe').locator('..').locator('.media img')).toHaveAttribute('src',base+'assets/event-tdth.webp');
   await expect(impact.locator('#impact-guam').locator('..').locator('.media img')).toHaveAttribute('src',base+'assets/event-guam-2026-uog.webp');
@@ -94,7 +98,7 @@ test('雙語首頁先呈現實績與九筆依據，停用JS仍可閱讀與開啟
  const context=await browser.newContext({javaScriptEnabled:false});
  try{
   const staticPage=await context.newPage();await staticPage.goto(origin+base+'en/');
-  await expect(staticPage.locator('.impact-evidence-link')).toHaveCount(9);
+  await expect(staticPage.locator('.impact-evidence-link')).toHaveCount(historical.length);
   await staticPage.locator('.impact-evidence-link[href*="university-of-guam-exchange-2026"]').click();
   await expect(staticPage.locator('main h1')).toHaveText('University of Guam Exchange Visit');
  }finally{await context.close();}

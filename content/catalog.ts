@@ -1,7 +1,7 @@
 import type {SiteData} from './types';
 // 公開內容快照；完整來源對照與原始編輯資料留於本機。
 export const catalog:SiteData = {
-  "asOf": "2026-11-04",
+  "asOf": "2026-11-05",
   "institution": {
     "name": "國立臺灣大學無人載具研發設計中心",
     "shortName": "臺大無人載具研發設計中心",

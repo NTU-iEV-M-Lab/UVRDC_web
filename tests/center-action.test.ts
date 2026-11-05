@@ -9,8 +9,9 @@ test('首頁統計涵蓋九筆歷史紀錄，六場中心主辦且每組有對�
  assert.equal(summary.recordCount,9);assert.equal(summary.organizedCount,6);
  assert.equal(summary.firstYear,'2024');assert.equal(summary.lastYear,'2026');
  const references=centerActionGroups.flatMap(group=>[...group.slugs]);
- assert.equal(new Set(references).size,9);
- for(const slug of references)assert.ok(summary.records.some(event=>event.slug===slug),slug);
+ assert.equal(new Set(references).size,10);
+ for(const slug of references)assert.ok(catalog.events.some(event=>event.slug===slug),slug);
+ for(const event of summary.records)assert.ok(references.includes(event.slug as typeof references[number]),event.slug);
 });
 test('首頁實績計數排除草稿、未來與當日未結束活動，議程不增加主辦數',()=>{
  const base=catalog.events.find(e=>e.participation==='host')!;
