@@ -1,7 +1,7 @@
 import type {SiteData} from './types';
 // 公開內容快照；完整來源對照與原始編輯資料留於本機。
 export const catalog:SiteData = {
-  "asOf": "2026-11-05",
+  "asOf": "2026-11-11",
   "institution": {
     "name": "國立臺灣大學無人載具研發設計中心",
     "shortName": "臺大無人載具研發設計中心",
@@ -307,6 +307,12 @@ export const catalog:SiteData = {
       "accessedAt": "2026-10-27"
     },
     {
+      "id": "S54",
+      "title": "公開內容依據 S54",
+      "version": "2026-11-11",
+      "accessedAt": "2026-11-11"
+    },
+    {
       "id": "S40",
       "title": "公開內容依據 S40",
       "version": "2026-11-04",
@@ -374,6 +380,142 @@ export const catalog:SiteData = {
     }
   ],
   "events": [
+    {
+      "kind": "event",
+      "slug": "international-physical-ai-robotics-symposium-2026",
+      "title": "2026 國際實體人工智慧與機器人研討會",
+      "englishTitle": "International Physical AI & Robotics Symposium 2026",
+      "summary": "研討會將於 12 月 3–4 日在臺中亞洲大學舉行，聚焦實體人工智慧、機器人與自主系統、運算基礎設施及醫療應用。李綱主任將發表專題演講並參與人形機器人架構座談，分享全域自主系統之安全實體與邊緣 AI 晶片技術。",
+      "publicationState": "published",
+      "updatedAt": "2026-11-11",
+      "sourceIds": [
+        "S54"
+      ],
+      "category": "國際交流",
+      "international": true,
+      "date": "2026-12-03",
+      "endDate": "2026-12-04",
+      "venue": "亞洲大學，臺灣臺中",
+      "organizers": "議程列活動於亞洲大學舉行，邀集國內外學研與產業講者。",
+      "format": "國際研討會",
+      "region": "臺灣・國際學研交流",
+      "centerRole": "議程列李綱主任於 12 月 4 日 10:00–11:00 擔任專題演講人，並於 11:20–12:30 參與 Humanoid Architecture 座談。",
+      "participation": "speaker",
+      "recordType": "announcement",
+      "topics": [
+        "實體人工智慧與機器人自主系統",
+        "安全實體與邊緣 AI 系統單晶片",
+        "AI 運算、資料基礎設施與規模化部署",
+        "醫療照護、輔助機器人與人機協作"
+      ],
+      "featured": true,
+      "image": "assets/event-physical-ai-2026-overview.webp",
+      "gallery": [
+        "assets/event-physical-ai-2026-day2.webp"
+      ],
+      "sections": [
+        {
+          "title": "研討會宗旨與活動資訊",
+          "paragraphs": [
+            "「International Physical AI & Robotics Symposium 2026」預定於 2026 年 12 月 3 日至 4 日在臺中亞洲大學舉行，以「Turning Intelligence into Physical Action」為主題，探討人工智慧如何結合實體設備，透過感知、推理與動作執行，應用於機器人、工廠、載具與自主系統。首日 08:30 開始報到，兩日議程均自 09:00 展開，規劃專題演講及主題座談。"
+          ]
+        },
+        {
+          "title": "三大主軸：基礎設施、自主系統與醫療整合",
+          "paragraphs": [
+            "研討會規劃三大主軸：國家級 AI 資料與運算基礎設施及實體人工智慧、機器人與自主系統，以及醫療與臨床整合。議題涵蓋具身 AI、空間智慧、機器人控制、開發工具與部署流程，並延伸至智慧醫院、輔助裝置及居家照護。討論重點包括可靠性、安全性、人機協作，以及由原型驗證走向實際場域與規模化運作所需的系統條件。"
+          ]
+        },
+        {
+          "title": "李綱主任專題演講與座談",
+          "paragraphs": [
+            "依 V.1.8 議程，李綱主任將於 12 月 4 日 10:00–11:00 以「Secured Physical & Edge-AI System on Chip (SOC) for All-Domain Autonomous Systems」為題進行專題演講，主題聚焦全域自主系統所需之安全實體與邊緣 AI 系統單晶片，由亞洲大學副校長Shuenn-Tsong Young主持。",
+            "同日 11:20–12:30 的「Humanoid Architecture」座談由Chao-Ming Fu主持，議程列李綱主任與 Bijan Najafi、亞洲大學附屬醫院Li-Wei Chou共同與談，連結自主系統架構、人形機器人與醫療應用等跨領域議題。"
+          ]
+        },
+        {
+          "title": "國際講者與跨領域議題",
+          "paragraphs": [
+            "首日議程包括 Stanford University 的 Allison Okamura 分享醫院與居家輔助醫療機器人、Pegatron 的 David Kuo 探討從生成式 AI 邁向實體 AI、臺灣大學 Tsung-Wei Ke 談機器人學習，以及 Allwave 的 George Cheng 介紹無人航空系統基礎設施與自主運作。",
+            "第二日除李綱主任演講外，議程亦列 Bijan Najafi 線上分享健康照護議題、Osaka University 的 Yuichiro Yoshikawa 探討社交機器人，以及資訊工業策進會 Alex Chu 介紹開源基礎模型與機器人技術。活動資訊依中心提供之 V.1.8 議程整理，實際安排以主辦單位最新公告為準。"
+          ]
+        }
+      ],
+      "agenda": [
+        {
+          "time": "12/03 08:30–09:20",
+          "title": "報到與開幕",
+          "description": "08:30 開始報到；09:00 開幕，議程列亞洲大學校長蔡進發致詞及國家實驗研究院副院長Jun-Liang Lin主題致詞。"
+        },
+        {
+          "time": "12/03 09:20–10:20",
+          "title": "When Robots Care: Assistive Medical Robotics from Hospital to Home",
+          "description": "Allison Okamura（Stanford University）：從醫院到居家的輔助醫療機器人。"
+        },
+        {
+          "time": "12/03 10:20–11:20",
+          "title": "From Generative AI to Physical AI",
+          "description": "David Kuo（Pegatron）：從生成式 AI 邁向實體人工智慧。"
+        },
+        {
+          "time": "12/03 11:40–12:40",
+          "title": "座談：Physical AI & Robotics",
+          "description": "Ren-Hung Hwang主持，與談人為 Allison Okamura、David Kuo。"
+        },
+        {
+          "time": "12/03 13:40–14:40",
+          "title": "Robot Learning Beyond Imitation",
+          "description": "Tsung-Wei Ke（National Taiwan University）：超越模仿的機器人學習。"
+        },
+        {
+          "time": "12/03 14:40–15:40",
+          "title": "Physical AI for UAS Infrastructure & Autonomous Operations",
+          "description": "George Cheng（Allwave）：無人航空系統基礎設施與自主運作之實體人工智慧。"
+        },
+        {
+          "time": "12/03 16:00–17:30",
+          "title": "座談：Robotics in Action",
+          "description": "Kuan-Tsae Huang 主持，議程列 George Cheng、Tsung-Wei Ke、Pao-Ta Yu 參與討論。"
+        },
+        {
+          "time": "12/04 09:00–10:00",
+          "title": "Physical AI for Longevity（線上演講）",
+          "description": "Bijan Najafi：實體人工智慧於長壽與健康照護之應用。"
+        },
+        {
+          "time": "12/04 10:00–11:00",
+          "title": "Secured Physical & Edge-AI System on Chip (SOC) for All-Domain Autonomous Systems",
+          "description": "李綱主任專題演講；主持人為亞洲大學副校長Shuenn-Tsong Young。"
+        },
+        {
+          "time": "12/04 11:20–12:30",
+          "title": "座談：Humanoid Architecture",
+          "description": "Chao-Ming Fu主持，與談人為 Bijan Najafi、李綱主任及亞洲大學附屬醫院Li-Wei Chou。"
+        },
+        {
+          "time": "12/04 13:30–14:30",
+          "title": "Social Robotics: From Easier Conversations to Social Connections",
+          "description": "Yuichiro Yoshikawa（Osaka University）：從對話互動到社會連結的社交機器人。"
+        },
+        {
+          "time": "12/04 14:30–15:30",
+          "title": "Physics-AI and Robotics Driven by Open-Source Foundation Models",
+          "description": "Alex Chu（Institute for Information Industry）：開源基礎模型驅動的 AI 與機器人技術。"
+        },
+        {
+          "time": "12/04 15:50–17:20",
+          "title": "座談：Robotics Operational Management",
+          "description": "Augustine Tsai 主持，與談人為 Yuichiro Yoshikawa、Alex Chu。"
+        },
+        {
+          "time": "12/04 17:20–17:30",
+          "title": "閉幕",
+          "description": "Kuan-Tsae Huang（Asia University）閉幕致詞。"
+        }
+      ],
+      "agendaLabel": "兩日重點議程",
+      "resources": []
+    },
     {
       "kind": "event",
       "slug": "fu-kuo-chang-structures-that-feel-2026",
@@ -2039,6 +2181,24 @@ export const catalog:SiteData = {
       "alt": "臺大機械系專題演講海報，載有史丹佛大學張福國教授、Structures That Feel 題目、演講摘要、時間與地點。",
       "width": 1262,
       "height": 1785,
+      "kind": "figure"
+    },
+    {
+      "file": "assets/event-physical-ai-2026-overview.webp",
+      "sourceId": "S54",
+      "caption": "2026 國際實體人工智慧與機器人研討會介紹頁（V.1.8）：12 月 3–4 日，臺中亞洲大學。",
+      "alt": "研討會介紹頁，列活動名稱、日期、地點與實體人工智慧之主題說明。",
+      "width": 1101,
+      "height": 1425,
+      "kind": "figure"
+    },
+    {
+      "file": "assets/event-physical-ai-2026-day2.webp",
+      "sourceId": "S54",
+      "caption": "12 月 4 日議程節錄（V.1.8），包含李綱主任 10:00 專題演講及 11:20 座談。",
+      "alt": "第二日議程節錄，列李綱主任演講題目、時段與人形機器人架構座談。",
+      "width": 1101,
+      "height": 1425,
       "kind": "figure"
     }
   ]

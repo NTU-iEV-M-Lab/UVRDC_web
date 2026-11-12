@@ -43,3 +43,5 @@ Search Console採HTML檔案驗證，指定檔案位於public/google2d29a02616a73
 公開聯絡信箱： kangli@ntu.edu.tw
 
 第三方授權見 public/THIRD_PARTY_NOTICES.txt。
+
+2026年12月3–4日國際實體人工智慧與機器人研討會已加入 /news/international-physical-ai-robotics-symposium-2026/ 及英文對應頁，並列於首頁、最新消息與國際交流。依V.1.8議程整理李綱主任演講與座談、14項重點議程及2張選定議程圖，類型維持announcement，不計入已完成實績。

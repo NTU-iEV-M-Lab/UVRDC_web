@@ -143,6 +143,8 @@ export const englishCenter:CenterTranslation={
   }
 ],
  media:{
+  'assets/event-physical-ai-2026-overview.webp':{"caption":"Symposium overview, Version 1.8: December 3–4, 2026, Asia University, Taichung.","alt":"Symposium overview listing the event title, dates, venue and physical AI themes."},
+  'assets/event-physical-ai-2026-day2.webp':{"caption":"December 4 program excerpt, Version 1.8, including Director Kang Li’s 10:00 keynote and 11:20 panel.","alt":"Second-day program excerpt listing Director Kang Li’s keynote title, time and Humanoid Architecture panel."},
   'assets/event-ubc-2026-group.webp':{caption:'NTU delegation and UBC representatives. Photo: NTU College of Engineering’s official visit report.',alt:'NTU and UBC representatives pose at the venue, with “NTU–UBC Collaboration Visit” projected behind them.'},
   'assets/event-chang-2026-poster.webp':{caption:'Poster for Professor Fu-Kuo Chang’s “Structures That Feel” seminar: November 4, 2026, 15:30, ME103 Lecture Hall.',alt:'NTU Mechanical Engineering seminar poster with Stanford Professor Fu-Kuo Chang, the title Structures That Feel, an abstract, time and venue.'},
   'assets/event-uav-aam-2026-group.webp':{caption:'Group photo at the Taiwan–U.S. UAV and Advanced Air Mobility Roundtable, September 3, 2026.',alt:'Roundtable participants pose at the NTU venue, with the SelectFlorida logo projected behind them.'},

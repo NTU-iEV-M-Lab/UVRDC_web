@@ -13,10 +13,10 @@ const retired=['research/','research/rain-fog-perception/','research/localizatio
 
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date(content.asOf+'T08:00:00Z'));});
 
-test('四十個公開路徑直連與重新整理，舊研究路徑及未知頁回應404',async({page,request})=>{
+test('四十二個公開路徑直連與重新整理，舊研究路徑及未知頁回應404',async({page,request})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
- expect(config.routes).toHaveLength(40);
+ expect(config.routes).toHaveLength(42);
  for(const route of config.routes){
   const res=await page.goto(base+route.slice(1));expect(res?.status()).toBe(200);
   await expect(page.locator('main h1')).toHaveCount(1);await page.reload();await expect(page.locator('main')).toBeVisible();
@@ -50,15 +50,15 @@ test('首頁四種寬度及手機七入口、鍵盤焦點與目前頁',async({pa
 });
 
 test('交流年份篩選、消息分類空結果重設與共用詳細網址',async({page})=>{
- await page.goto(base+'international/');await expect(page.locator('.exchange-card')).toHaveCount(10);
+ await page.goto(base+'international/');await expect(page.locator('.exchange-card')).toHaveCount(11);
  await page.getByRole('button',{name:'2024',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(3);
  const forumLink=await page.locator('.exchange-card-link[href$="/news/taiwan-us-unmanned-vehicle-forum-2024/"]').getAttribute('href');
- await page.getByRole('button',{name:'2026',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(6);
- await page.getByRole('button',{name:'全部年份',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(10);
- await page.goto(base+'news/');await expect(page.locator('.news-row')).toHaveCount(10);
+ await page.getByRole('button',{name:'2026',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(7);
+ await page.getByRole('button',{name:'全部年份',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(11);
+ await page.goto(base+'news/');await expect(page.locator('.news-row')).toHaveCount(11);
  expect(await page.locator(`.news-row a[href="${forumLink}"]`).count()).toBe(2);
  await page.getByRole('button',{name:'中心消息',exact:true}).click();await expect(page.getByText('目前沒有符合的內容')).toBeVisible();
- await page.getByRole('button',{name:'查看全部內容'}).click();await expect(page.locator('.news-row')).toHaveCount(10);
+ await page.getByRole('button',{name:'查看全部內容'}).click();await expect(page.locator('.news-row')).toHaveCount(11);
  await expect(page.getByRole('link',{name:'立即報名'})).toHaveCount(0);
 });
 
@@ -104,7 +104,7 @@ test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱
  }finally{await context.close();}
 });
 
-test('十篇紀錄都有完整正文、角色、可讀議程與正確活動照片',async({page})=>{
+test('十一篇紀錄都有完整正文、角色、可讀議程與正確活動照片',async({page})=>{
  await mkdir('.local/screenshots',{recursive:true});
  for(const event of content.events){
   await page.goto(base+`news/${event.slug}/`);
@@ -232,7 +232,7 @@ test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊
  }finally{await context.close();}
 });
 
-test('四十頁WCAG AA與降低動畫設定',async({page})=>{
+test('四十二頁WCAG AA與降低動畫設定',async({page})=>{
  test.setTimeout(120000);
  for(const route of config.routes){
   await page.goto(base+route.slice(1));const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
@@ -241,7 +241,7 @@ test('四十頁WCAG AA與降低動畫設定',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});expect(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollBehavior)).toBe('auto');
 });
 
-for(const width of [360,768,1280,1440])test(`四十頁於 ${width}px 無橫向溢出且圖片正常`,async({page})=>{
+for(const width of [360,768,1280,1440])test(`四十二頁於 ${width}px 無橫向溢出且圖片正常`,async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width,height:900});
  for(const route of config.routes){
   await page.goto(base+route.slice(1));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),route).toBe(true);
@@ -319,14 +319,14 @@ test('全站可見文字至少14px，主要正文與字級放大後仍可閱讀'
 test('時間軸與進場動畫尊重降低動畫，卡片仍可操作',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto(base+'international/');
  await expect(page.locator('.timeline-year h3')).toHaveText(['2026','2025','2024']);
- await expect(page.locator('.exchange-card')).toHaveCount(10);
+ await expect(page.locator('.exchange-card')).toHaveCount(11);
  const animationCount=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length);
  expect(animationCount).toBe(0);
  await page.getByRole('button',{name:'2025',exact:true}).click();
  await page.locator('.exchange-card-link').click();await expect(page.locator('main h1')).toContainText('供應鏈');
 });
 
-test('二十組中英頁面切換保留同頁，英文正文無漏譯',async({page})=>{
+test('二十一組中英頁面切換保留同頁，英文正文無漏譯',async({page})=>{
  test.setTimeout(90000);
  for(const route of config.routes.filter((p:string)=>!p.startsWith('/en/'))){
   await page.goto(base+route.slice(1));

@@ -232,5 +232,23 @@
     "alt": "臺大機械系專題演講海報，載有史丹佛大學張福國教授、Structures That Feel 題目、演講摘要、時間與地點。",
     "width": 1262,
     "height": 1785
+  },
+  {
+    "file": "assets/event-physical-ai-2026-overview.webp",
+    "sourceId": "S54",
+    "kind": "figure",
+    "caption": "2026 國際實體人工智慧與機器人研討會介紹頁（V.1.8）：12 月 3–4 日，臺中亞洲大學。",
+    "alt": "研討會介紹頁，列活動名稱、日期、地點與實體人工智慧之主題說明。",
+    "width": 1101,
+    "height": 1425
+  },
+  {
+    "file": "assets/event-physical-ai-2026-day2.webp",
+    "sourceId": "S54",
+    "kind": "figure",
+    "caption": "12 月 4 日議程節錄（V.1.8），包含李綱主任 10:00 專題演講及 11:20 座談。",
+    "alt": "第二日議程節錄，列李綱主任演講題目、時段與人形機器人架構座談。",
+    "width": 1101,
+    "height": 1425
   }
 ]
