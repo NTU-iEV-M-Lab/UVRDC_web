@@ -1,5 +1,6 @@
-import {ArrowRight,FlaskConical,Globe2,GraduationCap,Handshake} from 'lucide-react';
+import {ArrowRight,FlaskConical} from 'lucide-react';
 import {useSite} from '../lib/site-context';
+import {missionIcons,missionLinks} from '../lib/missions';
 import {summarizeCenterAction,participationLabels} from '../lib/center-action';
 import {displayDate,projectStatusLabels,sortEvents,sortProjects} from '../lib/format';
 import {Button,TextLink} from '../components/Button';
@@ -11,8 +12,6 @@ import {SectionHeading} from '../components/SectionHeading';
 import {StatList} from '../components/StatList';
 import {Tag} from '../components/Tag';
 
-const missionLinks=['/about/facilities/#research-foundation','/education/','/collaboration/','/international/'];
-const missionIcons=[FlaskConical,GraduationCap,Handshake,Globe2];
 
 function Hero(){
  const {t,data,locale}=useSite();
@@ -45,8 +44,13 @@ function Hero(){
 
 function LatestNews(){
  const {t,data}=useSite();
- const [lead,...rest]=sortEvents(data.events);
+ // The large card needs a real photo (posters and agenda figures read poorly at that size):
+ // it shows the newest event whose image is a photo; the rows are the three newest of the rest.
+ const sorted=sortEvents(data.events);
+ const isPhoto=(file?:string)=>Boolean(file&&data.media.find(m=>m.file===file)?.kind==='photo');
+ const lead=sorted.find(item=>isPhoto(item.image))??sorted[0];
  if(!lead)return null;
+ const rest=sorted.filter(item=>item!==lead);
  return <section className="section" aria-labelledby="home-news-heading"><div className="container">
   <SectionHeading id="home-news-heading" eyebrow="最新消息" title={t('近期交流與活動')} action={{to:'/news/',label:'所有最新消息'}}/>
   <div className="home-news">

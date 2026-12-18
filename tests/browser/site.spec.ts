@@ -72,7 +72,11 @@ test('交流年份篩選、消息分類空結果重設與共用詳細網址',asy
 
 test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱讀與開啟',async({page,browser})=>{
  test.setTimeout(90000);
- const latest=[...content.events].sort((a:News,b:News)=>b.date.localeCompare(a.date)).slice(0,4);
+ const sorted=[...content.events].sort((a:News,b:News)=>b.date.localeCompare(a.date));
+ const isPhoto=(file?:string)=>Boolean(file&&content.media.find((m:{file:string;kind:string})=>m.file===file)?.kind==='photo');
+ const lead=sorted.find((e:News)=>isPhoto(e.image))??sorted[0];
+ const rows=sorted.filter((e:News)=>e!==lead).slice(0,3);
+ const latest=[lead,...rows];
  for(const locale of ['zh','en']){
   await page.goto(base+(locale==='en'?'en/':''));
   const impact=page.locator('#center-impact');
@@ -82,7 +86,10 @@ test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱
   await expect(impact.locator('[data-impact="projects"]')).toHaveText(String(content.projects.length));
   await expect(impact).toContainText(String(content.institution.foundingYear));
   await expect(impact).toContainText(locale==='en'?'Figures cover historical records':'統計範圍為本站已收錄的歷史紀錄');
-  // 首頁五段：每筆活動只出現一次，最新四筆皆有連結
+  // 首頁五段：大卡為最新一筆有照片的活動，其餘依日期取三筆；每筆活動只出現一次
+  await expect(page.locator('.home-news__lead .home-news__lead-link')).toHaveAttribute('href',new RegExp(`/news/${lead.slug}/$`));
+  await expect(page.locator('.home-news__lead img')).toHaveClass(/is-photo/);
+  expect(await page.locator('.home-news .event-list .event-row__link').evaluateAll(links=>links.map(a=>(a as HTMLAnchorElement).getAttribute('href')))).toEqual(rows.map((e:News)=>base+(locale==='en'?'en/':'')+`news/${e.slug}/`));
   for(const event of content.events as News[]){
    const count=await page.locator(`main a[href$="/news/${event.slug}/"]`).count();
    expect(count,event.slug).toBe(latest.some(e=>e.slug===event.slug)?1:0);
@@ -111,7 +118,7 @@ test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱
  try{
   const staticPage=await context.newPage();await staticPage.goto(origin+base+'en/');
   await expect(staticPage.locator('[data-impact="records"]')).toHaveText(String(historical.length));
-  await staticPage.locator('.event-row__link[href*="university-of-guam-exchange-2026"]').click();
+  await staticPage.locator('.home-news a[href*="university-of-guam-exchange-2026"]').click();
   await expect(staticPage.locator('main h1')).toHaveText('University of Guam Exchange Visit');
  }finally{await context.close();}
 });
@@ -145,14 +152,16 @@ test('十一篇紀錄都有完整正文、角色、可讀議程與正確活動�
 test('課程方向及聯絡信箱可讀可用',async({page})=>{
  for(const language of ['','en/']){
   await page.goto(base+language+'education/');
-  await expect(page.locator('.training-tracks .status')).toHaveCount(0);
+  await expect(page.locator('.training-tracks .card')).toHaveCount(2);
   await expect(page.locator('main')).not.toContainText(/依公告辦理|計畫書撰寫中|Subject to announcement/);
-  const modules=page.locator('.course-details');await expect(modules).toHaveCount(6);
+  // 六個課程模組直接展開：不需點擊即可看到技術重點與實作項目
+  const modules=page.locator('#modules .module');await expect(modules).toHaveCount(6);
+  await expect(page.locator('#modules details,#modules summary')).toHaveCount(0);
   for(const module of await modules.all()){
-   await module.locator('summary').click();await expect(module).toHaveAttribute('open','');
-   await expect(module.locator('li')).toHaveCount(3);await expect(module.locator('p').last()).toBeVisible();
-   await module.locator('summary').click();await expect(module).not.toHaveAttribute('open','');
+   await expect(module.locator('.module__focus li')).toHaveCount(3);
+   await expect(module.locator('.module__focus li').last()).toBeVisible();await expect(module.locator('.module__exercise p')).toBeVisible();
   }
+  await expect(page.locator('#related .event-row')).toHaveCount(3);
  }
  await page.goto(base+'contact/');await expect(page.locator('main').getByRole('link',{name:'kangli@ntu.edu.tw'})).toHaveAttribute('href','mailto:kangli@ntu.edu.tw');
 });
@@ -188,16 +197,24 @@ test('中心主任、組織架構及實體設備來源各自清楚',async({page}
  await expect(page.locator('#research-foundation a[href*="/research/"]')).toHaveCount(0);
  for(const language of ['','en/']){
   await page.goto(base+language+'about/people/');
-  await expect(page.locator('.director-portrait img')).toHaveAttribute('src',base+'assets/director-kang-li.webp');
+  await expect(page.locator('.director__portrait img')).toHaveAttribute('src',base+'assets/director-kang-li.webp');
   await expect(page.locator('.portrait-credit')).toContainText(language?'provided by the Center':'中心提供');
   await expect(page.locator('.director-experience')).toContainText('Berkeley DeepDrive');
   await expect(page.locator('.director-experience')).toContainText('2019–2023');
-  expect(await page.locator('.director-portrait img').evaluate(async(image:HTMLImageElement)=>{image.loading='eager';await image.decode();return image.naturalWidth;})).toBe(492);
+  expect(await page.locator('.director__portrait img').evaluate(async(image:HTMLImageElement)=>{image.loading='eager';await image.decode();return image.naturalWidth;})).toBe(492);
   await expect(page.locator('.advisory-current li')).toHaveCount(17);
   await expect(page.locator('.advisory-ex-officio')).toHaveCount(0);
   await expect(page.locator('[data-team-member]')).toHaveCount(4);
-  const dean=page.locator('.advisory-current [data-member="wu-tzong-lin"]');await dean.locator('.advisory-trigger').click();
-  await expect(dean).toContainText(language?'Ex officio member':'當然委員');
+  // 中心成員只列姓名與身分：無照片、無學經歷、無空白預留
+  await expect(page.locator('#center-members img,#center-members h4')).toHaveCount(0);
+  for(const member of content.teamMembers as Array<{id:string;role?:string}>){
+   const item=page.locator(`[data-team-member="${member.id}"]`);
+   await expect(item.locator('[data-person-name]')).toHaveCount(1);await expect(item.locator('p')).toHaveCount(member.role?1:0);
+  }
+  // 諮詢委員直接展開：姓名、單位職稱與當然委員備註皆可見
+  await expect(page.locator('.advisory-current button,.advisory-current summary')).toHaveCount(0);
+  const dean=page.locator('.advisory-current [data-member="wu-tzong-lin"]');
+  await expect(dean).toContainText(language?'Ex officio member':'當然委員');await expect(dean.locator('p').first()).toBeVisible();
   await expect(page.locator('#advisory-committee')).not.toContainText(/Convener|召集人/);
   const former=page.locator('.advisory-former');await former.locator('summary').click();
   await expect(former.locator('li')).toHaveCount(2);await expect(former).toContainText('2026-06-30');
@@ -209,12 +226,37 @@ test('中心主任、組織架構及實體設備來源各自清楚',async({page}
  }
 });
 
+test('研究計畫全部展開並由資料計算概覽，產學合作摘要連到各計畫',async({page})=>{
+ const projects=content.projects as Array<{id:string;status:string;summary?:string}>;
+ for(const language of ['','en/']){
+  await page.goto(base+language+'collaboration/projects/');
+  await expect(page.locator('[data-project]')).toHaveCount(projects.length);
+  await expect(page.locator('main details,main summary')).toHaveCount(0);
+  await expect(page.locator('[data-project-stat="total"]')).toHaveText(String(projects.length));
+  for(const status of ['ongoing','completed','historical']){
+   const count=projects.filter(p=>p.status===status).length;
+   await expect(page.locator(`[data-project-stat="${status}"]`)).toHaveCount(count?1:0);
+   if(count)await expect(page.locator(`[data-project-stat="${status}"]`)).toHaveText(String(count));
+  }
+  for(const project of projects.filter(p=>p.summary))await expect(page.locator(`[data-project="${project.id}"] .project__summary`)).toBeVisible();
+  await expect(page.locator('.breadcrumb li')).toHaveCount(2);
+  await page.goto(base+language+'collaboration/');
+  const links=page.locator('#projects .project-summary__link');await expect(links).toHaveCount(projects.length);
+  await expect(page.locator('#related .event-row')).toHaveCount(3);
+  await links.first().click();await expect(page).toHaveURL(new RegExp('/collaboration/projects/#project-'));
+  await page.goto(base+language+'contact/');
+  await expect(page.locator('main')).not.toContainText(/地址|電話|Address|Phone/);
+ }
+});
+
 test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊',async({page,browser})=>{
  for(const language of ['','en/']){
   await page.setViewportSize({width:1440,height:1000});await page.goto(base+language+'about/');
-  await expect(page.locator('.about-subnav a')).toHaveCount(3);
-  await expect(page.locator('.about-subnav a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/');
-  await expect(page.locator('.director-card,#equipment-avl')).toHaveCount(0);
+  await expect(page.locator('.about-tabs a')).toHaveCount(3);
+  await expect(page.locator('.about-tabs a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/');
+  await expect(page.locator('.director,#equipment-avl')).toHaveCount(0);
+  await expect(page.locator('#timeline .timeline__link')).toHaveCount(content.events.length);
+  await expect(page.locator('#facilities .about-platform')).toHaveCount(3);
   const trigger=page.locator('.nav-submenu-trigger');await trigger.focus();await page.keyboard.press('Enter');
   const menu=page.locator('.nav-submenu-panel');await expect(menu).toBeVisible();await expect(menu.locator('a')).toHaveCount(3);
   expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
@@ -224,8 +266,8 @@ test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊
   await page.keyboard.press('Escape');await expect(trigger).toBeFocused();await expect(trigger).toHaveAttribute('aria-expanded','false');
   await trigger.hover();await expect(menu).toBeVisible();await menu.locator('a[href$="/about/people/"]').click();
   await expect(page).toHaveURL(origin+base+language+'about/people/');
-  await expect(page.locator('.about-subnav a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/people/');
-  const member=page.locator('.advisory-current li').first();await member.locator('.advisory-trigger').click();await expect(member.locator('p')).toBeVisible();
+  await expect(page.locator('.about-tabs a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/people/');
+  const member=page.locator('.advisory-current li').first();await expect(member.locator('p').first()).toBeVisible();
   await page.setViewportSize({width:360,height:800});await page.locator('.menu-trigger').click();
   const branch=page.locator('.mobile-about-branch');await branch.locator('button').click();await expect(branch.locator('.mobile-submenu a')).toHaveCount(3);
   expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
@@ -239,9 +281,10 @@ test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊
   const staticPage=await context.newPage();
   for(const language of ['','en/']){
    await staticPage.goto(origin+base+language+'about/people/');
-   await expect(staticPage.locator('.about-subnav a')).toHaveCount(3);
-   const member=staticPage.locator('.advisory-current li').first();await member.locator('summary').click();await expect(member.locator('p')).toBeVisible();
-   await staticPage.locator('.about-subnav a[href$="/about/facilities/"]').click();await expect(staticPage.locator('#vehicle-platforms article')).toHaveCount(3);await expect(staticPage.locator('#equipment-avl img')).toHaveCount(2);
+   await expect(staticPage.locator('.about-tabs a')).toHaveCount(3);
+   const member=staticPage.locator('.advisory-current li').first();await expect(member.locator('p').first()).toBeVisible();
+   await expect(staticPage.locator('.advisory-current li')).toHaveCount(17);
+   await staticPage.locator('.about-tabs a[href$="/about/facilities/"]').click();await expect(staticPage.locator('#vehicle-platforms article')).toHaveCount(3);await expect(staticPage.locator('#equipment-avl img')).toHaveCount(2);
   }
  }finally{await context.close();}
 });
@@ -279,18 +322,19 @@ test('沒有JavaScript仍能閱讀活動、展開議程與查看完整照片',as
   await expect(page.locator('.event-agenda li')).toHaveCount(17);await expect(page.locator('.event-agenda li').last()).toBeVisible();
   for(const language of ['','en/']){
    await page.goto(origin+base+language+'education/');
-   await expect(page.locator('.course-grid article')).toHaveCount(6);
-   const module=page.locator('.course-details').first();await module.locator('summary').click();
-   await expect(module.locator('li')).toHaveCount(3);await expect(module.locator('p').last()).toBeVisible();
-   await expect(page.locator('.learning-path>li')).toHaveCount(3);
+   await expect(page.locator('#modules .module')).toHaveCount(6);
+   const module=page.locator('#modules .module').first();
+   await expect(module.locator('.module__focus li')).toHaveCount(3);await expect(module.locator('p').last()).toBeVisible();
+   await expect(page.locator('#validation .step-list>li')).toHaveCount(3);
    await page.goto(origin+base+language+'collaboration/');
-   await page.locator('.reading-actions a[href$="/contact/#inquiry"]').click();
+   await expect(page.locator('#process .step-list>li')).toHaveCount(4);
+   await page.locator('#prepare a[href$="/contact/#inquiry"]').click();
    await expect(page).toHaveURL(origin+base+language+'contact/#inquiry');
-   await expect(page.locator('.preparation-grid>li')).toHaveCount(4);
-   const question=page.locator('.contact-faq details').first();
-   await question.locator('summary').click();await expect(question).toHaveAttribute('open','');
-   await expect(question.locator('p')).toBeVisible();
-   await expect(page.locator('.contact-details a[href="mailto:kangli@ntu.edu.tw"]')).toBeVisible();
+   await expect(page.locator('.inquiry-preparation>li')).toHaveCount(4);
+   // 常見問題直接展開為問答清單
+   await expect(page.locator('#faq details')).toHaveCount(0);
+   await expect(page.locator('#faq dt')).toHaveCount(4);await expect(page.locator('#faq dd').last()).toBeVisible();
+   await expect(page.locator('.contact-channels a[href="mailto:kangli@ntu.edu.tw"]')).toBeVisible();
   }
  }finally{await context.close();}
 });
@@ -314,7 +358,7 @@ test('全站可見文字至少14px，主要正文與字級放大後仍可閱讀'
     return found;
    });
    expect(small,`${width}px ${route}`).toEqual([]);
-   const paragraphs=page.locator('.prose p,.page-section p,.event-row__summary,.home-hero__lead,.home-news__summary,.card__body p,.page-header__lead,.training-tracks p,.course-grid p,.collaboration-list p,.learning-path p,.learning-records p,.process-grid p,.preparation-grid p,.contact-grid .muted,.contact-faq p,.advisory-list p,.equipment-features p');
+   const paragraphs=page.locator('.page-section p:not(.event-row p),.event-row__summary,.home-hero__lead,.home-news__summary,.card__body p,.page-header__lead,.module li,.step-list p,.scope-item p,.faq dd,.project__summary,.advisory-list p,.member-list p,.timeline__item p,.check-list li');
    expect(await paragraphs.evaluateAll(nodes=>nodes.every(n=>parseFloat(getComputedStyle(n).fontSize)>=16)),`${width}px ${route} 正文`).toBe(true);
   }
  }
