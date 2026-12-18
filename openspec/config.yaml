@@ -24,6 +24,7 @@ context: |
 
   ## 工作流程（必須遵守）
   1. 先以 OpenSpec change 撰寫 proposal、spec delta 與 tasks，再實作；完成後 archive。
+     規格與 change 一律放在 repo 的 openspec/，並隨 PR 提交；不要另外維護其他副本。
   2. 不直接修改 main：每次更新都在新分支進行並開 PR。
   3. 將改過的頁面建置後，發布成只有維護者看得到的私人預覽給維護者確認。
   4. 維護者明確確認預覽沒問題後才合併 PR。
