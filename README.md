@@ -1,13 +1,13 @@
 # 國立臺灣大學無人載具研發設計中心
 
-繁體中文與英文靜態網站（React、TypeScript、Vite 預先算繪，Tailwind CSS、Radix UI 與 Lucide）。中英各21頁，共42個內容頁與兩個404頁：首頁、關於中心（中心簡介、組織人員、設備與平台）、研究計畫、教育訓練、產學合作、最新消息（含國際交流檢視）、聯絡我們，以及各活動內頁。
+繁體中文與英文靜態網站（React、TypeScript、Vite 預先算繪，Tailwind CSS、Radix UI 與 Lucide）。中英各21頁，共42個內容頁與兩個404頁：首頁、關於中心（單頁；/about/people/、/about/facilities/ 為舊網址，呈現同一頁並轉到對應錨點）、研究計畫、教育訓練、產學合作、最新消息（含國際交流檢視）、聯絡我們，以及各活動內頁。
 
-主選單依序為關於中心（下拉三頁）、研究計畫（/collaboration/projects/）、教育訓練、產學合作、最新消息，右側為語言切換與「聯絡我們」。水平主選單在中文版寬度 860px 以上、英文版 1024px 以上顯示，較窄時改為選單按鈕。/international/ 是最新消息清單的國際交流檢視，不列入主選單與頁尾導覽。
+主選單依序為關於中心（單一連結，無下拉）、研究計畫（/collaboration/projects/）、教育訓練、產學合作、最新消息，右側為語言切換與「聯絡我們」。水平主選單在中文版寬度 860px 以上、英文版 1024px 以上顯示，較窄時改為選單按鈕。/international/ 是最新消息清單的國際交流檢視，不列入主選單與頁尾導覽。
 
 ## 程式與樣式位置
 
 - src/App.tsx：網站內容、路由與外框（頁首、主要內容、合作洽詢區塊、頁尾）。
-- src/pages/*.tsx：各頁內容；src/components/*.tsx：共用元件（PageHeader、PageBody 頁內目錄、AboutNav 關於中心次導覽、Card、Tag、StepList、EventRow、StatList、Media 等，每個檔案開頭有用法說明）。關於中心三頁為全寬區塊加次導覽，不使用頁內目錄。
+- src/pages/*.tsx：各頁內容；src/components/*.tsx：共用元件（PageHeader、PageBody 頁內目錄、AboutNav 關於中心頁內錨點列、Card、Tag、StepList、EventRow、StatList、Media 等，每個檔案開頭有用法說明）。關於中心為單一頁：全寬區塊加 sticky 錨點列，不使用 PageBody 頁內目錄。
 - src/styles/tokens.css 定義顏色、字級、間距等 tokens，是唯一可出現色碼的檔案；base.css、components.css 為共用樣式，src/styles/pages/<頁面>.css 為各頁樣式。
 - 設計依據見 openspec/changes/redesign-site-layout/design.md。
 

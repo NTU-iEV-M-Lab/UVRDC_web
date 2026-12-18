@@ -2,7 +2,7 @@ import type {SiteData} from '../../content/types';
 import type {Locale,PublicContent} from '../../content/localization';
 import {languagePath,localeFromPath} from './locale';
 import {translate} from './i18n';
-import {aboutNavigation} from './about-navigation';
+import {aboutAliases} from './about-navigation';
 export type Route={path:string;title:string;description:string;section:string;kind:'page'|'event'|'not-found';slug?:string;locale:Locale};
 /** Top-level static pages (route generation order; paths must not change). */
 const pages=[['/','首頁'],['/about/','關於中心'],['/education/','教育訓練'],['/collaboration/','產學合作'],['/international/','國際交流'],['/news/','最新消息'],['/contact/','聯絡我們']] as const;
@@ -22,7 +22,8 @@ const descriptions:Record<string,string>={
 };
 export function getRoutes(data:SiteData,locale:Locale='zh-Hant'):Route[]{return [
  ...pages.map(([path,title]):Route=>({path:languagePath(path,locale),title:translate(locale,title),description:translate(locale,descriptions[path]),section:languagePath(path,locale),kind:'page',locale})),
- ...aboutNavigation.slice(1).map(({path,label}):Route=>({path:languagePath(path,locale),title:translate(locale,label),description:translate(locale,descriptions[path]),section:languagePath('/about/',locale),kind:'page',locale})),
+ // Former 關於中心 sub-pages: same merged page (own title/description), redirected to its anchor on the client.
+ ...aboutAliases.map(({path,label}):Route=>({path:languagePath(path,locale),title:translate(locale,label),description:translate(locale,descriptions[path]),section:languagePath('/about/',locale),kind:'page',locale})),
  {path:languagePath('/collaboration/projects/',locale),title:translate(locale,'研究計畫'),description:translate(locale,descriptions['/collaboration/projects/']),section:languagePath('/collaboration/',locale),kind:'page',locale},
  ...data.events.map(e=>({path:languagePath(`/news/${e.slug}/`,locale),title:e.title,description:e.summary,section:languagePath('/news/',locale),kind:'event' as const,slug:e.slug,locale})),
 ];}

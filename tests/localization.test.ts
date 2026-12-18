@@ -7,6 +7,7 @@ import {englishCenter} from '../content/en/center';
 import {englishEvents} from '../content/en/events';
 import {getAllRoutes,getRoutes,resolveRoute} from '../src/lib/routes';
 import {languagePath,contentPath} from '../src/lib/locale';
+import {aboutAliasTarget} from '../src/lib/about-navigation';
 import {metadata} from '../scripts/metadata';
 import {load} from 'cheerio';
 
@@ -64,4 +65,15 @@ test('正式雙語metadata有各自canonical、互指hreflang與正確locale',()
   assert.equal($('meta[property="og:locale"]').attr('content'),route.locale==='en'?'en_US':'zh_TW');
   assert.equal($('meta[property="og:site_name"]').attr('content'),(route.locale==='en'?en:zh).institution.name);
  }
+});
+test('舊關於中心子頁網址對應到合併頁的錨點',()=>{
+ assert.equal(aboutAliasTarget('/about/people/',''),'/about/#director');
+ assert.equal(aboutAliasTarget('/about/facilities/',''),'/about/#facilities');
+ assert.equal(aboutAliasTarget('/about/people/','#advisory-committee'),'/about/#advisory-committee');
+ assert.equal(aboutAliasTarget('/about/people/','#center-members'),'/about/#center-members');
+ assert.equal(aboutAliasTarget('/about/facilities/','#equipment-avl'),'/about/#equipment-avl');
+ assert.equal(aboutAliasTarget('/about/facilities/','#research-foundation'),'/about/#facilities');
+ assert.equal(aboutAliasTarget('/about/facilities/','#unknown'),'/about/#facilities');
+ assert.equal(aboutAliasTarget('/about/','#director'),undefined);
+ assert.equal(languagePath(aboutAliasTarget('/about/people/','#director')!,'en'),'/en/about/#director');
 });

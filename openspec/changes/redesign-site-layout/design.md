@@ -35,18 +35,18 @@
 - **EventRow**（活動列，全站共用）：左側縮圖（16:10、`--r-lg`、`object-fit:cover`；沒有 `image` 時用既有 TopicGraphic 簡化版），右側：meta 列（日期・形式・地區・狀態標籤）、標題（h3）、兩行摘要、中心角色標籤。整列可點。手機改為上圖下文。
 - **StatList**：一列 3–5 個數字＋說明（`dl`），數字 `--fs-2xl`。
 - **PageHeader**：麵包屑、小標籤、h1、說明；選填右側圖片（桌機佔 5/12，手機在下方）。底色 `--c-surface`，無裝飾圓環。
-- **PageBody**：桌機 ≥1024px 為兩欄：左 220px sticky 頁內目錄（列出本頁各 `section[id]` 的 h2，`nav aria-label=本頁目錄`，目前區塊以 IntersectionObserver 標示 `aria-current`，無 JS 時仍是可用的錨點清單）＋右側內容欄（用滿剩餘寬度，段落文字最大行寬 46em，卡片格線用滿欄寬）。<1024px 目錄改為 PageHeader 下方可橫向捲動的錨點列。關於中心三頁不使用 PageBody（見下方 AboutNav）。
-- **AboutNav**（關於中心三頁）：PageHeader 下方一條全寬次導覽（三頁文字連結，目前頁底線＋`aria-current="page"`；桌機 ≥1024px sticky 於頁首下方；窄螢幕可橫向捲動，尚有隱藏項目時右緣漸隱）。其後為全寬區塊，`--c-bg`／`--c-surface` 交替，各 `section[id]` 內以 `.container` 放 SectionHeading 與內容（段落仍限 46em）。不使用頁內目錄與資料夾式分頁。
+- **PageBody**：桌機 ≥1024px 為兩欄：左 220px sticky 頁內目錄（列出本頁各 `section[id]` 的 h2，`nav aria-label=本頁目錄`，目前區塊以 IntersectionObserver 標示 `aria-current`，無 JS 時仍是可用的錨點清單）＋右側內容欄（用滿剩餘寬度，段落文字最大行寬 46em，卡片格線用滿欄寬）。<1024px 目錄改為 PageHeader 下方可橫向捲動的錨點列。關於中心不使用 PageBody（見下方 AboutNav）。
+- **AboutNav**（`AboutAnchors`，關於中心單頁）：PageHeader 下方一條全寬錨點列（各區塊文字連結 `#id`，無 JS 時即為一般頁內連結）；所有寬度皆 sticky 於頁首下方，`html` 對應加大 `scroll-padding-top`，跳到錨點時標題不被遮住；IntersectionObserver 以「頂端已越過頁首＋錨點列下緣的最後一個區塊」為目前區塊，加底線與 `aria-current="location"`；窄螢幕可橫向捲動，尚有隱藏項目時右緣漸隱，目前連結自動捲入可見範圍。其後為全寬區塊，`--c-bg`／`--c-surface` 交替，各 `section[id]` 內以 `.container` 放 h2 與內容（段落仍限 46em）。
 - **CTA band**（合作洽詢）：深色底、一句話＋按鈕，全站頁尾前共用。
 - 編號「01／02」只用在**有順序的步驟**（合作程序、驗證階段），其餘清單不編號。
 
 ## 3. 頁首與導覽
 
 - 單層頁首（移除上方 utility bar）：左品牌；中主選單；右語言切換＋「聯絡我們」按鈕。深色底 `--c-ink`，高度 72px（手機 64px），sticky。
-- 主選單順序：關於中心（下拉：中心簡介／組織人員／設備與平台）、研究計畫（`/collaboration/projects/`）、教育訓練、產學合作、最新消息、（按鈕）聯絡我們。
+- 主選單順序：關於中心（單一連結，無下拉子選單）、研究計畫（`/collaboration/projects/`）、教育訓練、產學合作、最新消息、（按鈕）聯絡我們。
 - 「國際交流」不在主選單與頁尾導覽。`/news/` 與 `/international/` 為同一個清單元件的兩個檢視，位於 `/international/` 時主選單的「最新消息」顯示為目前項目。
 - 水平主選單保留至 860px（中文）／1024px（英文，標籤較長）；860–1179px 縮小間距、品牌標誌與字級（中文 <960px、英文 <1100px 選單字級 `--fs-sm`；英文 1024–1279px 品牌省略大學列，名稱分三行）。低於此寬度改用對話框選單。
-- 手機選單：首頁、關於中心（可展開）、研究計畫、教育訓練、產學合作、最新消息、聯絡我們（共 7 個頂層入口）。
+- 手機選單：首頁、關於中心、研究計畫、教育訓練、產學合作、最新消息、聯絡我們（共 7 個頂層入口）。
 - 頁尾：品牌＋一句定位、網站導覽（同主選單）、相關連結（維持 `related-links.ts`）、聯絡信箱、版權列。NTU 連結移到頁尾。
 
 ## 4. 各頁結構
@@ -61,20 +61,17 @@
 5. **CTA band**：跨院合作平台（三院名稱）＋合作洽詢按鈕。
 移除：CenterAction 四張故事卡、國際交流 bento、深色任務區、教育預告區、hero 底部標語列。
 
-### 中心簡介 `/about/`
-PageHeader（無右圖）＋AboutNav。全寬區塊：
-1. `#overview` 中心定位：左欄以 `institution.intro` 為大字主張句，其後現有段落；右欄 `event-forum-2024-main.webp` 照片與圖說。
-2. `#figures` 數字中的中心（surface）：StatList 五項——成立年、合作學院數（三院名稱為說明）、現任諮詢委員數、研究計畫數、交流與議程紀錄數（`summarizeCenterAction`，附年份範圍），皆由資料計算；下方一列「現任主任」（連到組織人員）與「設置依據」設置辦法連結。
-3. `#mission` 核心業務：四欄無框（圖示、標題、說明、文字連結），欄間細線；手機改為上下排列、橫向分隔線。
-4. `#timeline` 發展歷程（surface）：桌機每個年份一欄（含成立年），活動多的年份跨兩欄（每欄至多 4 筆，依日期由上而下再換欄）；<1180px 依年份上下排列，年份內用自動欄格線。
-5. `#explore` 兩個整塊可點的連結面板：`#people` 組織人員（主任照片、姓名、委員與成員人數）、`#facilities` 設備與平台（載具照片與三類平台名稱），各有「查看…」提示。
-保留既有 `aboutAnchorTarget` 舊錨點轉址行為。
+### 關於中心 `/about/`（單頁）
+三頁內容合併為一頁，以頁內錨點導覽；文字精簡、不重複，不放「前往其他頁」的連結面板。PageHeader（h1「關於中心」＋一句說明，無右圖）＋AboutNav 錨點列。全寬區塊依序（桌機上下留白 56px）：
+1. `#overview` 中心簡介：左欄 `institution.intro` 大字主張句＋至多兩段短文（`institution.description` 與成立段落），右欄 `event-forum-2024-main.webp`（16:9）與圖說；其下緊接 StatList（不另設標題）：成立年、合作學院數（三院名稱為說明）、現任諮詢委員數、研究計畫數、交流與議程紀錄數（`summarizeCenterAction`，附年份範圍），皆由資料計算，保留統計範圍說明。
+2. `#mission` 核心業務（surface）：四欄無框（圖示、標題、說明取第一句、文字連結），欄間細線；手機改為上下排列。應用研究連到 `/about/#facilities`。
+3. `#director` 中心主任：左 220px 照片（圖片來源）、右側姓名＋英文名、職稱與單位、學歷一行、專長 Tag、經歷重點；背景段落、兩段經歷與外部連結收在同欄下方一個預設關閉的 `details`「完整學經歷」。
+4. `#organization` 組織與成員（surface）：兩欄。左：h3 組織架構，三步驟由上而下（跨院基礎→諮詢與監督→業務推動）、一句說明與設置辦法連結；右：`#center-members` h3 中心成員，簡單清單（姓名｜身分；使用者指示：不放照片、學經歷，也不預留空位或假頭像）。保留 `data-team-member`、`data-person-name`。
+5. `#advisory-committee` 諮詢委員：一句說明＋`<table>`（姓名 `th scope=row`｜單位與職稱｜備註：當然委員或任期），列高精簡；手機每列改為堆疊區塊；任期已屆委員維持 `details` 收合並使用同一表格。保留 `data-member`。
+6. `#facilities` 設備與平台（surface）：`facilities.description` 一句＋研究範疇 Tag；`#vehicle-platforms` 三張等寬卡片（16:9 圖框、`contain`、類型 Tag、標題、一句說明，保留 `data-platform`；手機改為左小圖右文字）；`#equipment-avl` 沿用同一三欄格線：說明欄（h3、一句說明、洽詢連結）＋兩張 AVL 照片並排含圖說，其下三欄無框特點（h4＋一句）。四旋翼直式照片不放在此頁。
+7. `#timeline` 發展歷程：桌機每個年份一欄（含成立年），活動多的年份跨兩欄（每欄至多 4 筆，依日期由上而下再換欄）；<1180px 依年份上下排列，年份內用自動欄格線。
 
-### 組織人員 `/about/people/`
-PageHeader＋AboutNav。`#director` 主任：左 280px 照片（`--r-lg`、圖片來源）、右側姓名大字、英文名、職稱與單位、學歷背景、專長 Tag、經歷重點；下方兩段經歷為兩欄文字（無框），外部連結為一列文字連結。`#organization`（surface）：三步驟組織圖置中、說明段落與設置辦法連結。`#center-members` 成員：單一有框清單（姓名｜身分；使用者指示：只列姓名與身分，不放照片、學經歷，也不預留空位或假頭像）。`#advisory-committee`（surface）諮詢委員：桌機為 `<table>`（姓名 `th scope=row`｜單位與職稱｜備註：當然委員或任期），手機每列改為堆疊區塊；任期已屆委員維持 `details` 收合並使用同一表格。保留 `data-member`、`data-team-member`、`data-person-name` 屬性。
-
-### 設備與平台 `/about/facilities/`
-PageHeader＋AboutNav。`#research-foundation`：左側文字與研究範疇 Tag，右側四旋翼直式照片以 4:5 裁切（保留風扇、紙箱與機體；圖說含「檢視完整圖片」）。`#vehicle-platforms`（surface）：三張等寬卡片（同比例圖框、`contain`、類型 Tag、標題、說明，保留 `data-platform`），≤800px 單欄；其下圖像來源說明與連結。`#equipment-avl`：兩張 AVL 照片並排含圖說，其下三欄無框特點（欄間細線），連到聯絡我們。
+舊網址 `/about/people/`、`/about/facilities/` 保留為路由（42 條路徑不變、各自標題與 canonical），呈現同一頁；有 JS 時立即 `location.replace` 到 `/about/#director`／`/about/#facilities`（保留 base 與語言；網址片段若是本頁既有錨點則沿用，`#research-foundation` 對應 `#facilities`），見 `aboutAliasTarget`。
 
 ### 研究計畫 `/collaboration/projects/`
 PageHeader 下 StatList（計畫總數、執行中／已完成數、文件年份範圍）。兩組（`#collaborative-projects`、`#wu-projects`）各為**全部展開**的清單 Card：狀態 Tag、標題、文件日期、`dl`（主持人、中心角色、執行期間）、摘要、公開資料連結。保留 `data-project`。麵包屑上層改為首頁（研究計畫已是頂層項目）。

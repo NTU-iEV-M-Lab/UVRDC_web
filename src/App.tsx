@@ -8,8 +8,6 @@ import {Footer} from './components/Footer';
 import {CtaBand} from './components/CtaBand';
 import {Home} from './pages/Home';
 import {About} from './pages/About';
-import {People} from './pages/People';
-import {Facilities} from './pages/Facilities';
 import {Projects} from './pages/Projects';
 import {Education} from './pages/Education';
 import {Collaboration} from './pages/Collaboration';
@@ -21,8 +19,9 @@ import {NotFound} from './pages/NotFound';
 const pages:Record<string,()=>ReactNode>={
  '/':()=><Home/>,
  '/about/':()=><About/>,
- '/about/people/':()=><People/>,
- '/about/facilities/':()=><Facilities/>,
+ // Former sub-pages: the same page; About moves them to /about/#director and /about/#facilities.
+ '/about/people/':()=><About/>,
+ '/about/facilities/':()=><About/>,
  '/education/':()=><Education/>,
  '/collaboration/':()=><Collaboration/>,
  '/collaboration/projects/':()=><Projects/>,
