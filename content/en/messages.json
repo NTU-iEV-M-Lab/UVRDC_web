@@ -382,5 +382,17 @@
   "地址": "Address",
   "網址": "Website",
   "聯絡方式": "Contact details",
-  "常見問題": "Frequently asked questions"
+  "常見問題": "Frequently asked questions",
+  "數字中的中心": "The Center in numbers",
+  "交流與議程紀錄只計已結束的活動；諮詢委員為現任名單。": "Exchange and program records count completed events only; Advisory Committee members are the current roster.",
+  "中心任務": "Mission",
+  "組織人員與設備平台": "People and facilities",
+  "諮詢委員 {0} 位": "{0} advisory members",
+  "中心成員 {0} 位": "{0} Center members",
+  "中心團隊": "Center team",
+  "姓名": "Name",
+  "單位與職稱": "Affiliation and title",
+  "備註": "Notes",
+  "研究基礎": "Research foundation",
+  "研究範疇": "Research areas"
 }

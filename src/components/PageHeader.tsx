@@ -6,7 +6,6 @@
  *   <PageHeader eyebrow="關於中心" title={t('組織人員')} description={t('…')}
  *     parents={[{to:'/about/',label:'關於中心'}]} image="assets/event-forum-2024-main.webp"/>
  * `children` renders under the description (tags, English title, …).
- * `tabs` renders a page-level tab row on the header's bottom edge (see AboutTabs).
  */
 import type {ReactNode} from 'react';
 import {ChevronRight} from 'lucide-react';
@@ -29,8 +28,6 @@ export type PageHeaderProps={
  image?:string;
  imageCaption?:boolean;
  children?:ReactNode;
- /** Page-level tabs attached to the bottom edge of the header (e.g. the About pages). */
- tabs?:ReactNode;
 };
 
 export function Breadcrumb({parents=[],current}:{parents?:Crumb[];current:string}){
@@ -42,9 +39,9 @@ export function Breadcrumb({parents=[],current}:{parents?:Crumb[];current:string
  </ol></nav>;
 }
 
-export function PageHeader({title,crumbLabel,eyebrow,description,parents,image,imageCaption=true,children,tabs}:PageHeaderProps){
+export function PageHeader({title,crumbLabel,eyebrow,description,parents,image,imageCaption=true,children}:PageHeaderProps){
  const {t}=useSite();
- return <header className={`page-header${image?' page-header--with-image':''}${tabs?' page-header--tabs':''}`}>
+ return <header className={`page-header${image?' page-header--with-image':''}`}>
   <div className="container page-header__inner">
    <div className="page-header__text">
     <Breadcrumb parents={parents} current={crumbLabel??String(title)}/>
@@ -55,6 +52,5 @@ export function PageHeader({title,crumbLabel,eyebrow,description,parents,image,i
    </div>
    {image&&<Media file={image} className="page-header__media" caption={imageCaption} priority fit="cover"/>}
   </div>
-  {tabs&&<div className="container page-header__tabs">{tabs}</div>}
  </header>;
 }
