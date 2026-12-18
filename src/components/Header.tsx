@@ -1,16 +1,20 @@
 /**
  * Site header (single dark bar, sticky): brand · main navigation (關於中心, 研究計畫,
  * 教育訓練, 產學合作, 最新消息 — plain links, no submenu) · language switch · 聯絡我們 button.
- * There is no collapsed menu at any width: from 860px (zh) / 1024px (en) everything sits on
- * one row; below that the navigation becomes a second row under the brand (wrapping to two
- * lines on phones) and 聯絡我們 joins it as a plain link (mobile.css).
+ * From 860px (zh) / 1024px (en) everything sits on one row. On tablets and small laptops
+ * (601px up to that) the navigation becomes a second row under the brand and 聯絡我們 joins
+ * it as a plain link (mobile.css). On phones (≤600px) the header is one short row — brand
+ * and a menu button — and the button opens a compact one-column panel (MobileMenu) with the
+ * six pages and the language switch.
  * In the two-row layout, scrolling down slides the brand row away and keeps the navigation row;
  * any upward scroll brings it back. The header publishes its height as --header-h and the
  * brand row's height as --nav-offset on <html> so sticky bars sit right under it.
  * `isCurrent()` is exported so other navigation (footer) marks the same current item;
  * 最新消息 is current on /news/…, and on /international/ (a view of the same list).
  */
-import {useEffect,useRef,type RefObject} from 'react';
+import {useEffect,useRef,useState,type RefObject} from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import {Menu,X} from 'lucide-react';
 import {navigation} from '../lib/routes';
 import {languagePath} from '../lib/locale';
 import {withBase} from '../lib/paths';
@@ -36,6 +40,32 @@ const topLinks=navigation.filter(([to])=>to!=='/contact/');
 
 /** Width (px) from which brand, navigation and actions share one row; matches mobile.css. */
 export const desktopNavMin={'zh-Hant':860,en:1024} as const;
+
+/** Widest phone width (px): at or below it the navigation lives in MobileMenu; matches mobile.css. */
+export const phoneMax=600;
+
+/** Compact one-column panel under the header bar (non-modal: the page stays put, a tap outside or Esc closes it). */
+function MobileMenu(){
+ const {t,path}=useSite();
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{const query=window.matchMedia(`(min-width: ${phoneMax+1}px)`);const close=()=>{if(query.matches)setOpen(false);};query.addEventListener('change',close);return()=>query.removeEventListener('change',close);},[]);
+ return <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
+  <Dialog.Trigger className="menu-trigger" aria-label={t(open?'關閉選單':'開啟選單')}>{open?<X size={24} aria-hidden="true"/>:<Menu size={24} aria-hidden="true"/>}</Dialog.Trigger>
+  <Dialog.Portal>
+   <Dialog.Content className="mobile-menu" onCloseAutoFocus={event=>event.preventDefault()} onInteractOutside={event=>{if((event.target as Element|null)?.closest?.('.menu-trigger'))event.preventDefault();}}>
+    <Dialog.Title className="sr-only">{t('網站導覽')}</Dialog.Title>
+    <Dialog.Description className="sr-only">{t('國立臺灣大學無人載具研發設計中心主要頁面導覽')}</Dialog.Description>
+    <div className="mobile-menu__backdrop" aria-hidden="true" onClick={()=>setOpen(false)}/>
+    <div className="mobile-menu__panel">
+     <nav aria-label={t('手機導覽')}><ul className="mobile-menu__list">{navigation.map(([to,label])=>
+      <li key={to}><Link to={to} aria-current={isCurrent(path,to)?'page':undefined} onClick={()=>setOpen(false)}>{t(label)}</Link></li>)}
+     </ul></nav>
+     <LanguageSwitch className="language-switch--menu"/>
+    </div>
+   </Dialog.Content>
+  </Dialog.Portal>
+ </Dialog.Root>;
+}
 
 /** Keeps --header-h / --nav-offset current and hides the brand row while scrolling down. */
 function useHeaderMetrics(header:RefObject<HTMLElement|null>,nav:RefObject<HTMLElement|null>){
@@ -83,6 +113,7 @@ export function Header(){
    <div className="site-header__actions">
     <LanguageSwitch className="language-switch--header"/>
     <Link to="/contact/" className="header-contact" aria-current={path==='/contact/'?'page':undefined}>{t('聯絡我們')}</Link>
+    <MobileMenu/>
    </div>
   </div></header>
  </>;

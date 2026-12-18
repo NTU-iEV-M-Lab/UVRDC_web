@@ -9,7 +9,7 @@
 - src/App.tsx：網站內容、路由與外框（頁首、主要內容、合作洽詢區塊、頁尾）。
 - src/pages/*.tsx：各頁內容；src/components/*.tsx：共用元件（PageHeader、PageBody 頁內目錄、AboutNav 關於中心頁內錨點列、Card、Tag、StepList、EventRow、StatList、Media 等，每個檔案開頭有用法說明）。關於中心為單一頁：全寬區塊加 sticky 錨點列，不使用 PageBody 頁內目錄。
 - src/styles/tokens.css 定義顏色、字級、間距等 tokens，是唯一可出現色碼的檔案；base.css、components.css 為共用樣式，src/styles/pages/<頁面>.css 為各頁樣式。
-- src/styles/mobile.css 為窄螢幕層（最後載入）：860px（英文 1024px）以下導覽改為頁首第二列並可換行，700px 以下套用以 390px 為基準的等比字級與手機版面；桌機不受影響。
+- src/styles/mobile.css 為窄螢幕層（最後載入）：平板與小筆電（601px 到 860px，英文到 1024px）導覽改為頁首第二列並可換行，手機（600px 以下）為單列頁首加選單按鈕，700px 以下套用以 390px 為基準的等比字級與手機版面；桌機不受影響。
 - 設計依據見 openspec/changes/archive/2026-12-18-redesign-site-layout/design.md，現行規格見 openspec/specs/site-layout/spec.md。
 
 ## 開發與驗證

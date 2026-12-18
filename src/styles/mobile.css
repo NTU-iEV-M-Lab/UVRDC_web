@@ -1,9 +1,11 @@
 /*
  * Narrow-screen layer (openspec change improve-mobile-layout), loaded last.
  * Follows the lab site's approach (ivlab-web improve-mobile-layout):
- *  - The top navigation stays a horizontal bar at every width. Below 860px (zh) / 1024px (en)
- *    it becomes a second header row that wraps (two lines on phones) — no collapsed menu,
- *    no sideways scrolling. Scrolling down slides the brand row away; the nav row stays.
+ *  - Phones (≤600px): one short header row — brand and a menu button that opens a compact
+ *    one-column panel (pages + language switch).
+ *  - Tablets and small laptops (601px up to 860px zh / 1024px en): the navigation stays a
+ *    horizontal bar as a second header row (no sideways scrolling). Scrolling down slides the
+ *    brand row away; the nav row stays.
  *  - ≤700px: one type scale based on 390px that scales with the viewport (~1.2 steps,
  *    body 16px, nothing under 14px), tighter rhythm, compact event rows, sticky in-page bars,
  *    collapsible course-module details. Media stay full width and stacked.
@@ -40,7 +42,13 @@ html.header-hidden{--sticky-top:calc(var(--header-h) - var(--nav-offset,0px))}
  .site-header--en .desktop-nav .primary-nav-list>li>a{min-height:40px;padding:0;font-size:var(--fs-base)}
  .site-header--en .desktop-nav .primary-nav-list>li>a[aria-current=page]::after{left:0;right:0;bottom:4px}
 }
-@media(max-width:600px){:root{--header-h:148px}}
+/* Phones: one row (brand · menu button); the navigation and language switch move into the menu. */
+@media(max-width:600px){
+ :root,html:has(.site-header--en){--header-h:64px}
+ .site-header .site-header__inner{flex-wrap:nowrap;height:var(--header-h);padding-top:0}
+ .site-header .desktop-nav,.site-header .language-switch--header{display:none}
+ .site-header .menu-trigger{display:inline-flex}
+}
 @media(prefers-reduced-motion:reduce){.site-header,.page-toc,.about-anchors{transition:none}}
 
 @media(max-width:700px){
@@ -182,4 +190,10 @@ html.header-hidden{--sticky-top:calc(var(--header-h) - var(--nav-offset,0px))}
 @media(max-width:700px){
  .breadcrumb li:nth-child(n+3):last-child{display:none}
  .breadcrumb li:nth-last-child(2):not(:first-child)>svg{display:none}
+}
+
+/* Wider fallback fonts (e.g. DejaVu Sans) can push the English name to a third line on the
+   narrowest phones: keep that lockup tight so the header stays short. */
+@media (max-width:400px){
+ .site-header .center-brand--en .center-brand__english-primary{line-height:1.2}
 }
