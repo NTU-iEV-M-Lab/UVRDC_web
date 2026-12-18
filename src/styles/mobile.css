@@ -1,10 +1,63 @@
 /*
- * Mobile layer (openspec change improve-mobile-layout).
- * Everything here is scoped to ≤700px; desktop and tablet are untouched.
- * Loaded last so it can tighten the shared components without editing them.
+ * Narrow-screen layer (openspec change improve-mobile-layout), loaded last.
+ * Follows the lab site's approach (ivlab-web improve-mobile-layout):
+ *  - The top navigation stays a horizontal bar at every width. Below 860px (zh) / 1024px (en)
+ *    it becomes a second header row that wraps (two lines on phones) — no collapsed menu,
+ *    no sideways scrolling. Scrolling down slides the brand row away; the nav row stays.
+ *  - ≤700px: one type scale based on 390px that scales with the viewport (~1.2 steps,
+ *    body 16px, nothing under 14px), tighter rhythm, compact event rows, sticky in-page bars,
+ *    collapsible course-module details. Media stay full width and stacked.
+ * Desktop (≥1024px) is unchanged.
  */
+
+/* ---------- Header: navigation as a second row when one row is too narrow ---------- */
+.site-header{transition:transform .25s ease}
+html.header-hidden .site-header{transform:translateY(calc(-1 * var(--nav-offset,0px)))}
+html.header-hidden{--sticky-top:calc(var(--header-h) - var(--nav-offset,0px))}
+.page-toc,.about-anchors{transition:top .25s ease}
+.about-anchors{top:var(--sticky-top,var(--header-h))}
+@media(max-width:859px){
+ :root{--header-h:112px}
+ .site-header .site-header__inner{flex-wrap:wrap;height:auto;column-gap:var(--s-3);row-gap:0;padding-top:var(--s-2)}
+ .site-header .brand{flex:1 1 0;max-width:none;min-height:48px;align-items:center}
+ .site-header .site-header__actions{margin-left:auto}
+ .site-header .header-contact{display:none}
+ .site-header .desktop-nav{order:3;flex:0 0 auto;width:calc(100% + var(--gutter));margin:var(--s-2) calc(var(--gutter) / -2) 0;border-top:1px solid var(--c-ink-2)}
+ .site-header .primary-nav-list{flex-wrap:wrap;gap:0 var(--s-5);padding:var(--s-1) calc(var(--gutter) / 2)}
+ .site-header .primary-nav-list__contact{display:block}
+ .site-header .desktop-nav .primary-nav-list>li>a{min-height:40px;padding:0;font-size:var(--fs-base)}
+ .site-header .desktop-nav .primary-nav-list>li>a[aria-current=page]::after{left:0;right:0;bottom:4px}
+}
+@media(min-width:860px) and (max-width:1023px){
+ html:has(.site-header--en){--header-h:112px}
+ .site-header--en .site-header__inner{flex-wrap:wrap;height:auto;column-gap:var(--s-3);row-gap:0;padding-top:var(--s-2)}
+ .site-header--en .brand{flex:1 1 0;max-width:none;min-height:48px;align-items:center}
+ .site-header--en .site-header__actions{margin-left:auto}
+ .site-header--en .header-contact{display:none}
+ .site-header--en .desktop-nav{order:3;flex:0 0 auto;width:calc(100% + var(--gutter));margin:var(--s-2) calc(var(--gutter) / -2) 0;border-top:1px solid var(--c-ink-2)}
+ .site-header--en .primary-nav-list{flex-wrap:wrap;gap:0 var(--s-5);padding:var(--s-1) calc(var(--gutter) / 2)}
+ .site-header--en .primary-nav-list__contact{display:block}
+ .site-header--en .desktop-nav .primary-nav-list>li>a{min-height:40px;padding:0;font-size:var(--fs-base)}
+ .site-header--en .desktop-nav .primary-nav-list>li>a[aria-current=page]::after{left:0;right:0;bottom:4px}
+}
+@media(max-width:600px){:root{--header-h:148px}}
+@media(prefers-reduced-motion:reduce){.site-header,.page-toc,.about-anchors{transition:none}}
+
 @media(max-width:700px){
- :root{--section-space:44px}
+ :root{
+  --section-space:44px;
+  /* Type scale: 390px reference, scales with the viewport (≈30 / 26 / 21 / 18 / 16 / 14px). */
+  --fs-sm:clamp(.875rem,3.6vw,.9375rem);
+  --fs-base:clamp(1rem,4.1vw,1.0625rem);
+  --fs-md:clamp(1.0625rem,4.6vw,1.25rem);
+  --fs-lg:clamp(1.25rem,5.4vw,1.5rem);
+  --fs-xl:clamp(1.5rem,6.6vw,2rem);
+  --fs-2xl:clamp(1.75rem,7.7vw,2.25rem);
+  --fs-display:var(--fs-2xl);
+  --lh-body:1.75;
+ }
+ .site-header .center-brand--header .center-brand__chinese{font-size:var(--fs-base)}
+ .desktop-nav .primary-nav-list>li>a{font-size:clamp(.9375rem,3.85vw,1rem)}
 
  /* ---------- Rhythm: tighter cards, headings and section gaps ---------- */
  .section-heading{margin-bottom:var(--s-5)}
@@ -17,6 +70,8 @@
  .card__icon{width:36px;height:36px}
  .card__icon svg{width:20px;height:20px}
  .card-grid{gap:var(--s-3)}
+ /* Home core services: icon + title + three lines; the card links to the full page. */
+ .home-missions .card__body p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
  .page-body{padding-bottom:var(--s-7);gap:var(--s-5)}
  .page-section+.page-section,.page-body__content>*+.page-section{margin-top:var(--s-7)}
  .page-section>h2{font-size:var(--fs-lg)}
@@ -40,7 +95,7 @@
 
  /* ---------- In-page TOC: sticky strip under the site header ---------- */
  .page-body__aside{display:contents}
- .page-toc{position:sticky;top:var(--header-h);z-index:20;background:var(--c-bg)}
+ .page-toc{position:sticky;top:var(--sticky-top,var(--header-h));z-index:20;background:var(--c-bg)}
  .page-toc ol{
   scrollbar-width:none;
   -webkit-mask-image:linear-gradient(to right,transparent 0,var(--c-ink) 16px,var(--c-ink) calc(100% - 32px),transparent 100%);
@@ -48,7 +103,7 @@
  }
  .page-toc ol::-webkit-scrollbar{display:none}
  .page-toc a{min-height:44px}
- .page-body__content section[id]{scroll-margin-top:calc(var(--header-h) + 56px)}
+ .page-body__content section[id]{scroll-margin-top:calc(var(--sticky-top,var(--header-h)) + 56px)}
 
  /* ---------- Events: thumbnail + text rows ---------- */
  .event-list>li{padding-block:var(--s-4)}
@@ -82,13 +137,6 @@
  .home-news__lead h3{font-size:var(--fs-md)}
  .home-news__summary{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
- /* Horizontal card rail (home missions and featured projects). */
- .card-rail{display:flex;gap:var(--s-3);margin-inline:calc(var(--gutter) / -2);padding:0 calc(var(--gutter) / 2) var(--s-2);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:calc(var(--gutter) / 2);overscroll-behavior-x:contain;scrollbar-width:none}
- .card-rail::-webkit-scrollbar{display:none}
- .card-rail>*{flex:0 0 82%;scroll-snap-align:start}
- .card-rail .card__body p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:4;-webkit-box-orient:vertical}
- .card-rail:focus-visible{outline:var(--focus-ring);outline-offset:2px}
- .rail-hint{display:flex;align-items:center;gap:var(--s-1);margin-top:var(--s-2);color:var(--c-muted);font-size:var(--fs-sm)}
 
  /* ---------- Education: modules collapse their details ---------- */
  .module{padding:var(--s-4)}
@@ -99,9 +147,8 @@
  /* ---------- Footer ---------- */
  .site-footer__top{gap:var(--s-5)}
 }
-/* Rail hint and the details toggle only exist on phones. */
+/* The course-module toggle only exists on phones. */
 @media(min-width:701px){
- .rail-hint{display:none}
  .module__details{display:contents}
  .module__details>summary{display:none}
 }

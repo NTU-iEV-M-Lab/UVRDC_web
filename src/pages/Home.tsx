@@ -1,4 +1,4 @@
-import {ArrowRight,ChevronsRight,FlaskConical} from 'lucide-react';
+import {ArrowRight,FlaskConical} from 'lucide-react';
 import {useSite} from '../lib/site-context';
 import {missionIcons,missionLinks} from '../lib/missions';
 import {summarizeCenterAction,participationLabels} from '../lib/center-action';
@@ -70,10 +70,9 @@ function LatestNews(){
 
 function Missions(){
  const {t,data}=useSite();
- return <section className="section section--surface" aria-labelledby="home-missions-heading"><div className="container">
+ return <section className="section section--surface home-missions" aria-labelledby="home-missions-heading"><div className="container">
   <SectionHeading id="home-missions-heading" eyebrow="核心業務" title={t('跨院研究整合與技術應用')} description={t('以應用研究、教育訓練、產學合作及國際交流為核心，推動無人載具技術與人才發展。')}/>
-  <div className="card-grid card-grid--4 card-grid--stretch card-rail">{data.missions.map((mission,index)=>{const Icon=missionIcons[index]||FlaskConical;return <Card key={mission.title} icon={<Icon size={24}/>} title={mission.title} to={missionLinks[index]}><p>{mission.text}</p></Card>;})}</div>
-  <RailHint/>
+  <div className="card-grid card-grid--4 card-grid--stretch">{data.missions.map((mission,index)=>{const Icon=missionIcons[index]||FlaskConical;return <Card key={mission.title} icon={<Icon size={24}/>} title={mission.title} to={missionLinks[index]}><p>{mission.text}</p></Card>;})}</div>
  </div></section>;
 }
 
@@ -83,20 +82,13 @@ function FeaturedProjects(){
  if(!projects.length)return null;
  return <section className="section" aria-labelledby="home-projects-heading"><div className="container">
   <SectionHeading id="home-projects-heading" eyebrow="研究計畫" title={t('近期研究計畫')} action={{to:'/collaboration/projects/',label:'所有研究計畫'}}/>
-  <div className="card-grid card-grid--3 card-rail" role="region" tabIndex={0} aria-label={t('近期研究計畫')}>{projects.map(project=><Card key={project.id} title={project.title} meta={<Tag>{t(projectStatusLabels[project.status])}</Tag>}>
+  <div className="card-grid card-grid--3">{projects.map(project=><Card key={project.id} title={project.title} meta={<Tag>{t(projectStatusLabels[project.status])}</Tag>}>
    <dl className="detail-list">
     {project.investigator&&<div><dt>{t('計畫主持人')}</dt><dd>{project.investigator}</dd></div>}
     <div><dt>{t('中心角色')}</dt><dd>{project.centerRole}</dd></div>
    </dl>
   </Card>)}</div>
-  <RailHint/>
  </div></section>;
-}
-
-/** Phone-only hint under a horizontal card rail (hidden ≥701px by CSS). */
-function RailHint(){
- const {t}=useSite();
- return <p className="rail-hint" aria-hidden="true">{t('左右滑動查看更多')}<ChevronsRight size={16}/></p>;
 }
 
 export function Home(){
