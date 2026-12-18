@@ -1,7 +1,8 @@
 /**
  * Site header (single dark bar, sticky): brand · main navigation (關於中心 dropdown,
  * 研究計畫, 教育訓練, 產學合作, 最新消息) · language switch · 聯絡我們 button.
- * Below 1180px the navigation moves into a dialog (MobileMenu) with 7 top-level entries.
+ * The horizontal bar stays down to 860px (zh) / 1024px (en, longer labels); below that the
+ * navigation moves into a dialog (MobileMenu) with 7 top-level entries.
  * `isCurrent()` is exported so other navigation (footer) marks the same current item;
  * 最新消息 is current on /news/…, and on /international/ (a view of the same list).
  */
@@ -40,10 +41,13 @@ export function LanguageSwitch({className=''}:{className?:string}){
 
 const topLinks=navigation.filter(([to])=>to!=='/about/'&&to!=='/contact/');
 
+/** Breakpoint (px) from which the horizontal bar replaces the menu; matches components.css. */
+export const desktopNavMin={'zh-Hant':860,en:1024} as const;
+
 function MobileMenu(){
- const {t,path}=useSite();
+ const {t,path,locale}=useSite();
  const [open,setOpen]=useState(false);
- useEffect(()=>{const query=window.matchMedia('(min-width: 1180px)');const close=()=>{if(query.matches)setOpen(false);};query.addEventListener('change',close);return()=>query.removeEventListener('change',close);},[]);
+ useEffect(()=>{const query=window.matchMedia(`(min-width: ${desktopNavMin[locale]}px)`);const close=()=>{if(query.matches)setOpen(false);};query.addEventListener('change',close);return()=>query.removeEventListener('change',close);},[locale]);
  const entries:Array<readonly [string,string]>=[['/','首頁'],...navigation];
  return <Dialog.Root open={open} onOpenChange={setOpen}>
   <Dialog.Trigger className="menu-trigger" aria-label={t('開啟選單')}><Menu size={24} aria-hidden="true"/></Dialog.Trigger>
@@ -72,7 +76,7 @@ export function Header(){
  const {t,path,locale,base}=useSite();
  return <>
   <a className="skip-link" href="#main">{t('跳至主要內容')}</a>
-  <header className="site-header"><div className="container site-header__inner">
+  <header className={`site-header site-header--${locale==='en'?'en':'zh'}`}><div className="container site-header__inner">
    <Link to="/" className="brand"><Brand locale={locale} base={base} priority className="center-brand--header"/><span className="sr-only">{t('首頁')}</span></Link>
    <NavigationMenuRoot className="desktop-nav" aria-label={t('主要導覽')} delayDuration={150}>
     <NavigationMenu.List className="primary-nav-list">

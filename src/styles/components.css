@@ -203,7 +203,32 @@
 .header-contact{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);border-radius:var(--r-sm);background:var(--c-primary);color:var(--c-bg);font-weight:var(--fw-bold);white-space:nowrap}
 .header-contact:hover,.header-contact[aria-current=page]{background:var(--c-primary-strong)}
 .menu-trigger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:calc(var(--s-2) * -1);color:var(--c-on-dark)}
-@media(max-width:1179px){.desktop-nav,.header-contact{display:none}.menu-trigger{display:inline-flex}.site-header__actions{margin-left:auto}}
+/* Horizontal bar down to 860px (zh) / 1024px (en, longer labels); below that the dialog menu.
+   Keep these widths in sync with MobileMenu's matchMedia query (Header.tsx). */
+@media(max-width:1179px){
+ .site-header__inner{gap:var(--s-4)}
+ .desktop-nav .primary-nav-list>li>a,.nav-submenu-trigger{padding:0 var(--s-2)}
+ .desktop-nav .primary-nav-list>li>a[aria-current=page]::after,.nav-submenu-trigger[data-current]::after{left:var(--s-2);right:var(--s-2)}
+ .site-header__actions{gap:var(--s-2);margin-left:0}
+ .header-contact{padding:0 var(--s-3)}
+}
+@media(min-width:1024px) and (max-width:1179px){
+ /* English: drop the university line and set the name in three short lines. */
+ .site-header .center-brand--en .center-brand__university{display:none}
+ .site-header .center-brand--en .center-brand__english-primary{font-size:var(--fs-sm)}
+ .site-header .center-brand--en .center-brand__english-primary>span{display:block}
+}
+@media(max-width:959px){.desktop-nav .primary-nav-list>li>a,.nav-submenu-trigger,.header-contact{font-size:var(--fs-sm)}}
+@media(max-width:1099px){.site-header--en :is(.desktop-nav .primary-nav-list>li>a,.nav-submenu-trigger,.header-contact){font-size:var(--fs-sm)}}
+@media(max-width:1023px){
+ .site-header__inner{gap:var(--s-3)}
+ .primary-nav-list{gap:0}
+ .site-header .center-brand--header{gap:var(--s-2)}
+ .site-header .center-brand--header .center-brand__icon{flex-basis:36px;width:36px;height:36px}
+ .site-header .center-brand--header .center-brand__chinese{font-size:var(--fs-base)}
+}
+@media(max-width:859px){.desktop-nav,.header-contact{display:none}.menu-trigger{display:inline-flex}.site-header__actions{margin-left:auto}}
+@media(max-width:1023px){.site-header--en .desktop-nav,.site-header--en .header-contact{display:none}.site-header--en .menu-trigger{display:inline-flex}.site-header--en .site-header__actions{margin-left:auto}}
 @media(max-width:600px){.language-switch--header{display:none}}
 .menu-overlay{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--c-ink) 72%,transparent)}
 .mobile-menu{position:fixed;top:0;right:0;z-index:50;width:min(400px,100%);height:100dvh;overflow-y:auto;padding:var(--s-4) var(--s-5) var(--s-6);background:var(--c-ink);color:var(--c-on-dark)}
