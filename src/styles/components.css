@@ -212,7 +212,7 @@
  .site-header__actions{gap:var(--s-2);margin-left:0}
  .header-contact{padding:0 var(--s-3)}
 }
-@media(min-width:1024px) and (max-width:1179px){
+@media(min-width:1024px) and (max-width:1279px){
  /* English: drop the university line and set the name in three short lines. */
  .site-header .center-brand--en .center-brand__university{display:none}
  .site-header .center-brand--en .center-brand__english-primary{font-size:var(--fs-sm)}
