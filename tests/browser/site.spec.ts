@@ -51,6 +51,34 @@ test('首頁四種寬度及手機七入口、鍵盤焦點與目前頁',async({pa
  await page.getByRole('button',{name:'開啟選單'}).click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('最新消息');
 });
 
+test('中等寬度保留水平主選單，頁首不溢出不換行',async({page})=>{
+ const check=async(prefix:string,width:number,horizontal:boolean)=>{
+  await page.setViewportSize({width,height:800});await page.goto(base+prefix);
+  const nav=page.locator('.desktop-nav');const trigger=page.locator('.menu-trigger');
+  if(horizontal){
+   await expect(nav).toBeVisible();await expect(trigger).toBeHidden();await expect(page.locator('.header-contact')).toBeVisible();
+   await expect(nav.locator('.primary-nav-list>li')).toHaveCount(5);
+   // 每個項目單行、觸控高度至少44px
+   for(const item of await nav.locator('.primary-nav-list>li>a,.nav-submenu-trigger').all()){
+    const box=await item.boundingBox();expect(box!.height,`${prefix} ${width}`).toBeGreaterThanOrEqual(44);expect(box!.height).toBeLessThan(60);
+   }
+  }else{await expect(nav).toBeHidden();await expect(trigger).toBeVisible();}
+  const fit=await page.locator('.site-header__inner').evaluate(inner=>{
+   const bounds=inner.getBoundingClientRect();
+   const boxes=[...inner.querySelectorAll<HTMLElement>('.brand,.desktop-nav .primary-nav-list>li,.language-switch--header a,.header-contact')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+   const overlap=boxes.some((a,i)=>boxes.some((b,j)=>j>i&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1));
+   return {overlap,inside:boxes.every(b=>b.left>=bounds.left-1&&b.right<=bounds.right+1&&b.top>=0&&b.bottom<=(inner.parentElement as HTMLElement).getBoundingClientRect().bottom+1),height:(inner.parentElement as HTMLElement).getBoundingClientRect().height};
+  });
+  expect(fit.overlap,`${prefix} ${width} 重疊`).toBe(false);expect(fit.inside,`${prefix} ${width} 超出頁首`).toBe(true);
+  expect(fit.height).toBeLessThanOrEqual(80);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${prefix} ${width}`).toBe(true);
+ };
+ for(const width of [860,900,1024,1180,1440])await check('',width,true);
+ await check('',859,false);
+ for(const width of [1024,1180,1440])await check('en/',width,true);
+ for(const width of [860,900,1023])await check('en/',width,false);
+});
+
 test('交流年份篩選、消息分類空結果重設與共用詳細網址',async({page})=>{
  await page.goto(base+'international/');await expect(page.locator('.event-row')).toHaveCount(11);
  const views=page.getByRole('navigation',{name:'消息分類'});
@@ -202,7 +230,9 @@ test('中心主任、組織架構及實體設備來源各自清楚',async({page}
   await expect(page.locator('.director-experience')).toContainText('Berkeley DeepDrive');
   await expect(page.locator('.director-experience')).toContainText('2019–2023');
   expect(await page.locator('.director__portrait img').evaluate(async(image:HTMLImageElement)=>{image.loading='eager';await image.decode();return image.naturalWidth;})).toBe(492);
-  await expect(page.locator('.advisory-current li')).toHaveCount(17);
+  await expect(page.locator('.advisory-current tbody tr')).toHaveCount(17);
+  await expect(page.locator('.advisory-current thead th[scope="col"]')).toHaveCount(3);
+  await expect(page.locator('.advisory-current tbody th[scope="row"]')).toHaveCount(17);
   await expect(page.locator('.advisory-ex-officio')).toHaveCount(0);
   await expect(page.locator('[data-team-member]')).toHaveCount(4);
   // 中心成員只列姓名與身分：無照片、無學經歷、無空白預留
@@ -214,10 +244,10 @@ test('中心主任、組織架構及實體設備來源各自清楚',async({page}
   // 諮詢委員直接展開：姓名、單位職稱與當然委員備註皆可見
   await expect(page.locator('.advisory-current button,.advisory-current summary')).toHaveCount(0);
   const dean=page.locator('.advisory-current [data-member="wu-tzong-lin"]');
-  await expect(dean).toContainText(language?'Ex officio member':'當然委員');await expect(dean.locator('p').first()).toBeVisible();
+  await expect(dean).toContainText(language?'Ex officio member':'當然委員');await expect(dean.locator('td').first()).toBeVisible();
   await expect(page.locator('#advisory-committee')).not.toContainText(/Convener|召集人/);
   const former=page.locator('.advisory-former');await former.locator('summary').click();
-  await expect(former.locator('li')).toHaveCount(2);await expect(former).toContainText('2026-06-30');
+  await expect(former.locator('tbody tr')).toHaveCount(2);await expect(former).toContainText('2026-06-30');
   expect(await page.locator('main').innerText()).not.toMatch(/@|住址|Email:|簽新聘|簽縮減/);
   await page.goto(base+language+'about/facilities/');
   await expect(page.locator('#equipment-avl img')).toHaveCount(2);
@@ -252,11 +282,20 @@ test('研究計畫全部展開並由資料計算概覽，產學合作摘要連�
 test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊',async({page,browser})=>{
  for(const language of ['','en/']){
   await page.setViewportSize({width:1440,height:1000});await page.goto(base+language+'about/');
-  await expect(page.locator('.about-tabs a')).toHaveCount(3);
-  await expect(page.locator('.about-tabs a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/');
+  // 關於中心三頁：一條文字次導覽（無頁內目錄、無資料夾分頁），區塊全寬交替底色
+  const subnav=page.getByRole('navigation',{name:language?'About section navigation':'關於中心次導覽'});
+  await expect(subnav.locator('a')).toHaveCount(3);
+  await expect(subnav.locator('a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/');
+  await expect(page.locator('.page-toc,.about-tabs')).toHaveCount(0);
+  expect(await subnav.evaluate(e=>getComputedStyle(e).position)).toBe('sticky');
+  await expect(page.locator('main > section.section[id]')).toHaveCount(5);
   await expect(page.locator('.director,#equipment-avl')).toHaveCount(0);
   await expect(page.locator('#timeline .timeline__link')).toHaveCount(content.events.length);
-  await expect(page.locator('#facilities .about-platform')).toHaveCount(3);
+  await expect(page.locator('#timeline .timeline__year')).toHaveCount(1+new Set((content.events as News[]).map(e=>e.date.slice(0,4))).size);
+  await expect(page.locator('#figures dd').first()).toHaveText(String(content.institution.foundingYear));
+  await expect(page.locator('#mission .feature-columns>li')).toHaveCount(content.missions.length);
+  await expect(page.locator('#explore .about-panel')).toHaveCount(2);
+  await page.locator('#facilities').click({position:{x:24,y:24}});await expect(page).toHaveURL(origin+base+language+'about/facilities/');await page.goBack();
   const trigger=page.locator('.nav-submenu-trigger');await trigger.focus();await page.keyboard.press('Enter');
   const menu=page.locator('.nav-submenu-panel');await expect(menu).toBeVisible();await expect(menu.locator('a')).toHaveCount(3);
   expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
@@ -266,9 +305,13 @@ test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊
   await page.keyboard.press('Escape');await expect(trigger).toBeFocused();await expect(trigger).toHaveAttribute('aria-expanded','false');
   await trigger.hover();await expect(menu).toBeVisible();await menu.locator('a[href$="/about/people/"]').click();
   await expect(page).toHaveURL(origin+base+language+'about/people/');
-  await expect(page.locator('.about-tabs a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/people/');
-  const member=page.locator('.advisory-current li').first();await expect(member.locator('p').first()).toBeVisible();
-  await page.setViewportSize({width:360,height:800});await page.locator('.menu-trigger').click();
+  await expect(page.locator('.about-subnav a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/people/');
+  const member=page.locator('.advisory-current tbody tr').first();await expect(member.locator('td').first()).toBeVisible();
+  await page.setViewportSize({width:360,height:800});
+  // 窄螢幕：次導覽可橫向捲動、不撐出頁面，表格改為逐列堆疊
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(await page.locator('.about-subnav').evaluate(e=>getComputedStyle(e).position)).toBe('static');
+  expect(await member.evaluate(e=>getComputedStyle(e).display)).toBe('block');await page.locator('.menu-trigger').click();
   const branch=page.locator('.mobile-about-branch');await branch.locator('button').click();await expect(branch.locator('.mobile-submenu a')).toHaveCount(3);
   expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
   await branch.locator('a[href$="/about/facilities/"]').click();await expect(page).toHaveURL(origin+base+language+'about/facilities/');
@@ -281,10 +324,10 @@ test('中心子頁的桌機鍵盤選單、手機折疊、舊錨點與無JS名冊
   const staticPage=await context.newPage();
   for(const language of ['','en/']){
    await staticPage.goto(origin+base+language+'about/people/');
-   await expect(staticPage.locator('.about-tabs a')).toHaveCount(3);
-   const member=staticPage.locator('.advisory-current li').first();await expect(member.locator('p').first()).toBeVisible();
-   await expect(staticPage.locator('.advisory-current li')).toHaveCount(17);
-   await staticPage.locator('.about-tabs a[href$="/about/facilities/"]').click();await expect(staticPage.locator('#vehicle-platforms article')).toHaveCount(3);await expect(staticPage.locator('#equipment-avl img')).toHaveCount(2);
+   await expect(staticPage.locator('.about-subnav a')).toHaveCount(3);
+   const member=staticPage.locator('.advisory-current tbody tr').first();await expect(member.locator('td').first()).toBeVisible();
+   await expect(staticPage.locator('.advisory-current tbody tr')).toHaveCount(17);
+   await staticPage.locator('.about-subnav a[href$="/about/facilities/"]').click();await expect(staticPage.locator('#vehicle-platforms article')).toHaveCount(3);await expect(staticPage.locator('#equipment-avl img')).toHaveCount(2);
   }
  }finally{await context.close();}
 });
@@ -358,13 +401,13 @@ test('全站可見文字至少14px，主要正文與字級放大後仍可閱讀'
     return found;
    });
    expect(small,`${width}px ${route}`).toEqual([]);
-   const paragraphs=page.locator('.page-section p:not(.event-row p),.event-row__summary,.home-hero__lead,.home-news__summary,.card__body p,.page-header__lead,.module li,.step-list p,.scope-item p,.faq dd,.project__summary,.advisory-list p,.member-list p,.timeline__item p,.check-list li');
+   const paragraphs=page.locator('.page-section p:not(.event-row p),.event-row__summary,.home-hero__lead,.home-news__summary,.card__body p,.page-header__lead,.module li,.step-list p,.scope-item p,.faq dd,.project__summary,.advisory-table td,.member-list p,.timeline__item p,.check-list li,.about-intro__text p,.feature-columns p,.director-experience p,.org-text p,.platform__body p');
    expect(await paragraphs.evaluateAll(nodes=>nodes.every(n=>parseFloat(getComputedStyle(n).fontSize)>=16)),`${width}px ${route} 正文`).toBe(true);
   }
  }
  for(const width of [360,1440]){
   await page.setViewportSize({width,height:1000});
-  for(const route of ['/','/international/','/news/university-of-guam-exchange-2026/','/education/','/collaboration/','/contact/','/en/','/en/international/','/en/news/university-of-guam-exchange-2026/','/en/education/','/en/collaboration/','/en/contact/']){
+  for(const route of ['/','/international/','/news/university-of-guam-exchange-2026/','/about/','/about/people/','/about/facilities/','/education/','/collaboration/','/contact/','/en/','/en/international/','/en/news/university-of-guam-exchange-2026/','/en/about/','/en/about/people/','/en/about/facilities/','/en/education/','/en/collaboration/','/en/contact/']){
    await page.goto(base+route.slice(1));
    const before=await page.locator('main p').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
    await page.locator('html').evaluate(e=>{e.style.fontSize='125%';});
