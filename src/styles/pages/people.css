@@ -1,0 +1,54 @@
+/* 組織人員 /about/people/ (design.md §4). */
+.director{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s-7);padding:var(--s-6);border:1px solid var(--c-line);border-radius:var(--r-lg)}
+.director__portrait .media-image{aspect-ratio:492/559;object-fit:cover}
+.portrait-credit{margin-top:var(--s-2);color:var(--c-muted);font-size:var(--fs-sm)}
+.director__identity h3{margin-top:var(--s-4);font-size:var(--fs-xl)}
+.director__english{color:var(--c-muted)}
+.director__role{margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px solid var(--c-line);font-weight:var(--fw-bold)}
+.director__affiliation{color:var(--c-muted)}
+.director__details{min-width:0}
+.director__details h4{margin-top:var(--s-6);margin-bottom:var(--s-2);color:var(--c-primary);font-size:var(--fs-base)}
+.director__details h4:first-child{margin-top:0}
+.director__details p{color:var(--c-text)}
+.director__details p+p{margin-top:var(--s-2)}
+.director__education{font-weight:var(--fw-bold)}
+.director__resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-5);margin-top:var(--s-6);border-top:1px solid var(--c-line)}
+.director__resources a{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);min-height:48px;padding-block:var(--s-2);border-bottom:1px solid var(--c-line);color:var(--c-primary);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:1.5}
+.director__resources a:hover{color:var(--c-primary-strong)}
+.director-experience{margin-top:var(--s-5)}
+
+.org-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6);margin-block:var(--s-6)}
+.org-flow li{position:relative;display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-surface)}
+.org-flow__label{color:var(--c-primary);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.org-flow strong{font-size:var(--fs-md);line-height:var(--lh-heading)}
+.org-flow__detail{color:var(--c-muted);font-size:var(--fs-sm);line-height:1.6}
+.org-flow__arrow{position:absolute;top:50%;right:calc(var(--s-6) / -2 - 10px);transform:translateY(-50%);color:var(--c-muted)}
+#organization .text-link{margin-top:var(--s-3)}
+
+.member-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
+.member-list__item{padding:var(--s-4) var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-lg)}
+.member-list__item h3{font-size:var(--fs-md)}
+.member-list__item p{margin-top:var(--s-1);color:var(--c-muted)}
+
+.advisory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-6);border-top:1px solid var(--c-line)}
+.advisory-list li{padding-block:var(--s-4);border-bottom:1px solid var(--c-line)}
+.advisory-list h3{font-size:var(--fs-md)}
+.advisory-list p{margin-top:var(--s-1);color:var(--c-muted)}
+.advisory-list__notes{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.advisory-former{margin-top:var(--s-6);border:1px solid var(--c-line);border-radius:var(--r-lg)}
+.advisory-former summary{display:flex;align-items:center;min-height:52px;padding:0 var(--s-5);color:var(--c-muted);font-weight:var(--fw-bold);cursor:pointer}
+.advisory-former summary:hover{color:var(--c-primary)}
+.advisory-former[open] summary{border-bottom:1px solid var(--c-line)}
+.advisory-former .advisory-list{padding:0 var(--s-5) var(--s-2);border-top:0}
+
+@media(max-width:1180px){.director{grid-template-columns:200px minmax(0,1fr);gap:var(--s-6);padding:var(--s-5)}}
+@media(max-width:800px){
+ .director{grid-template-columns:minmax(0,1fr)}
+ .director__identity{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:var(--s-4);align-items:start}
+ .director__portrait{grid-row:span 5}
+ .director__identity h3{margin-top:0}
+ .director__resources{grid-template-columns:minmax(0,1fr)}
+ .org-flow{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+ .org-flow__arrow{top:auto;right:auto;bottom:calc(var(--s-5) / -2 - 10px);left:var(--s-5);transform:rotate(90deg)}
+ .advisory-list,.member-list{grid-template-columns:minmax(0,1fr)}
+}

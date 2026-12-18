@@ -2,8 +2,14 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./components.css";
-@import "./legacy.css";
 @import "./pages/home.css";
 @import "./pages/news.css";
 @import "./pages/event.css";
+@import "./pages/about.css";
+@import "./pages/people.css";
+@import "./pages/facilities.css";
+@import "./pages/projects.css";
+@import "./pages/education.css";
+@import "./pages/collaboration.css";
+@import "./pages/contact.css";
 @import "./pages/not-found.css";

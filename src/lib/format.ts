@@ -19,3 +19,12 @@ export function sortEvents(events:readonly News[]){return [...events].sort((a,b)
 export function eventYears(events:readonly News[]){return [...new Set(events.map(e=>e.date.slice(0,4)))].sort().reverse();}
 
 export const projectStatusLabels={ongoing:'執行中',completed:'已完成',historical:'歷年紀錄'} as const;
+
+/** "A, B, and C" / 「A、B、C」 — a localized list of names (no Intl, so SSR and browser agree). */
+export function joinList(items:readonly string[],locale:string){
+ if(locale!=='en')return items.join('、');
+ return items.length<3?items.join(' and '):`${items.slice(0,-1).join(', ')}, and ${items[items.length-1]}`;
+}
+
+/** Events picked by slug, in the given order; unknown slugs are skipped. */
+export function eventsBySlug<T extends {slug:string}>(events:readonly T[],slugs:readonly string[]){return slugs.map(slug=>events.find(e=>e.slug===slug)).filter((e):e is T=>Boolean(e));}

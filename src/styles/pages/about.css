@@ -1,0 +1,56 @@
+/* 中心簡介 /about/ (design.md §4). */
+.about-overview{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s-7);align-items:start}
+.about-facts{padding:var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-surface)}
+.about-facts h3{margin-bottom:var(--s-4);font-size:var(--fs-md)}
+.about-facts .detail-list>div+div{padding-top:var(--s-3);border-top:1px solid var(--c-line)}
+.about-facts__colleges li+li{margin-top:var(--s-1)}
+
+.timeline>li+li{margin-top:var(--s-5)}
+.timeline__year{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s-4)}
+.timeline__year>h3{color:var(--c-primary);font-size:var(--fs-lg);font-variant-numeric:tabular-nums;line-height:1.4}
+.timeline__year>ul{border-left:1px solid var(--c-line)}
+.timeline__item{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--s-4);padding:var(--s-1) 0 var(--s-4) var(--s-5)}
+.timeline__item::before{content:"";position:absolute;top:.85em;left:-5px;width:9px;height:9px;border:2px solid var(--c-primary);border-radius:50%;background:var(--c-bg)}
+.timeline__item time{color:var(--c-muted);font-size:var(--fs-sm);line-height:1.8;font-variant-numeric:tabular-nums}
+.timeline__link{font-weight:var(--fw-bold);color:var(--c-text)}
+.timeline__link:hover{color:var(--c-primary);text-decoration:underline;text-underline-offset:4px}
+.timeline__item>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-4)}
+.timeline__item--milestone>div{display:block}
+.timeline__tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.timeline__item--milestone{grid-template-columns:minmax(0,1fr)}
+.timeline__item--milestone::before{background:var(--c-primary)}
+.timeline__item--milestone p{color:var(--c-muted)}
+
+.about-people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:center}
+.about-director{display:grid;grid-template-columns:128px minmax(0,1fr);gap:var(--s-5);align-items:center;padding:var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-lg)}
+.about-director__photo .media-image{aspect-ratio:492/559;object-fit:cover}
+.about-director__label{color:var(--c-primary);font-weight:var(--fw-bold)}
+.about-director h3{margin-top:var(--s-1);font-size:var(--fs-xl)}
+.about-director__english{color:var(--c-muted)}
+.about-director__role{margin-top:var(--s-2);color:var(--c-muted)}
+.about-people__side>p{margin-top:var(--s-5);color:var(--c-muted)}
+.about-people__side .text-link{margin-top:var(--s-2)}
+
+.about-platform{position:relative}
+.about-platform__image{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-surface)}
+.about-platform__image .media-image{border-radius:0}
+.about-platform__type{display:block;margin-top:var(--s-3);color:var(--c-muted);font-size:var(--fs-sm)}
+.about-platform h3{margin-top:var(--s-1);font-size:var(--fs-md)}
+.about-platform__link::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
+.about-platform:hover .about-platform__link{color:var(--c-primary)}
+.about-platform:has(.about-platform__link:focus-visible){outline:var(--focus-ring);outline-offset:var(--s-1);border-radius:var(--r-lg)}
+.about-platform__link:focus-visible{outline:none}
+
+@media(max-width:1180px){.about-overview,.about-people{grid-template-columns:minmax(0,1fr)}.about-facts{max-width:560px}}
+@media(max-width:700px){
+ .about-platform{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:var(--s-4);align-items:center}
+ .about-platform__image{grid-row:span 2}
+ .about-platform__type{align-self:end;margin-top:0}
+ .about-platform h3{align-self:start}
+}
+@media(max-width:600px){
+ .timeline__year{grid-template-columns:minmax(0,1fr);gap:var(--s-2)}
+ .timeline__item{grid-template-columns:minmax(0,1fr);gap:0}
+ .about-director{grid-template-columns:96px minmax(0,1fr);gap:var(--s-4);padding:var(--s-4)}
+ .about-director h3{font-size:var(--fs-lg)}
+}
