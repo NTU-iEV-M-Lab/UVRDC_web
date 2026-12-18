@@ -5,7 +5,7 @@
  * /about/people/ and /about/facilities/ render this same page and, with JS, move to
  * /about/#director and /about/#facilities (aboutAliasTarget).
  */
-import {useEffect,type ReactNode} from 'react';
+import {useEffect,useState,type ReactNode} from 'react';
 import {ArrowDown,ArrowUpRight,Crosshair,Gauge,MessageSquare} from 'lucide-react';
 import type {AdvisoryMember,News} from '../../content/types';
 import {aboutAliasTarget} from '../lib/about-navigation';
@@ -152,12 +152,12 @@ function Organization(){
  </div>;
 }
 
-function AdvisoryTable({members,caption}:{members:readonly AdvisoryMember[];caption:string}){
+function AdvisoryTable({members,caption,limit}:{members:readonly AdvisoryMember[];caption:string;limit?:number}){
  const {t}=useSite();
  return <table className="advisory-table">
   <caption className="sr-only">{caption}</caption>
   <thead><tr><th scope="col">{t('姓名')}</th><th scope="col">{t('單位與職稱')}</th><th scope="col">{t('備註')}</th></tr></thead>
-  <tbody>{members.map(member=><tr key={member.id} data-member={member.id}>
+  <tbody>{members.map((member,index)=><tr key={member.id} data-member={member.id} className={limit!==undefined&&index>=limit?'is-collapsed':undefined}>
    <th scope="row">{member.name}</th>
    <td>{member.affiliation}</td>
    <td className="advisory-table__notes">{member.note||member.termEnd?<>
@@ -168,13 +168,26 @@ function AdvisoryTable({members,caption}:{members:readonly AdvisoryMember[];capt
  </table>;
 }
 
+/** Phones show the first rows of the advisory roster with a 「顯示全部」 toggle (no JS: all rows). */
+const phoneAdvisoryRows=6;
+
+function usePhone(){
+ const [phone,setPhone]=useState(false);
+ useEffect(()=>{const query=window.matchMedia('(max-width:700px)');const sync=()=>setPhone(query.matches);sync();query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
+ return phone;
+}
+
 function Advisory(){
  const {t,data}=useSite();
+ const phone=usePhone();
+ const [expanded,setExpanded]=useState(false);
+ const collapsed=phone&&!expanded;
  const listed=currentAdvisory(data.advisoryMembers,data.asOf);
  const former=data.advisoryMembers.filter(member=>member.termEnd&&member.termEnd<data.asOf);
  return <>
   <p className="about-lead">{t('三院院長依設置辦法擔任當然委員；其餘委員之職稱與所屬單位依115年名冊列示。')}</p>
-  <div className="advisory-current"><AdvisoryTable members={listed} caption={t('諮詢委員')}/></div>
+  <div className="advisory-current"><AdvisoryTable members={listed} caption={t('諮詢委員')} limit={collapsed?phoneAdvisoryRows:undefined}/></div>
+  {phone&&listed.length>phoneAdvisoryRows&&<button type="button" className="list-toggle" aria-expanded={!collapsed} onClick={()=>setExpanded(value=>!value)}>{collapsed?t('顯示全部 {0} 位委員',listed.length):t('收合委員名單')}</button>}
   {former.length>0&&<details className="advisory-former">
    <summary>{t('任期已屆委員紀錄（{0} 位）',former.length)}</summary>
    <AdvisoryTable members={former} caption={t('任期已屆委員紀錄（{0} 位）',former.length)}/>

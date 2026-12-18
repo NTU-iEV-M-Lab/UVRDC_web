@@ -2,8 +2,8 @@
  * PageBody — inner-page template. ≥1024px: a 220px sticky in-page table of contents
  * on the left and the content column (full remaining width) on the right.
  * <1024px: the TOC becomes a horizontally scrollable anchor strip above the content.
- * The TOC is plain anchors (works without JS); after hydration an IntersectionObserver
- * marks the section in view with aria-current="location".
+ * The TOC is plain anchors (works without JS); after hydration a scroll listener marks the
+ * section being read with aria-current="location".
  * Every entry in `sections` must match a `section[id]` inside `children`.
  * Usage:
  *   <PageBody sections={[{id:'overview',label:t('中心定位')},{id:'mission',label:t('核心業務')}]}>
@@ -22,17 +22,22 @@ export function PageBody({sections,aside,children,className=''}:PageBodyProps){
  const [active,setActive]=useState<string|null>(null);
  const ids=sections.map(s=>s.id).join('|');
  useEffect(()=>{
-  if(!('IntersectionObserver' in window))return;
   const targets=ids.split('|').map(id=>document.getElementById(id)).filter((el):el is HTMLElement=>Boolean(el));
   if(!targets.length)return;
-  const visible=new Map<string,boolean>();
-  const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries)visible.set(entry.target.id,entry.isIntersecting);
-   const first=targets.find(el=>visible.get(el.id));
-   if(first)setActive(first.id);
-  },{rootMargin:'-96px 0px -55% 0px'});
-  targets.forEach(el=>observer.observe(el));
-  return()=>observer.disconnect();
+  // Current section: the last one whose top has passed the reading line under the sticky bars
+  // (the header, plus the TOC strip on narrow screens); the first one before any has.
+  let frame=0;
+  const update=()=>{
+   frame=0;
+   const line=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+80;
+   let current=targets[0].id;
+   for(const el of targets)if(el.getBoundingClientRect().top<=line)current=el.id;
+   setActive(current);
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  update();
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+  return()=>{if(frame)cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);};
  },[ids]);
  // Phone strip: keep the current section's link scrolled into view (horizontal only).
  useEffect(()=>{

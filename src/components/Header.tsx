@@ -44,10 +44,14 @@ function useHeaderMetrics(header:RefObject<HTMLElement|null>,nav:RefObject<HTMLE
   const root=document.documentElement;
   let offset=0,last=window.scrollY;
   const measure=()=>{
-   offset=row.offsetTop>8?row.offsetTop:0;
+   // Two-row layout when the navigation starts below the brand (it is vertically centred in one row).
+   const brand=el.querySelector('.brand');
+   const navTop=row.getBoundingClientRect().top,headTop=el.getBoundingClientRect().top;
+   offset=brand&&navTop>=brand.getBoundingClientRect().bottom-1?Math.round(navTop-headTop):0;
+   // One-row layout: the bar's height comes from --header-h itself (tokens.css), so leave it alone.
+   if(!offset){root.style.removeProperty('--header-h');root.style.removeProperty('--nav-offset');root.classList.remove('header-hidden');return;}
    root.style.setProperty('--header-h',`${el.offsetHeight}px`);
    root.style.setProperty('--nav-offset',`${offset}px`);
-   if(!offset)root.classList.remove('header-hidden');
   };
   const onScroll=()=>{
    const y=window.scrollY;

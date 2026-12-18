@@ -57,6 +57,13 @@ html.header-hidden{--sticky-top:calc(var(--header-h) - var(--nav-offset,0px))}
   --lh-body:1.75;
  }
  .site-header .center-brand--header .center-brand__chinese{font-size:var(--fs-base)}
+ .site-header .language-switch a{min-width:40px;padding:0 var(--s-1)}
+ .site-header .center-brand--header{gap:var(--s-2)}
+ .site-header .center-brand--header .center-brand__icon{flex-basis:32px;width:32px;height:32px}
+ /* English name in two short lines: drop the university line (the name already ends in NTU). */
+ .site-header .center-brand--en .center-brand__university{display:none}
+ .site-header .center-brand--en .center-brand__english-primary{font-size:var(--fs-sm);line-height:1.35}
+ .site-header .center-brand--en .center-brand__english-primary>span{display:inline}
  .desktop-nav .primary-nav-list>li>a{font-size:clamp(.9375rem,3.85vw,1rem)}
 
  /* ---------- Rhythm: tighter cards, headings and section gaps ---------- */
@@ -156,3 +163,23 @@ html.header-hidden{--sticky-top:calc(var(--header-h) - var(--nav-offset,0px))}
 .module__details>summary::-webkit-details-marker{display:none}
 .module__details>summary svg{transition:transform var(--transition)}
 .module__details[open]>summary svg{transform:rotate(180deg)}
+
+/* ---------- About (single page) on phones ---------- */
+@media(max-width:700px){
+ /* Photos and platform illustrations full width, stacked. */
+ .platform{display:flex;flex-direction:column}
+ .platform__image{aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--c-line)}
+ .platform__image .media{inset:var(--s-3)}
+ .platform__body{padding:var(--s-4)}
+ .avl{grid-template-columns:minmax(0,1fr)}
+ .avl__photo .media-image{aspect-ratio:3/2}
+ /* Advisory roster: first rows, then 「顯示全部」. */
+ .advisory-table tr.is-collapsed{display:none}
+ .list-toggle{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s-3);padding:0 var(--s-4);border:1px solid var(--c-line);border-radius:var(--r-sm);background:var(--c-bg);color:var(--c-primary);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+}
+
+/* ---------- Breadcrumb on phones: drop the current page when it repeats a long h1 ---------- */
+@media(max-width:700px){
+ .breadcrumb li:nth-child(n+3):last-child{display:none}
+ .breadcrumb li:nth-last-child(2):not(:first-child)>svg{display:none}
+}
