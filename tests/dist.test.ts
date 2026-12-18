@@ -24,3 +24,13 @@ test('未選定檔案不能作為成功產物發布',async()=>{const dir=await m
 test('放入 assets 的未選定 JavaScript 也不能冒充建置輸出',async()=>{const dir=await mkdtemp(join(tmpdir(),'uvrdc-assets-'));try{await mkdir(join(dir,'assets'));await writeFile(join(dir,'assets','unselected.js'),'console.log("fixture")');await assert.rejects(()=>checkDist(dir,projectContent(catalog),{base:'/',production:false,site:''}),/未選定的素材/);}finally{await rm(dir,{recursive:true,force:true});}});
 test('撤下的研究 HTML 不得混入產物',async()=>{const dir=await mkdtemp(join(tmpdir(),'uvrdc-retired-'));try{await mkdir(join(dir,'research'));await writeFile(join(dir,'research','index.html'),'<main>Retired fixture</main>');await assert.rejects(()=>checkDist(dir,projectContent(catalog),{base:'/',production:false,site:''}),/未登錄的公開路由/);}finally{await rm(dir,{recursive:true,force:true});}});
 test('正式發布需要真實網址及相符 base',()=>{assert.throws(()=>releaseConfig({BUILD_MODE:'production'}),/SITE_URL/);assert.throws(()=>releaseConfig({BUILD_MODE:'production',SITE_URL:'https://example.com'}),/有效/);assert.throws(()=>releaseConfig({BUILD_MODE:'production',SITE_URL:'https://uvrdc.ntu.edu.tw/other/',BASE_PATH:'/center/'}),/不一致/);assert.equal(releaseConfig({BUILD_MODE:'preview'}).production,false);});
+import { eventsFeed } from '../scripts/events-feed';
+import { localizeEnglish } from '../scripts/localize';
+test('活動清單提供中英標題、日期與各語言網址，供實驗室網站同步',()=>{
+ const zh=projectContent(catalog);const feed=eventsFeed({zh,en:localizeEnglish(zh)},{base:'/UVRDC_web/',production:true,site:'https://ntu-iev-m-lab.github.io/UVRDC_web'});
+ assert.equal(feed.events.length,zh.events.length);
+ const first=feed.events[0];assert.ok(first.title.zh&&first.title.en&&first.date);
+ assert.match(first.url.zh,/^https:\/\/ntu-iev-m-lab\.github\.io\/UVRDC_web\/news\/[a-z0-9-]+\/$/);
+ assert.match(first.url.en,/^https:\/\/ntu-iev-m-lab\.github\.io\/UVRDC_web\/en\/news\/[a-z0-9-]+\/$/);
+ for(let i=1;i<feed.events.length;i++)assert.ok(feed.events[i-1].date>=feed.events[i].date);
+});
