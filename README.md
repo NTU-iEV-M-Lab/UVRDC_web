@@ -1,6 +1,15 @@
 # 國立臺灣大學無人載具研發設計中心
 
-繁體中文與英文靜態網站，採 React、TypeScript、Vite、Tailwind CSS、Radix UI 與 Lucide。包含中心介紹、組織人員、設備平台、人才培育、產學合作、7項明確掛名中心的研究計畫及10篇交流紀錄，共40個內容頁與兩個404頁。
+繁體中文與英文靜態網站（React、TypeScript、Vite 預先算繪，Tailwind CSS、Radix UI 與 Lucide）。中英各21頁，共42個內容頁與兩個404頁：首頁、關於中心（單頁；/about/people/、/about/facilities/ 為舊網址，呈現同一頁並轉到對應錨點）、研究計畫、教育訓練、產學合作、最新消息（含國際交流檢視）、聯絡我們，以及各活動內頁。
+
+主選單依序為關於中心（單一連結，無下拉）、研究計畫（/collaboration/projects/）、教育訓練、產學合作、最新消息，右側為語言切換與「聯絡我們」。水平主選單在中文版寬度 860px 以上、英文版 1024px 以上顯示，較窄時改為選單按鈕。/international/ 是最新消息清單的國際交流檢視，不列入主選單與頁尾導覽。
+
+## 程式與樣式位置
+
+- src/App.tsx：網站內容、路由與外框（頁首、主要內容、合作洽詢區塊、頁尾）。
+- src/pages/*.tsx：各頁內容；src/components/*.tsx：共用元件（PageHeader、PageBody 頁內目錄、AboutNav 關於中心頁內錨點列、Card、Tag、StepList、EventRow、StatList、Media 等，每個檔案開頭有用法說明）。關於中心為單一頁：全寬區塊加 sticky 錨點列，不使用 PageBody 頁內目錄。
+- src/styles/tokens.css 定義顏色、字級、間距等 tokens，是唯一可出現色碼的檔案；base.css、components.css 為共用樣式，src/styles/pages/<頁面>.css 為各頁樣式。
+- 設計依據見 openspec/changes/archive/2026-12-18-redesign-site-layout/design.md，現行規格見 openspec/specs/site-layout/spec.md。
 
 ## 開發與驗證
 
@@ -34,7 +43,7 @@ Search Console採HTML檔案驗證，指定檔案位於public/google2d29a02616a73
 
 研究計畫位於 /collaboration/projects/，每項必須提供中心角色 centerRole 及對應掛名依據 centerSourceId；教授或實驗室主持的其他計畫不會自動視為中心計畫。英文計畫內容位於 content/en/projects.ts。報告日期與執行期間分欄維護，原始評鑑及行政資料不隨站發布。
 
-諮詢委員以 appointment: ex-officio 識別當然委員，三院院長與其餘現列委員呈現於同一份名單，備註僅列當然委員，不區分召集人職務。中心成員支援照片與簡要學經歷；目前四位成員先列已確認姓名及身分，照片、學經歷及偏好的英文姓名待中心提供後補入，不推測填寫。
+諮詢委員以 appointment: ex-officio 識別當然委員，三院院長與其餘現列委員呈現於同一份表格並直接展開，不區分召集人職務；任期已屆委員收於名單下方的摺疊紀錄。中心成員依中心指示只列姓名與身分（role 有值才顯示），不呈現照片與學經歷，也不預留空位。
 
 僅知月份的活動可使用 YYYY-MM，畫面及時間標記保留月份精度；recordType: announcement 用於行程預告，保持預告標示並排除於已完成活動統計，待成行與內容確認後再更新。
 
