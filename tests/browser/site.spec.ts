@@ -154,15 +154,24 @@ test('課程方向及聯絡信箱可讀可用',async({page})=>{
   await page.goto(base+language+'education/');
   await expect(page.locator('.training-tracks .card')).toHaveCount(2);
   await expect(page.locator('main')).not.toContainText(/依公告辦理|計畫書撰寫中|Subject to announcement/);
-  // 六個課程模組直接展開：不需點擊即可看到技術重點與實作項目
+  // 桌機六個課程模組直接展開：不需點擊即可看到技術重點與實作項目，也不顯示收合按鈕
   const modules=page.locator('#modules .module');await expect(modules).toHaveCount(6);
-  await expect(page.locator('#modules details,#modules summary')).toHaveCount(0);
+  await expect(page.locator('#modules summary').first()).toBeHidden();
   for(const module of await modules.all()){
    await expect(module.locator('.module__focus li')).toHaveCount(3);
    await expect(module.locator('.module__focus li').last()).toBeVisible();await expect(module.locator('.module__exercise p')).toBeVisible();
   }
   await expect(page.locator('#related .event-row')).toHaveCount(3);
  }
+ // 手機寬度：課程模組先顯示名稱與摘要，技術重點收合，點開後可見
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(base+'education/');
+ const first=page.locator('#modules .module').first();
+ await expect(first.locator('.module__intro')).toBeVisible();
+ await expect(first.locator('.module__focus')).toBeHidden();
+ await first.locator('summary').click();
+ await expect(first.locator('.module__focus li').last()).toBeVisible();
+ await page.setViewportSize({width:1280,height:800});
  await page.goto(base+'contact/');await expect(page.locator('main').getByRole('link',{name:'kangli@ntu.edu.tw'})).toHaveAttribute('href','mailto:kangli@ntu.edu.tw');
 });
 
@@ -434,4 +443,20 @@ test('GitHub根404回應英文未知路徑時安全接管',async({page,request})
  await page.goto(base+'en/unknown-language-page/');await expect(page.locator('html')).toHaveAttribute('lang','en');
  await expect(page.locator('main h1')).toHaveText('Page not found');expect(errors).toEqual([]);
  await page.getByRole('link',{name:'Back to home',exact:true}).click();await expect(page).toHaveURL(origin+base+'en/');
+});
+
+test('手機版：頁內目錄固定、活動精簡列、首頁橫滑卡片',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(base+'education/');
+ await page.evaluate(()=>window.scrollTo(0,3000));
+ const toc=page.locator('.page-toc');await expect(toc).toBeVisible();
+ await expect.poll(async()=>Math.round((await toc.boundingBox())!.y)).toBe(64);
+ await page.goto(base+'news/');
+ const row=page.locator('.event-row').first();
+ await expect(row.locator('.event-row__summary')).toBeHidden();
+ expect((await row.locator('.event-thumb').boundingBox())!.width).toBeLessThanOrEqual(100);
+ await page.goto(base);
+ const rail=page.locator('.card-rail').first();
+ expect(await rail.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });

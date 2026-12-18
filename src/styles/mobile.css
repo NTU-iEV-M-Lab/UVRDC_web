@@ -1,0 +1,111 @@
+/*
+ * Mobile layer (openspec change improve-mobile-layout).
+ * Everything here is scoped to ≤700px; desktop and tablet are untouched.
+ * Loaded last so it can tighten the shared components without editing them.
+ */
+@media(max-width:700px){
+ :root{--section-space:44px}
+
+ /* ---------- Rhythm: tighter cards, headings and section gaps ---------- */
+ .section-heading{margin-bottom:var(--s-5)}
+ .section-heading__title{font-size:var(--fs-lg)}
+ .card{padding:var(--s-4);gap:var(--s-2)}
+ /* Icon sits beside the title instead of on its own row. */
+ .card:has(>.card__icon){display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:var(--s-3);row-gap:var(--s-2);align-items:center}
+ .card:has(>.card__icon)>:not(.card__icon){grid-column:1/-1}
+ .card:has(>.card__icon)>.card__icon+.card__title,.card:has(>.card__icon)>.card__icon+.card__meta{grid-column:2}
+ .card__icon{width:36px;height:36px}
+ .card__icon svg{width:20px;height:20px}
+ .card-grid{gap:var(--s-3)}
+ .page-body{padding-bottom:var(--s-7);gap:var(--s-5)}
+ .page-section+.page-section,.page-body__content>*+.page-section{margin-top:var(--s-7)}
+ .page-section>h2{font-size:var(--fs-lg)}
+ .page-section>.section-lead,.section-lead{margin-bottom:var(--s-5)}
+ .scope-item{padding:var(--s-4);gap:var(--s-3)}
+ .scope-item h3{font-size:var(--fs-md)}
+ .scope-item .tag-list{margin-top:var(--s-2)}
+ .project{padding:var(--s-4)}
+ .project__facts{margin-top:var(--s-3);padding-block:var(--s-3)}
+ .step-list--list .step-list__item{padding-bottom:var(--s-5)}
+ .step-list__item{grid-template-columns:40px minmax(0,1fr);gap:var(--s-3)}
+ .step-list__number{width:40px;height:40px}
+ .step-list--list .step-list__item:not(:last-child)::before{top:40px;left:19.5px}
+ .step-list__body h3{padding-top:var(--s-2)}
+ .learning-records{padding:var(--s-4)}
+
+ /* ---------- Page header: shorter photo ---------- */
+ .page-header{padding-bottom:var(--s-6)}
+ .page-header__inner{gap:var(--s-5)}
+ .page-header__media .media-image{aspect-ratio:16/9}
+
+ /* ---------- In-page TOC: sticky strip under the site header ---------- */
+ .page-body__aside{display:contents}
+ .page-toc{position:sticky;top:var(--header-h);z-index:20;background:var(--c-bg)}
+ .page-toc ol{
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,var(--c-ink) 16px,var(--c-ink) calc(100% - 32px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,var(--c-ink) 16px,var(--c-ink) calc(100% - 32px),transparent 100%);
+ }
+ .page-toc ol::-webkit-scrollbar{display:none}
+ .page-toc a{min-height:44px}
+ .page-body__content section[id]{scroll-margin-top:calc(var(--header-h) + 56px)}
+
+ /* ---------- Events: thumbnail + text rows ---------- */
+ .event-list>li{padding-block:var(--s-4)}
+ .event-row,.event-row--compact{grid-template-columns:96px minmax(0,1fr);gap:var(--s-3)}
+ .event-row .event-thumb{aspect-ratio:1/1;border-radius:var(--r-sm)}
+ .event-row__title,.event-row--compact .event-row__title{margin-top:var(--s-1);font-size:var(--fs-base);line-height:1.5}
+ .event-row__summary{display:none}
+ .event-row__meta>span:not(.tag):nth-of-type(n+2){display:none}
+ .event-row__role{margin-top:var(--s-2)}
+ .event-row .topic-graphic{padding:var(--s-1)}
+ .event-row .topic-graphic svg{width:24px;height:24px}
+ .event-row .topic-graphic__label{display:none}
+ .event-row .topic-graphic__note{display:none}
+ .news-year{margin-top:var(--s-5)}
+ .news-year__heading{font-size:var(--fs-lg)}
+
+ /* ---------- Home ---------- */
+ .home-hero{padding-block:var(--s-5) var(--s-6)}
+ .home-hero__grid{gap:var(--s-5)}
+ .home-hero__media{order:-1}
+ .home-hero__media .media-image{aspect-ratio:16/9;object-fit:cover}
+ .home-hero h1{font-size:var(--fs-2xl)}
+ .home-hero__name{margin-top:var(--s-4);font-size:var(--fs-base)}
+ .home-hero__actions{margin-top:var(--s-5)}
+ .home-hero .stat-list{margin-top:var(--s-6)}
+ .stat-list dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
+ .stat-list__item:last-child:nth-child(odd){grid-column:auto}
+ .stat-list dd{font-size:var(--fs-lg)}
+ .stat-list dt{line-height:1.45}
+ .home-news{gap:var(--s-5)}
+ .home-news__lead h3{font-size:var(--fs-md)}
+ .home-news__summary{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+ /* Horizontal card rail (home missions and featured projects). */
+ .card-rail{display:flex;gap:var(--s-3);margin-inline:calc(var(--gutter) / -2);padding:0 calc(var(--gutter) / 2) var(--s-2);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:calc(var(--gutter) / 2);overscroll-behavior-x:contain;scrollbar-width:none}
+ .card-rail::-webkit-scrollbar{display:none}
+ .card-rail>*{flex:0 0 82%;scroll-snap-align:start}
+ .card-rail .card__body p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+ .card-rail:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+ .rail-hint{display:flex;align-items:center;gap:var(--s-1);margin-top:var(--s-2);color:var(--c-muted);font-size:var(--fs-sm)}
+
+ /* ---------- Education: modules collapse their details ---------- */
+ .module{padding:var(--s-4)}
+ .module-grid{gap:var(--s-3)}
+ .module__details>summary{display:flex}
+ .validation__photo{display:none}
+
+ /* ---------- Footer ---------- */
+ .site-footer__top{gap:var(--s-5)}
+}
+/* Rail hint and the details toggle only exist on phones. */
+@media(min-width:701px){
+ .rail-hint{display:none}
+ .module__details{display:contents}
+ .module__details>summary{display:none}
+}
+.module__details>summary{align-items:center;justify-content:space-between;gap:var(--s-2);min-height:44px;margin-top:var(--s-3);padding-top:var(--s-2);border-top:1px solid var(--c-line);color:var(--c-primary);font-size:var(--fs-sm);font-weight:var(--fw-bold);cursor:pointer;list-style:none}
+.module__details>summary::-webkit-details-marker{display:none}
+.module__details>summary svg{transition:transform var(--transition)}
+.module__details[open]>summary svg{transform:rotate(180deg)}

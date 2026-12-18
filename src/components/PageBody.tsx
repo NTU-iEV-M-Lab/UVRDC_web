@@ -34,6 +34,15 @@ export function PageBody({sections,aside,children,className=''}:PageBodyProps){
   targets.forEach(el=>observer.observe(el));
   return()=>observer.disconnect();
  },[ids]);
+ // Phone strip: keep the current section's link scrolled into view (horizontal only).
+ useEffect(()=>{
+  if(!active)return;
+  const link=document.querySelector<HTMLAnchorElement>(`.page-toc a[href="#${CSS.escape(active)}"]`);
+  const strip=link?.closest('ol');
+  if(!link||!strip||strip.scrollWidth<=strip.clientWidth)return;
+  const target=strip.scrollLeft+link.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-link.offsetWidth)/2;
+  strip.scrollTo({left:Math.max(0,target),behavior:'smooth'});
+ },[active]);
  return <div className={`page-body container ${className}`.trim()}>
   <aside className="page-body__aside">
    {sections.length>0&&<nav className="page-toc" aria-label={t('本頁目錄')}>
