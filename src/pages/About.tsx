@@ -75,7 +75,7 @@ export function About(){
   </div></section>
 
   <section id="figures" className="section section--surface" aria-labelledby="figures-heading"><div className="container">
-   <SectionHeading id="figures-heading" eyebrow="中心概覽" title={t('數字中的中心')}/>
+   <SectionHeading id="figures-heading" eyebrow="中心概覽" title={t('關鍵數字')}/>
    <StatList label={t('中心概覽')} items={[
     {key:'year',value:data.institution.foundingYear,label:t('成立年')},
     {key:'colleges',value:data.colleges.length,label:t('合作學院'),detail:joinList(data.colleges,locale)},
