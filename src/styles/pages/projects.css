@@ -15,3 +15,4 @@
 @media(max-width:1023px){.projects-aside{display:none}}
 @media(max-width:800px){.project__facts{grid-template-columns:minmax(0,1fr);gap:var(--s-2)}.project__facts>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:var(--s-3);align-items:baseline}}
 @media(max-width:600px){.project{padding:var(--s-5)}.project h3{font-size:var(--fs-md)}}
+@media(max-width:600px){.projects-stats .stat-list__item:last-child{grid-column:1/-1}}
