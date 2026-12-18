@@ -32,5 +32,8 @@ test('活動清單提供中英標題、日期與各語言網址，供實驗室�
  const first=feed.events[0];assert.ok(first.title.zh&&first.title.en&&first.date);
  assert.match(first.url.zh,/^https:\/\/ntu-iev-m-lab\.github\.io\/UVRDC_web\/news\/[a-z0-9-]+\/$/);
  assert.match(first.url.en,/^https:\/\/ntu-iev-m-lab\.github\.io\/UVRDC_web\/en\/news\/[a-z0-9-]+\/$/);
+ const imaged=feed.events.find(e=>e.image);assert.ok(imaged);assert.match(imaged.image as string,/^https:\/\/ntu-iev-m-lab\.github\.io\/UVRDC_web\/assets\/[^/]+\.(webp|png|jpg)$/);
+ for(const e of feed.events)assert.ok(e.image===null||typeof e.image==='string');
+ const bare=eventsFeed({zh:{events:[{...zh.events[0],image:undefined}]},en:{events:[]}},{base:'/UVRDC_web/',production:true,site:'https://x.test/UVRDC_web'});assert.equal(bare.events[0].image,null);
  for(let i=1;i<feed.events.length;i++)assert.ok(feed.events[i-1].date>=feed.events[i].date);
 });
