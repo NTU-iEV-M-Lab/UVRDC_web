@@ -1,0 +1,38 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Language: zh-TW
+  All artifacts must be written in zh-TW.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  ## 專案說明
+  本專案是「國立臺灣大學無人載具研發設計中心」（NTU UVRDC）的官方網站，
+  發布在 GitHub Pages（https://ntu-iev-m-lab.github.io/UVRDC_web/）。
+
+  - 技術：React、TypeScript、Vite、Tailwind CSS、Radix UI、Lucide；建置時預先產生
+    每個路由的靜態 HTML（SSG），再於瀏覽器 hydrate。Node.js 24。
+  - 語言：繁體中文為預設（網站根路徑），英文位於 /en/；中英頁面一一對應。
+  - 內容：繁中內容在 content/catalog.ts，素材清單在 content/media.json，
+    英文翻譯在 content/en/，介面字串在 content/en/messages.json，相關連結在 content/related-links.ts。
+  - 內容治理：每筆公開內容都要有來源識別（sourceIds）；研究計畫必須有中心掛名依據
+    （centerRole、centerSourceId）；只發布選定的公開欄位，草稿與編輯註記不得進入網站。
+    原始簡報、名冊、私人聯絡資料、來源檔案位置與內部編輯紀錄不收錄於 repo。
+    尚未確認的資料（例如成員照片、英文姓名）不推測填寫。
+  - 驗證：npm run check、npm test、npm run build（含產物檢查）、npm run test:browser。
+  - 部署：CI 在每次 push／PR 以 / 與 /UVRDC_web/ 兩種 base 驗證；main 推送後發布到 GitHub Pages。
+
+  ## 工作流程（必須遵守）
+  1. 先以 OpenSpec change 撰寫 proposal、spec delta 與 tasks，再實作；完成後 archive。
+     規格與 change 一律放在 repo 的 openspec/，並隨 PR 提交；不要另外維護其他副本。
+  2. 不直接修改 main：每次更新都在新分支進行並開 PR。
+  3. 將改過的頁面建置後，發布成只有維護者看得到的私人預覽給維護者確認。
+  4. 維護者明確確認預覽沒問題後才合併 PR。
+
+rules:
+  proposal:
+    - 列出受影響的路由（中英文）與內容檔。
+    - 新增或修改公開內容時，說明資料來源與中心角色依據。
+    - 說明不在本次範圍內的事項。
+  tasks:
+    - 包含「英文翻譯同步」、「npm run check／npm test／npm run build／npm run test:browser 通過」、「私人預覽給維護者確認」三項檢查。
