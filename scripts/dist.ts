@@ -17,7 +17,7 @@ export async function checkDist(dir:string,input:SiteData|PublicContent,config:{
  for(const file of files){
   const name=relative(root,file).replaceAll('\\','/'),verification=verificationFiles.includes(name);
   if(name.startsWith('assets/')&&!allowed.has(name))errors.push(`未選定的素材: ${name}`);
-  if(!verification&&!/^(assets\/[a-zA-Z0-9_.-]+\.(js|css|webp|avif|png|svg)|(?:[a-z0-9-]+\/)*index\.html|(?:en\/)?404\.html|robots\.txt|sitemap\.xml|THIRD_PARTY_NOTICES\.txt)$/.test(name))errors.push(`不允許的發布檔案: ${name}`);
+  if(!verification&&!/^(assets\/[a-zA-Z0-9_.-]+\.(js|css|webp|avif|png|svg)|(?:[a-z0-9-]+\/)*index\.html|(?:en\/)?404\.html|robots\.txt|sitemap\.xml|events\.json|THIRD_PARTY_NOTICES\.txt)$/.test(name))errors.push(`不允許的發布檔案: ${name}`);
   if(name.endsWith('.html')&&!routeFiles.has(name)&&!verification)errors.push(`未登錄的公開路由: ${name}`);
   if(/\.(html|js|css|txt|xml)$/.test(file)){
    const text=await readFile(file,'utf8');if(verification&&(!/^google[0-9a-f]+\.html$/.test(name)||text.trim()!==`google-site-verification: ${name}`))errors.push(`驗證檔案內容不符: ${name}`);

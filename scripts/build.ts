@@ -7,6 +7,7 @@ import { getAllRoutes,notFoundRoute } from '../src/lib/routes';
 import { normalizeBase, withBase } from '../src/lib/paths';
 import { checkDist } from './dist';
 import { metadata,escapeHtml as escape } from './metadata';
+import { eventsFeed } from './events-feed';
 export function releaseConfig(env:NodeJS.ProcessEnv) {
  const base=normalizeBase(env.BASE_PATH||'/'); const production=env.BUILD_MODE==='production';
  const site=(env.SITE_URL||'').replace(/\/$/,'');
@@ -34,6 +35,7 @@ export async function buildSite(){
   const file=route.kind==='not-found'?resolve('dist',`.${route.path}`):resolve('dist',`.${route.path}`,'index.html');
   await mkdir(dirname(file),{recursive:true});await writeFile(file,html);
  }
+ await writeFile('dist/events.json',JSON.stringify(eventsFeed(data,{base,production,site}),null,1));
  await writeFile('dist/robots.txt',production?`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n');
  if(production)await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${escape(site+r.path)}</loc></url>`).join('')}</urlset>`);
  await writeFile('.local/generated/build-info.json',JSON.stringify({base,production,site,generatedAssets,routes:routes.map(r=>r.path)},null,2));
