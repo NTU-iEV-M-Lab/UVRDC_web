@@ -32,7 +32,7 @@ test('首頁四種寬度及手機七入口、鍵盤焦點與目前頁',async({pa
  await mkdir('.local/screenshots',{recursive:true});
  for(const width of [360,768,1280,1440]){
   await page.setViewportSize({width,height:1000});await page.goto(base);
-  await page.locator('.hero-visual img').evaluate((el:HTMLImageElement)=>el.decode());
+  await page.locator('.home-hero__media img').evaluate((el:HTMLImageElement)=>el.decode());
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   await page.screenshot({path:`.local/screenshots/home-${width}.png`,fullPage:true});
   await page.screenshot({path:`.local/screenshots/home-viewport-${width}.png`});
@@ -43,44 +43,56 @@ test('首頁四種寬度及手機七入口、鍵盤焦點與目前頁',async({pa
  const trigger=page.getByRole('button',{name:'開啟選單'});await trigger.focus();await page.keyboard.press('Enter');
  await expect(page.getByRole('dialog')).toBeVisible();
  const nav=page.getByRole('navigation',{name:'手機導覽'});await expect(nav.getByRole('link')).toHaveCount(7);
- await expect(nav).not.toContainText('研究與成果');
+ await expect(nav).not.toContainText('研究與成果');await expect(nav).not.toContainText('國際交流');
  await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();await expect(trigger).toBeFocused();
- await trigger.click();await nav.getByRole('link',{name:'國際交流'}).click();await expect(page).toHaveURL(new RegExp('/international/$'));
- await page.getByRole('button',{name:'開啟選單'}).click();await expect(nav.locator('a[aria-current="page"]')).toContainText('國際交流');
+ await trigger.click();await nav.getByRole('link',{name:'研究計畫'}).click();await expect(page).toHaveURL(new RegExp('/collaboration/projects/$'));
+ await page.getByRole('button',{name:'開啟選單'}).click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('研究計畫');
+ await page.keyboard.press('Escape');await page.goto(base+'international/');
+ await page.getByRole('button',{name:'開啟選單'}).click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('最新消息');
 });
 
 test('交流年份篩選、消息分類空結果重設與共用詳細網址',async({page})=>{
- await page.goto(base+'international/');await expect(page.locator('.exchange-card')).toHaveCount(11);
- await page.getByRole('button',{name:'2024',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(3);
- const forumLink=await page.locator('.exchange-card-link[href$="/news/taiwan-us-unmanned-vehicle-forum-2024/"]').getAttribute('href');
- await page.getByRole('button',{name:'2026',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(7);
- await page.getByRole('button',{name:'全部年份',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(11);
- await page.goto(base+'news/');await expect(page.locator('.news-row')).toHaveCount(11);
- expect(await page.locator(`.news-row a[href="${forumLink}"]`).count()).toBe(2);
- await page.getByRole('button',{name:'中心消息',exact:true}).click();await expect(page.getByText('目前沒有符合的內容')).toBeVisible();
- await page.getByRole('button',{name:'查看全部內容'}).click();await expect(page.locator('.news-row')).toHaveCount(11);
+ await page.goto(base+'international/');await expect(page.locator('.event-row')).toHaveCount(11);
+ const views=page.getByRole('navigation',{name:'消息分類'});
+ await expect(views.locator('a[aria-current="page"]')).toHaveText('國際交流');
+ await expect(page.locator('.desktop-nav a[aria-current="page"]')).toHaveText('最新消息');
+ await page.getByRole('button',{name:'2024',exact:true}).click();await expect(page.locator('.event-row')).toHaveCount(3);
+ await expect(page.getByRole('button',{name:'2024',exact:true})).toHaveAttribute('aria-pressed','true');
+ const forumLink=await page.locator('.event-row__link[href$="/news/taiwan-us-unmanned-vehicle-forum-2024/"]').getAttribute('href');
+ await page.getByRole('button',{name:'2026',exact:true}).click();await expect(page.locator('.event-row')).toHaveCount(7);
+ await page.getByRole('button',{name:'全部年份',exact:true}).click();await expect(page.locator('.event-row')).toHaveCount(11);
+ await views.getByRole('link',{name:'全部消息'}).click();await expect(page).toHaveURL(new RegExp('/news/$'));
+ await expect(page.locator('.event-row')).toHaveCount(11);
+ expect(await page.locator(`.event-row a[href="${forumLink}"]`).count()).toBe(1);
+ await page.goto(base+'news/?year=2019');await expect(page.getByText('目前沒有符合的內容')).toBeVisible();
+ await page.getByRole('button',{name:'查看全部內容'}).click();await expect(page.locator('.event-row')).toHaveCount(11);
+ await expect(page).toHaveURL(new RegExp('/news/$'));
  await expect(page.getByRole('link',{name:'立即報名'})).toHaveCount(0);
 });
 
 test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱讀與開啟',async({page,browser})=>{
  test.setTimeout(90000);
+ const latest=[...content.events].sort((a:News,b:News)=>b.date.localeCompare(a.date)).slice(0,4);
  for(const locale of ['zh','en']){
   await page.goto(base+(locale==='en'?'en/':''));
   const impact=page.locator('#center-impact');
-  await expect(impact.locator('[data-impact="organized"]')).toHaveText(locale==='en'?`${organized.length} events`:`${organized.length}場`);
-  await expect(impact.locator('[data-impact="records"]')).toHaveText(locale==='en'?`${historical.length} records`:`${historical.length}筆`);
+  await expect(impact.locator('[data-impact="organized"]')).toHaveText(String(organized.length));
+  await expect(impact.locator('[data-impact="records"]')).toHaveText(String(historical.length));
   await expect(impact.locator('[data-impact="years"]')).toHaveText('2024–2026');
-  await expect(impact.locator('.impact-story')).toHaveCount(4);await expect(impact.locator('.impact-evidence-link')).toHaveCount(historical.length);
-  for(const event of historical)await expect(impact.locator(`.impact-evidence-link[href$="/news/${event.slug}/"]`)).toHaveCount(1);
-  await expect(impact.locator('.impact-story>.media img')).toHaveCount(2);
-  await expect(impact.locator('#impact-taiwan-europe').locator('..').locator('.media img')).toHaveAttribute('src',base+'assets/event-tdth.webp');
-  await expect(impact.locator('#impact-guam').locator('..').locator('.media img')).toHaveAttribute('src',base+'assets/event-guam-2026-uog.webp');
-  const law=impact.locator('.impact-evidence-link[href*="ai-law-generative-ai-conference-2024"]');
-  await expect(law).toContainText(locale==='en'?'Historical program':'歷史議程');
-  expect(await impact.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('.mission-section')!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(impact.locator('[data-impact="projects"]')).toHaveText(String(content.projects.length));
+  await expect(impact).toContainText(String(content.institution.foundingYear));
+  await expect(impact).toContainText(locale==='en'?'Figures cover historical records':'統計範圍為本站已收錄的歷史紀錄');
+  // 首頁五段：每筆活動只出現一次，最新四筆皆有連結
+  for(const event of content.events as News[]){
+   const count=await page.locator(`main a[href$="/news/${event.slug}/"]`).count();
+   expect(count,event.slug).toBe(latest.some(e=>e.slug===event.slug)?1:0);
+  }
+  await expect(page.locator('main .card-grid--4 .card')).toHaveCount(content.missions.length);
+  await expect(page.locator('main a[href$="/collaboration/projects/"]')).toHaveCount(1);
+  expect(await impact.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#home-missions-heading')!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.getByRole('link',{name:locale==='en'?'See the Center in action':'查看中心實績',exact:true}).click();
-  await expect(page).toHaveURL(/#center-impact$/);await expect(impact).toBeInViewport();
+  await page.locator('.home-hero__actions').getByRole('link',{name:locale==='en'?'News':'最新消息',exact:true}).click();
+  await expect(page).toHaveURL(new RegExp((locale==='en'?'/en':'')+'/news/$'));await page.goBack();
   for(const width of [360,768,1280,1440]){
    await page.setViewportSize({width,height:1000});await page.goto(base+(locale==='en'?'en/':''));
    await impact.locator('img').evaluateAll(async images=>{await Promise.all(images.map(image=>{const img=image as HTMLImageElement;img.loading='eager';return img.decode();}));});
@@ -98,8 +110,8 @@ test('雙語首頁依建置日期呈現實績與完整依據，停用JS仍可閱
  const context=await browser.newContext({javaScriptEnabled:false});
  try{
   const staticPage=await context.newPage();await staticPage.goto(origin+base+'en/');
-  await expect(staticPage.locator('.impact-evidence-link')).toHaveCount(historical.length);
-  await staticPage.locator('.impact-evidence-link[href*="university-of-guam-exchange-2026"]').click();
+  await expect(staticPage.locator('[data-impact="records"]')).toHaveText(String(historical.length));
+  await staticPage.locator('.event-row__link[href*="university-of-guam-exchange-2026"]').click();
   await expect(staticPage.locator('main h1')).toHaveText('University of Guam Exchange Visit');
  }finally{await context.close();}
 });
@@ -112,10 +124,12 @@ test('十一篇紀錄都有完整正文、角色、可讀議程與正確活動�
   await expect(page.locator('.event-facts')).toContainText(event.centerRole);
   await expect(page.locator('.event-facts')).toContainText(event.recordType==='announcement'?'活動預告':event.endDate>=content.asOf?'活動資訊':event.recordType==='program'?'歷史議程':'活動回顧');
   if(event.agenda.length){
-   const details=page.locator('.event-agenda details');
-   if(await details.getAttribute('open')===null)await details.locator('summary').click();
-   await expect(details.locator('li')).toHaveCount(event.agenda.length);await expect(details.locator('li').last()).toBeVisible();
+   const agenda=page.locator('.event-agenda');
+   await expect(agenda.locator('details')).toHaveCount(0);
+   await expect(agenda.locator('li')).toHaveCount(event.agenda.length);await expect(agenda.locator('li').last()).toBeVisible();
   }
+  await expect(page.getByRole('navigation',{name:'本頁目錄'}).locator('a')).toHaveCount(1+event.sections.length+(event.agenda.length?1:0)+(event.resources.length?1:0)+(event.gallery.length?1:0));
+  await expect(page.locator('.event-return a')).toHaveAttribute('href',base+'news/');
   if(event.image)await expect(page.locator('.event-media img')).toHaveAttribute('src',base+event.image);
   else await expect(page.locator('.event-topic-cover')).toContainText('議題示意');
   await expect(page.locator('.gallery-grid .media')).toHaveCount(event.gallery.length);
@@ -140,16 +154,16 @@ test('課程方向及聯絡信箱可讀可用',async({page})=>{
    await module.locator('summary').click();await expect(module).not.toHaveAttribute('open','');
   }
  }
- await page.goto(base+'contact/');await expect(page.getByRole('link',{name:'kangli@ntu.edu.tw'})).toHaveAttribute('href','mailto:kangli@ntu.edu.tw');
+ await page.goto(base+'contact/');await expect(page.locator('main').getByRole('link',{name:'kangli@ntu.edu.tw'})).toHaveAttribute('href','mailto:kangli@ntu.edu.tw');
 });
 
 test('新增歷史活動的報告角色、日期與海報呈現正確',async({page})=>{
  await page.goto(base+'international/');await page.getByRole('button',{name:'2024',exact:true}).click();
- const conference=page.locator('.exchange-card').filter({has:page.getByRole('heading',{name:'2024 第七屆人工智慧與法律國際學術研討會',exact:true})});
- await expect(conference).toContainText('主任報告・依議程');await conference.locator('.exchange-card-link').click();
+ const conference=page.locator('.event-row').filter({has:page.getByRole('heading',{name:'2024 第七屆人工智慧與法律國際學術研討會',exact:true})});
+ await expect(conference).toContainText('主任報告・依議程');await conference.locator('.event-row__link').click();
  await expect(page.locator('.event-facts')).toContainText('歷史議程');await expect(page.locator('.event-facts')).not.toContainText('活動回顧');
  await expect(page.locator('.event-facts')).toContainText('中心未列主辦單位');await expect(page.locator('.event-topic-cover')).toContainText('AI & LAW');
- await page.locator('.event-agenda summary').click();await expect(page.locator('.event-agenda li')).toHaveCount(11);
+ await expect(page.locator('.event-agenda li')).toHaveCount(11);
  await expect(page.locator('.event-agenda li').filter({hasText:'10:55–12:20'})).toContainText('李綱主任');
  await page.goto(base+'news/pqc-automotive-cybersecurity-2024/');
  await expect(page.locator('.event-facts')).toContainText('2024.11.07');await expect(page.locator('.event-facts')).toContainText('共同主辦');
@@ -262,7 +276,7 @@ test('沒有JavaScript仍能閱讀活動、展開議程與查看完整照片',as
   await expect(page.locator('.event-agenda li').last()).toBeVisible();
   await expect(page.locator('.event-media').getByRole('link',{name:'檢視完整圖片'})).toHaveAttribute('href',base+'assets/event-forum-2024-main.webp');
   await page.goto(origin+base+'news/taiwan-defense-tech-hackathon-2026/');
-  await page.locator('.event-agenda summary').click();await expect(page.locator('.event-agenda li')).toHaveCount(17);
+  await expect(page.locator('.event-agenda li')).toHaveCount(17);await expect(page.locator('.event-agenda li').last()).toBeVisible();
   for(const language of ['','en/']){
    await page.goto(origin+base+language+'education/');
    await expect(page.locator('.course-grid article')).toHaveCount(6);
@@ -300,8 +314,8 @@ test('全站可見文字至少14px，主要正文與字級放大後仍可閱讀'
     return found;
    });
    expect(small,`${width}px ${route}`).toEqual([]);
-   const paragraphs=page.locator('.prose p,.exchange-card-body>p,.news-row p,.hero-description,.training-tracks p,.course-grid p,.collaboration-list p,.learning-path p,.learning-records p,.process-grid p,.preparation-grid p,.contact-grid .muted,.contact-faq p,.advisory-list p,.equipment-features p');
-   expect(await paragraphs.evaluateAll(nodes=>nodes.every(n=>parseFloat(getComputedStyle(n).fontSize)>=Number(innerWidth<=600?18:20))),`${width}px ${route} 正文`).toBe(true);
+   const paragraphs=page.locator('.prose p,.page-section p,.event-row__summary,.home-hero__lead,.home-news__summary,.card__body p,.page-header__lead,.training-tracks p,.course-grid p,.collaboration-list p,.learning-path p,.learning-records p,.process-grid p,.preparation-grid p,.contact-grid .muted,.contact-faq p,.advisory-list p,.equipment-features p');
+   expect(await paragraphs.evaluateAll(nodes=>nodes.every(n=>parseFloat(getComputedStyle(n).fontSize)>=16)),`${width}px ${route} 正文`).toBe(true);
   }
  }
  for(const width of [360,1440]){
@@ -318,12 +332,12 @@ test('全站可見文字至少14px，主要正文與字級放大後仍可閱讀'
 
 test('時間軸與進場動畫尊重降低動畫，卡片仍可操作',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto(base+'international/');
- await expect(page.locator('.timeline-year h3')).toHaveText(['2026','2025','2024']);
- await expect(page.locator('.exchange-card')).toHaveCount(11);
+ await expect(page.locator('.news-year__heading')).toHaveText(['2026','2025','2024']);
+ await expect(page.locator('.event-row')).toHaveCount(11);
  const animationCount=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length);
  expect(animationCount).toBe(0);
  await page.getByRole('button',{name:'2025',exact:true}).click();
- await page.locator('.exchange-card-link').click();await expect(page.locator('main h1')).toContainText('供應鏈');
+ await page.locator('.event-row__link').click();await expect(page.locator('main h1')).toContainText('供應鏈');
 });
 
 test('二十一組中英頁面切換保留同頁，英文正文無漏譯',async({page})=>{
@@ -341,10 +355,12 @@ test('二十一組中英頁面切換保留同頁，英文正文無漏譯',async(
  await page.goto(base+'en/news/university-of-guam-exchange-2026/#gallery');
  await page.locator('.language-switch').getByRole('link',{name:'繁中',exact:true}).click();
  await expect(page).toHaveURL(origin+base+'news/university-of-guam-exchange-2026/#gallery');
- await page.goto(base+'en/');await page.locator('.desktop-nav').getByRole('link',{name:'International Exchange',exact:true}).click();
+ await page.goto(base+'en/');await expect(page.locator('.desktop-nav')).not.toContainText('International Exchange');
+ await page.locator('.desktop-nav').getByRole('link',{name:'News',exact:true}).click();await expect(page).toHaveURL(origin+base+'en/news/');
+ await page.getByRole('navigation',{name:'News category'}).getByRole('link',{name:'International Exchange',exact:true}).click();
  await expect(page).toHaveURL(origin+base+'en/international/');
- await page.getByRole('button',{name:'2025',exact:true}).click();await expect(page.locator('.exchange-card')).toHaveCount(1);
- await page.locator('.exchange-card-link').click();await expect(page.locator('main')).toContainText('Betsy Shieh');
+ await page.getByRole('button',{name:'2025',exact:true}).click();await expect(page.locator('.event-row')).toHaveCount(1);
+ await page.locator('.event-row__link').click();await expect(page.locator('main')).toContainText('Betsy Shieh');
  await expect(page.locator('.agenda-time')).toHaveText(['Topic 1','Topic 2','Topic 3','Topic 4']);
 });
 
