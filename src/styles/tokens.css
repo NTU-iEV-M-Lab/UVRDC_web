@@ -1,0 +1,58 @@
+/* Design tokens — the only place colour values may appear (design.md §1). */
+:root{
+ /* Colour */
+ --c-ink:#10202f;
+ --c-ink-2:#1b3147;
+ --c-text:#1c2b3a;
+ --c-muted:#4a5f72;
+ --c-line:#d9e2ea;
+ --c-surface:#f4f7fa;
+ --c-bg:#ffffff;
+ --c-primary:#0f5fa6;
+ --c-primary-strong:#0b4a83;
+ --c-primary-soft:#e8f1f9;
+ --c-accent:#5cc8e8;
+ --c-on-dark:#f5f9fc;
+ --c-on-dark-muted:#b6c6d4;
+
+ /* Type scale (body text never below --fs-sm) */
+ --fs-sm:.875rem;
+ --fs-base:1rem;
+ --fs-md:1.125rem;
+ --fs-lg:1.375rem;
+ --fs-xl:1.75rem;
+ --fs-2xl:2.25rem;
+ --fs-display:clamp(2.25rem,4.2vw,3.5rem);
+ --lh-body:1.8;
+ --lh-heading:1.35;
+ --fw-regular:400;
+ --fw-bold:600;
+ --font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+
+ /* Radius: controls/tags and cards/images. Circles only for avatars. */
+ --r-sm:6px;
+ --r-lg:12px;
+
+ /* Spacing */
+ --s-1:4px;
+ --s-2:8px;
+ --s-3:12px;
+ --s-4:16px;
+ --s-5:24px;
+ --s-6:32px;
+ --s-7:48px;
+ --s-8:72px;
+ --s-9:96px;
+ --section-space:var(--s-9);
+
+ /* Layout */
+ --container:1200px;
+ --gutter:48px;
+ --header-h:72px;
+ --measure:46em;
+ --toc-w:220px;
+ --focus-ring:3px solid var(--c-primary);
+ --transition:150ms ease;
+}
+@media(max-width:1023px){:root{--section-space:var(--s-8)}}
+@media(max-width:600px){:root{--section-space:60px;--gutter:40px;--header-h:64px}}
