@@ -36,4 +36,11 @@ test('活動清單提供中英標題、日期與各語言網址，供實驗室�
  for(const e of feed.events)assert.ok(e.image===null||typeof e.image==='string');
  const bare=eventsFeed({zh:{events:[{...zh.events[0],image:undefined}]},en:{events:[]}},{base:'/UVRDC_web/',production:true,site:'https://x.test/UVRDC_web'});assert.equal(bare.events[0].image,null);
  for(let i=1;i<feed.events.length;i++)assert.ok(feed.events[i-1].date>=feed.events[i].date);
+ for(const lang of ['zh','en'] as const)assert.ok(feed.events.some(e=>e.sections[lang].length>0&&e.sections[lang][0].paragraphs.length>0),`sections ${lang}`);
+ for(const e of feed.events){
+  if(e.image)assert.equal(e.gallery[0].url,e.image);else assert.deepEqual(e.gallery,[]);
+  for(const g of e.gallery){assert.match(g.url,/^https:\/\//);assert.ok(g.width>0&&g.height>0);assert.ok(g.alt.zh&&g.caption.zh);}
+  const src=zh.events.find(x=>x.slug===e.slug)!;assert.equal(e.gallery.length,new Set([...(src.image?[src.image]:[]),...src.gallery]).size);
+ }
+ assert.deepEqual(bare.events[0].gallery,[]);
 });
