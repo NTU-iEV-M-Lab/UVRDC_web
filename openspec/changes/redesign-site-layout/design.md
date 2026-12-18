@@ -35,7 +35,8 @@
 - **EventRow**（活動列，全站共用）：左側縮圖（16:10、`--r-lg`、`object-fit:cover`；沒有 `image` 時用既有 TopicGraphic 簡化版），右側：meta 列（日期・形式・地區・狀態標籤）、標題（h3）、兩行摘要、中心角色標籤。整列可點。手機改為上圖下文。
 - **StatList**：一列 3–5 個數字＋說明（`dl`），數字 `--fs-2xl`。
 - **PageHeader**：麵包屑、小標籤、h1、說明；選填右側圖片（桌機佔 5/12，手機在下方）。底色 `--c-surface`，無裝飾圓環。
-- **PageBody**：桌機 ≥1024px 為兩欄：左 220px sticky 頁內目錄（列出本頁各 `section[id]` 的 h2，`nav aria-label=本頁目錄`，目前區塊以 IntersectionObserver 標示 `aria-current`，無 JS 時仍是可用的錨點清單）＋右側內容欄（用滿剩餘寬度，段落文字最大行寬 46em，卡片格線用滿欄寬）。<1024px 目錄改為 PageHeader 下方可橫向捲動的錨點列。
+- **PageBody**：桌機 ≥1024px 為兩欄：左 220px sticky 頁內目錄（列出本頁各 `section[id]` 的 h2，`nav aria-label=本頁目錄`，目前區塊以 IntersectionObserver 標示 `aria-current`，無 JS 時仍是可用的錨點清單）＋右側內容欄（用滿剩餘寬度，段落文字最大行寬 46em，卡片格線用滿欄寬）。<1024px 目錄改為 PageHeader 下方可橫向捲動的錨點列。關於中心三頁不使用 PageBody（見下方 AboutNav）。
+- **AboutNav**（關於中心三頁）：PageHeader 下方一條全寬次導覽（三頁文字連結，目前頁底線＋`aria-current="page"`；桌機 ≥1024px sticky 於頁首下方；窄螢幕可橫向捲動，尚有隱藏項目時右緣漸隱）。其後為全寬區塊，`--c-bg`／`--c-surface` 交替，各 `section[id]` 內以 `.container` 放 SectionHeading 與內容（段落仍限 46em）。不使用頁內目錄與資料夾式分頁。
 - **CTA band**（合作洽詢）：深色底、一句話＋按鈕，全站頁尾前共用。
 - 編號「01／02」只用在**有順序的步驟**（合作程序、驗證階段），其餘清單不編號。
 
@@ -44,6 +45,7 @@
 - 單層頁首（移除上方 utility bar）：左品牌；中主選單；右語言切換＋「聯絡我們」按鈕。深色底 `--c-ink`，高度 72px（手機 64px），sticky。
 - 主選單順序：關於中心（下拉：中心簡介／組織人員／設備與平台）、研究計畫（`/collaboration/projects/`）、教育訓練、產學合作、最新消息、（按鈕）聯絡我們。
 - 「國際交流」不在主選單與頁尾導覽。`/news/` 與 `/international/` 為同一個清單元件的兩個檢視，位於 `/international/` 時主選單的「最新消息」顯示為目前項目。
+- 水平主選單保留至 860px（中文）／1024px（英文，標籤較長）；860–1179px 縮小間距、品牌標誌與字級（中文 <960px、英文 <1100px 選單字級 `--fs-sm`；英文 1024–1279px 品牌省略大學列，名稱分三行）。低於此寬度改用對話框選單。
 - 手機選單：首頁、關於中心（可展開）、研究計畫、教育訓練、產學合作、最新消息、聯絡我們（共 7 個頂層入口）。
 - 頁尾：品牌＋一句定位、網站導覽（同主選單）、相關連結（維持 `related-links.ts`）、聯絡信箱、版權列。NTU 連結移到頁尾。
 
@@ -60,19 +62,19 @@
 移除：CenterAction 四張故事卡、國際交流 bento、深色任務區、教育預告區、hero 底部標語列。
 
 ### 中心簡介 `/about/`
-PageHeader（右圖用 `event-forum-2024-main.webp` 或其他活動合照）。區塊：
-1. `#overview` 中心定位：現有兩段文字＋右側「基本資料」`dl`（成立年、參與學院、現任主任、設置辦法連結）。
-2. `#mission` 核心業務：四張 Card，各連到對應頁。
-3. `#timeline` 發展歷程：`foundingYear` 成立為第一筆，其後依年份分組列出已收錄活動（日期、標題、中心角色，連到活動頁），由 `data.events` 產生。
-4. `#people` 組織：主任小卡（照片、姓名、職稱）＋諮詢委員與成員人數＋連到組織人員頁。
-5. `#facilities` 設備與平台：三個載具平台縮圖＋連結。
+PageHeader（無右圖）＋AboutNav。全寬區塊：
+1. `#overview` 中心定位：左欄以 `institution.intro` 為大字主張句，其後現有段落；右欄 `event-forum-2024-main.webp` 照片與圖說。
+2. `#figures` 數字中的中心（surface）：StatList 五項——成立年、合作學院數（三院名稱為說明）、現任諮詢委員數、研究計畫數、交流與議程紀錄數（`summarizeCenterAction`，附年份範圍），皆由資料計算；下方一列「現任主任」（連到組織人員）與「設置依據」設置辦法連結。
+3. `#mission` 核心業務：四欄無框（圖示、標題、說明、文字連結），欄間細線；手機改為上下排列、橫向分隔線。
+4. `#timeline` 發展歷程（surface）：桌機每個年份一欄（含成立年），活動多的年份跨兩欄（每欄至多 4 筆，依日期由上而下再換欄）；<1180px 依年份上下排列，年份內用自動欄格線。
+5. `#explore` 兩個整塊可點的連結面板：`#people` 組織人員（主任照片、姓名、委員與成員人數）、`#facilities` 設備與平台（載具照片與三類平台名稱），各有「查看…」提示。
 保留既有 `aboutAnchorTarget` 舊錨點轉址行為。
 
 ### 組織人員 `/about/people/`
-`#director` 主任（照片、學歷、專長 Tag、經歷、外部連結；深色側欄改為一般 Card 兩欄）；`#organization` 組織架構（三步驟圖＋設置辦法）；`#center-members` 成員（使用者指示：只列姓名與身分，不放照片、學經歷，也不預留空位或假頭像；資料中若有這些欄位才顯示）；`#advisory-committee` 諮詢委員**直接展開**為名單格線（姓名、單位職稱、當然委員備註），不再需要點擊；任期已屆委員維持 `details` 收合。保留 `data-member`、`data-team-member`、`data-person-name` 屬性。
+PageHeader＋AboutNav。`#director` 主任：左 280px 照片（`--r-lg`、圖片來源）、右側姓名大字、英文名、職稱與單位、學歷背景、專長 Tag、經歷重點；下方兩段經歷為兩欄文字（無框），外部連結為一列文字連結。`#organization`（surface）：三步驟組織圖置中、說明段落與設置辦法連結。`#center-members` 成員：單一有框清單（姓名｜身分；使用者指示：只列姓名與身分，不放照片、學經歷，也不預留空位或假頭像）。`#advisory-committee`（surface）諮詢委員：桌機為 `<table>`（姓名 `th scope=row`｜單位與職稱｜備註：當然委員或任期），手機每列改為堆疊區塊；任期已屆委員維持 `details` 收合並使用同一表格。保留 `data-member`、`data-team-member`、`data-person-name` 屬性。
 
 ### 設備與平台 `/about/facilities/`
-`#research-foundation`、`#vehicle-platforms`、`#equipment-avl`：沿用內容，套用 Card／圖片樣式，圖片圖說保留「檢視完整圖片」。保留 `data-platform`。
+PageHeader＋AboutNav。`#research-foundation`：左側文字與研究範疇 Tag，右側四旋翼直式照片以 4:5 裁切（保留風扇、紙箱與機體；圖說含「檢視完整圖片」）。`#vehicle-platforms`（surface）：三張等寬卡片（同比例圖框、`contain`、類型 Tag、標題、說明，保留 `data-platform`），≤800px 單欄；其下圖像來源說明與連結。`#equipment-avl`：兩張 AVL 照片並排含圖說，其下三欄無框特點（欄間細線），連到聯絡我們。
 
 ### 研究計畫 `/collaboration/projects/`
 PageHeader 下 StatList（計畫總數、執行中／已完成數、文件年份範圍）。兩組（`#collaborative-projects`、`#wu-projects`）各為**全部展開**的清單 Card：狀態 Tag、標題、文件日期、`dl`（主持人、中心角色、執行期間）、摘要、公開資料連結。保留 `data-project`。麵包屑上層改為首頁（研究計畫已是頂層項目）。
