@@ -1,6 +1,6 @@
 /**
  * Link — internal link that adds the deploy base and the current locale prefix.
- * Usage: <Link to="/news/">…</Link>  (always pass the zh content path, e.g. "/about/people/#director")
+ * Usage: <Link to="/news/">…</Link>  (always pass the zh content path, e.g. "/about/#director")
  */
 import type {ComponentProps,ReactNode} from 'react';
 import {useSite} from '../lib/site-context';
