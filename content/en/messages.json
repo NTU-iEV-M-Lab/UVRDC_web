@@ -305,8 +305,6 @@
   "查閱明確掛名中心之研究計畫、主持人、研究內容與公開文件。": "Explore research projects explicitly attributed to the Center, with principal investigators, research descriptions and public documents.",
   "彙整中心參與之研究合作與歷年計畫，呈現主持人、研究內容及中心角色。": "Research collaborations and historical projects involving the Center, with principal investigators, research descriptions and the Center’s role.",
   "研究計畫導覽": "Research project navigation",
-  "研究合作計畫": "Collaborative Research Projects",
-  "吳瑞北教授主持計畫": "Research Led by Ruey-Bee Wu",
   "本頁收錄公開文件明列中心之計畫。文件日期為報告或官方資料所載日期；執行期間僅於來源明載時列示。": "This page includes projects explicitly attributed to the Center in project documents or official reports. Document dates follow those sources; project periods are shown only when specified.",
   "執行中": "In progress",
   "已完成": "Completed",
@@ -358,6 +356,7 @@
   "網址": "Website",
   "聯絡方式": "Contact details",
   "常見問題": "Frequently asked questions",
+  "技術重點與實作項目": "Technical topics and exercises",
   "交流與議程紀錄只計已結束的活動；諮詢委員為現任名單。": "Exchange and program records count completed events only; Advisory Committee members are the current roster.",
   "姓名": "Name",
   "單位與職稱": "Affiliation and title",
@@ -365,5 +364,7 @@
   "研究基礎": "Research foundation",
   "組織與成員": "Organization & Members",
   "完整學經歷": "Full background and experience",
-  "三院院長依設置辦法擔任當然委員；其餘委員之職稱與所屬單位依115年名冊列示。": "The deans of the three colleges serve as ex officio members under the Center’s regulations; the titles and affiliations of the other members follow the 2026 roster."
+  "三院院長依設置辦法擔任當然委員；其餘委員之職稱與所屬單位依115年名冊列示。": "The deans of the three colleges serve as ex officio members under the Center’s regulations; the titles and affiliations of the other members follow the 2026 roster.",
+  "顯示全部 {0} 位委員": "Show all {0} members",
+  "收合委員名單": "Show fewer members"
 }

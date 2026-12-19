@@ -1,4 +1,5 @@
-import {Compass,Workflow} from 'lucide-react';
+import {ChevronDown,Compass,Workflow} from 'lucide-react';
+import {useEffect,useState} from 'react';
 import {useSite} from '../lib/site-context';
 import {eventsBySlug,sortEvents} from '../lib/format';
 import {TextLink} from '../components/Button';
@@ -17,8 +18,19 @@ function splitCourse(text:string){
  return {introduction,explanation:text.slice(introduction.length).trim()};
 }
 
+const phoneQuery='(max-width:700px)';
+const isPhone=()=>typeof window!=='undefined'&&window.matchMedia(phoneQuery).matches;
+
 export function Education(){
  const {t,data}=useSite();
+ // Modules are open in the static HTML (desktop, no-JS); on phones they start collapsed.
+ const [modulesOpen,setModulesOpen]=useState(true);
+ useEffect(()=>{
+  const query=window.matchMedia(phoneQuery);
+  const sync=()=>setModulesOpen(!query.matches);
+  sync();query.addEventListener('change',sync);
+  return()=>query.removeEventListener('change',sync);
+ },[]);
  const related=sortEvents(eventsBySlug(data.events,relatedSlugs));
  const sections:TocEntry[]=[
   {id:'tracks',label:t('雙軌培育')},
@@ -50,10 +62,13 @@ export function Education(){
     <ul className="module-grid">{data.courses.map(course=>{const {introduction,explanation}=splitCourse(course.text);return <li key={course.title} className="module">
      <h3>{course.title}</h3>
      <p className="module__intro">{introduction}</p>
-     {explanation&&<p>{explanation}</p>}
-     <h4>{t('技術重點')}</h4>
-     <ul className="module__focus">{course.focus.map(point=><li key={point}>{point}</li>)}</ul>
-     <div className="module__exercise"><h4>{t('實作項目')}</h4><p>{course.exercise}</p></div>
+     <details className="module__details" open={modulesOpen} onToggle={event=>{const open=(event.currentTarget as HTMLDetailsElement).open;if(!open&&!isPhone())event.currentTarget.open=true;}}>
+      <summary>{t('技術重點與實作項目')}<ChevronDown size={18} aria-hidden="true"/></summary>
+      {explanation&&<p>{explanation}</p>}
+      <h4>{t('技術重點')}</h4>
+      <ul className="module__focus">{course.focus.map(point=><li key={point}>{point}</li>)}</ul>
+      <div className="module__exercise"><h4>{t('實作項目')}</h4><p>{course.exercise}</p></div>
+     </details>
     </li>;})}</ul>
    </section>
 

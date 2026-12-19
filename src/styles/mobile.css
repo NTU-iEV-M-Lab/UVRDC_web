@@ -1,0 +1,199 @@
+/*
+ * Narrow-screen layer (openspec change improve-mobile-layout), loaded last.
+ * Follows the lab site's approach (ivlab-web improve-mobile-layout):
+ *  - Phones (≤600px): one short header row — brand and a menu button that opens a compact
+ *    one-column panel (pages + language switch).
+ *  - Tablets and small laptops (601px up to 860px zh / 1024px en): the navigation stays a
+ *    horizontal bar as a second header row (no sideways scrolling). Scrolling down slides the
+ *    brand row away; the nav row stays.
+ *  - ≤700px: one type scale based on 390px that scales with the viewport (~1.2 steps,
+ *    body 16px, nothing under 14px), tighter rhythm, compact event rows, sticky in-page bars,
+ *    collapsible course-module details. Media stay full width and stacked.
+ * Desktop (≥1024px) is unchanged.
+ */
+
+/* ---------- Header: navigation as a second row when one row is too narrow ---------- */
+.site-header{transition:transform .25s ease}
+html.header-hidden .site-header{transform:translateY(calc(-1 * var(--nav-offset,0px)))}
+html.header-hidden{--sticky-top:calc(var(--header-h) - var(--nav-offset,0px))}
+.page-toc,.about-anchors{transition:top .25s ease}
+.about-anchors{top:var(--sticky-top,var(--header-h))}
+@media(max-width:859px){
+ :root{--header-h:112px}
+ .site-header .site-header__inner{flex-wrap:wrap;height:auto;column-gap:var(--s-3);row-gap:0;padding-top:var(--s-2)}
+ .site-header .brand{flex:1 1 0;max-width:none;min-height:48px;align-items:center}
+ .site-header .site-header__actions{margin-left:auto}
+ .site-header .header-contact{display:none}
+ .site-header .desktop-nav{order:3;flex:0 0 auto;width:calc(100% + var(--gutter));margin:var(--s-2) calc(var(--gutter) / -2) 0;border-top:1px solid var(--c-ink-2)}
+ .site-header .primary-nav-list{flex-wrap:wrap;gap:0 var(--s-5);padding:var(--s-1) calc(var(--gutter) / 2)}
+ .site-header .primary-nav-list__contact{display:block}
+ .site-header .desktop-nav .primary-nav-list>li>a{min-height:40px;padding:0;font-size:var(--fs-base)}
+ .site-header .desktop-nav .primary-nav-list>li>a[aria-current=page]::after{left:0;right:0;bottom:4px}
+}
+@media(min-width:860px) and (max-width:1023px){
+ html:has(.site-header--en){--header-h:112px}
+ .site-header--en .site-header__inner{flex-wrap:wrap;height:auto;column-gap:var(--s-3);row-gap:0;padding-top:var(--s-2)}
+ .site-header--en .brand{flex:1 1 0;max-width:none;min-height:48px;align-items:center}
+ .site-header--en .site-header__actions{margin-left:auto}
+ .site-header--en .header-contact{display:none}
+ .site-header--en .desktop-nav{order:3;flex:0 0 auto;width:calc(100% + var(--gutter));margin:var(--s-2) calc(var(--gutter) / -2) 0;border-top:1px solid var(--c-ink-2)}
+ .site-header--en .primary-nav-list{flex-wrap:wrap;gap:0 var(--s-5);padding:var(--s-1) calc(var(--gutter) / 2)}
+ .site-header--en .primary-nav-list__contact{display:block}
+ .site-header--en .desktop-nav .primary-nav-list>li>a{min-height:40px;padding:0;font-size:var(--fs-base)}
+ .site-header--en .desktop-nav .primary-nav-list>li>a[aria-current=page]::after{left:0;right:0;bottom:4px}
+}
+/* Phones: one row (brand · menu button); the navigation and language switch move into the menu. */
+@media(max-width:600px){
+ :root,html:has(.site-header--en){--header-h:64px}
+ .site-header .site-header__inner{flex-wrap:nowrap;height:var(--header-h);padding-top:0}
+ .site-header .desktop-nav,.site-header .language-switch--header{display:none}
+ .site-header .menu-trigger{display:inline-flex}
+}
+@media(prefers-reduced-motion:reduce){.site-header,.page-toc,.about-anchors{transition:none}}
+
+@media(max-width:700px){
+ :root{
+  --section-space:44px;
+  /* Type scale: 390px reference, scales with the viewport (≈30 / 26 / 21 / 18 / 16 / 14px). */
+  --fs-sm:clamp(.875rem,3.6vw,.9375rem);
+  --fs-base:clamp(1rem,4.1vw,1.0625rem);
+  --fs-md:clamp(1.0625rem,4.6vw,1.25rem);
+  --fs-lg:clamp(1.25rem,5.4vw,1.5rem);
+  --fs-xl:clamp(1.5rem,6.6vw,2rem);
+  --fs-2xl:clamp(1.75rem,7.7vw,2.25rem);
+  --fs-display:var(--fs-2xl);
+  --lh-body:1.75;
+ }
+ .site-header .center-brand--header .center-brand__chinese{font-size:var(--fs-base)}
+ .site-header .language-switch a{min-width:40px;padding:0 var(--s-1)}
+ .site-header .center-brand--header{gap:var(--s-2)}
+ .site-header .center-brand--header .center-brand__icon{flex-basis:32px;width:32px;height:32px}
+ /* English name in two short lines: drop the university line (the name already ends in NTU). */
+ .site-header .center-brand--en .center-brand__university{display:none}
+ .site-header .center-brand--en .center-brand__english-primary{font-size:var(--fs-sm);line-height:1.35}
+ .site-header .center-brand--en .center-brand__english-primary>span{display:inline}
+ .desktop-nav .primary-nav-list>li>a{font-size:clamp(.9375rem,3.85vw,1rem)}
+
+ /* ---------- Rhythm: tighter cards, headings and section gaps ---------- */
+ .section-heading{margin-bottom:var(--s-5)}
+ .section-heading__title{font-size:var(--fs-lg)}
+ .card{padding:var(--s-4);gap:var(--s-2)}
+ /* Icon sits beside the title instead of on its own row. */
+ .card:has(>.card__icon){display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:var(--s-3);row-gap:var(--s-2);align-items:center}
+ .card:has(>.card__icon)>:not(.card__icon){grid-column:1/-1}
+ .card:has(>.card__icon)>.card__icon+.card__title,.card:has(>.card__icon)>.card__icon+.card__meta{grid-column:2}
+ .card__icon{width:36px;height:36px}
+ .card__icon svg{width:20px;height:20px}
+ .card-grid{gap:var(--s-3)}
+ /* Home core services: icon + title + three lines; the card links to the full page. */
+ .home-missions .card__body p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+ .page-body{padding-bottom:var(--s-7);gap:var(--s-5)}
+ .page-section+.page-section,.page-body__content>*+.page-section{margin-top:var(--s-7)}
+ .page-section>h2{font-size:var(--fs-lg)}
+ .page-section>.section-lead,.section-lead{margin-bottom:var(--s-5)}
+ .scope-item{padding:var(--s-4);gap:var(--s-3)}
+ .scope-item h3{font-size:var(--fs-md)}
+ .scope-item .tag-list{margin-top:var(--s-2)}
+ .project{padding:var(--s-4)}
+ .project__facts{margin-top:var(--s-3);padding-block:var(--s-3)}
+ .step-list--list .step-list__item{padding-bottom:var(--s-5)}
+ .step-list__item{grid-template-columns:40px minmax(0,1fr);gap:var(--s-3)}
+ .step-list__number{width:40px;height:40px}
+ .step-list--list .step-list__item:not(:last-child)::before{top:40px;left:19.5px}
+ .step-list__body h3{padding-top:var(--s-2)}
+ .learning-records{padding:var(--s-4)}
+
+ /* ---------- Page header: shorter photo ---------- */
+ .page-header{padding-bottom:var(--s-6)}
+ .page-header__inner{gap:var(--s-5)}
+ .page-header__media .media-image{aspect-ratio:16/9}
+
+ /* ---------- In-page TOC: sticky strip under the site header ---------- */
+ .page-body__aside{display:contents}
+ .page-toc{position:sticky;top:var(--sticky-top,var(--header-h));z-index:20;background:var(--c-bg)}
+ .page-toc ol{
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,var(--c-ink) 16px,var(--c-ink) calc(100% - 32px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,var(--c-ink) 16px,var(--c-ink) calc(100% - 32px),transparent 100%);
+ }
+ .page-toc ol::-webkit-scrollbar{display:none}
+ .page-toc a{min-height:44px}
+ .page-body__content section[id]{scroll-margin-top:calc(var(--sticky-top,var(--header-h)) + 56px)}
+
+ /* ---------- Events: thumbnail + text rows ---------- */
+ .event-list>li{padding-block:var(--s-4)}
+ .event-row,.event-row--compact{grid-template-columns:96px minmax(0,1fr);gap:var(--s-3)}
+ .event-row .event-thumb{aspect-ratio:1/1;border-radius:var(--r-sm)}
+ .event-row__title,.event-row--compact .event-row__title{margin-top:var(--s-1);font-size:var(--fs-base);line-height:1.5}
+ .event-row__summary{display:none}
+ .event-row__meta>span:not(.tag):nth-of-type(n+2){display:none}
+ .event-row__role{margin-top:var(--s-2)}
+ .event-row .topic-graphic{padding:var(--s-1)}
+ .event-row .topic-graphic svg{width:24px;height:24px}
+ .event-row .topic-graphic__label{display:none}
+ .event-row .topic-graphic__note{display:none}
+ .news-year{margin-top:var(--s-5)}
+ .news-year__heading{font-size:var(--fs-lg)}
+
+ /* ---------- Home ---------- */
+ .home-hero{padding-block:var(--s-5) var(--s-6)}
+ .home-hero__grid{gap:var(--s-5)}
+ .home-hero__media{order:-1}
+ .home-hero__media .media-image{aspect-ratio:16/9;object-fit:cover}
+ .home-hero h1{font-size:var(--fs-2xl)}
+ .home-hero__name{margin-top:var(--s-4);font-size:var(--fs-base)}
+ .home-hero__actions{margin-top:var(--s-5)}
+ .home-hero .stat-list{margin-top:var(--s-6)}
+ .stat-list dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
+ .stat-list__item:last-child:nth-child(odd){grid-column:auto}
+ .stat-list dd{font-size:var(--fs-lg)}
+ .stat-list dt{line-height:1.45}
+ .home-news{gap:var(--s-5)}
+ .home-news__lead h3{font-size:var(--fs-md)}
+ .home-news__summary{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+
+ /* ---------- Education: modules collapse their details ---------- */
+ .module{padding:var(--s-4)}
+ .module-grid{gap:var(--s-3)}
+ .module__details>summary{display:flex}
+ .validation__photo{display:none}
+
+ /* ---------- Footer ---------- */
+ .site-footer__top{gap:var(--s-5)}
+}
+/* The course-module toggle only exists on phones. */
+@media(min-width:701px){
+ .module__details{display:contents}
+ .module__details>summary{display:none}
+}
+.module__details>summary{align-items:center;justify-content:space-between;gap:var(--s-2);min-height:44px;margin-top:var(--s-3);padding-top:var(--s-2);border-top:1px solid var(--c-line);color:var(--c-primary);font-size:var(--fs-sm);font-weight:var(--fw-bold);cursor:pointer;list-style:none}
+.module__details>summary::-webkit-details-marker{display:none}
+.module__details>summary svg{transition:transform var(--transition)}
+.module__details[open]>summary svg{transform:rotate(180deg)}
+
+/* ---------- About (single page) on phones ---------- */
+@media(max-width:700px){
+ /* Photos and platform illustrations full width, stacked. */
+ .platform{display:flex;flex-direction:column}
+ .platform__image{aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--c-line)}
+ .platform__image .media{inset:var(--s-3)}
+ .platform__body{padding:var(--s-4)}
+ .avl{grid-template-columns:minmax(0,1fr)}
+ .avl__photo .media-image{aspect-ratio:3/2}
+ /* Advisory roster: first rows, then 「顯示全部」. */
+ .advisory-table tr.is-collapsed{display:none}
+ .list-toggle{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s-3);padding:0 var(--s-4);border:1px solid var(--c-line);border-radius:var(--r-sm);background:var(--c-bg);color:var(--c-primary);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+}
+
+/* ---------- Breadcrumb on phones: drop the current page when it repeats a long h1 ---------- */
+@media(max-width:700px){
+ .breadcrumb li:nth-child(n+3):last-child{display:none}
+ .breadcrumb li:nth-last-child(2):not(:first-child)>svg{display:none}
+}
+
+/* Wider fallback fonts (e.g. DejaVu Sans) can push the English name to a third line on the
+   narrowest phones: keep that lockup tight so the header stays short. */
+@media (max-width:400px){
+ .site-header .center-brand--en .center-brand__english-primary{line-height:1.2}
+}

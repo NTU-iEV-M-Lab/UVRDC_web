@@ -70,7 +70,7 @@ function LatestNews(){
 
 function Missions(){
  const {t,data}=useSite();
- return <section className="section section--surface" aria-labelledby="home-missions-heading"><div className="container">
+ return <section className="section section--surface home-missions" aria-labelledby="home-missions-heading"><div className="container">
   <SectionHeading id="home-missions-heading" eyebrow="核心業務" title={t('跨院研究整合與技術應用')} description={t('以應用研究、教育訓練、產學合作及國際交流為核心，推動無人載具技術與人才發展。')}/>
   <div className="card-grid card-grid--4 card-grid--stretch">{data.missions.map((mission,index)=>{const Icon=missionIcons[index]||FlaskConical;return <Card key={mission.title} icon={<Icon size={24}/>} title={mission.title} to={missionLinks[index]}><p>{mission.text}</p></Card>;})}</div>
  </div></section>;

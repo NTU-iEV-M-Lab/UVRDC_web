@@ -50,31 +50,49 @@ test('首頁四種寬度及手機七入口、鍵盤焦點與目前頁',async({pa
  await page.setViewportSize({width:360,height:800});await page.goto(base);
  await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'跳至主要內容'})).toBeFocused();
  await page.keyboard.press('Enter');await expect(page.locator('main')).toBeFocused();
- const trigger=page.getByRole('button',{name:'開啟選單'});await trigger.focus();await page.keyboard.press('Enter');
- await expect(page.getByRole('dialog')).toBeVisible();
- const nav=page.getByRole('navigation',{name:'手機導覽'});await expect(nav.getByRole('link')).toHaveCount(7);
+ // 手機：頁首單列（品牌＋選單按鈕），選單是精簡單欄：六個入口與語言切換
+ await expect(page.getByRole('navigation',{name:'主要導覽'})).toBeHidden();
+ const trigger=page.getByRole('button',{name:'開啟選單'});await expect(trigger).toBeVisible();
+ expect(await page.locator('.site-header').evaluate(e=>e.getBoundingClientRect().height)).toBeLessThanOrEqual(72);
+ await trigger.click();
+ const nav=page.getByRole('navigation',{name:'手機導覽'});await expect(nav.getByRole('link')).toHaveCount(6);
+ const xs=await nav.getByRole('link').evaluateAll(links=>links.map(l=>Math.round(l.getBoundingClientRect().left)));expect(new Set(xs).size).toBe(1);
+ for(const link of await nav.getByRole('link').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+ await expect(page.getByRole('dialog').locator('.language-switch')).toBeVisible();
  await expect(nav).not.toContainText('研究與成果');await expect(nav).not.toContainText('國際交流');
- await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();await expect(trigger).toBeFocused();
+ // 再按一次按鈕、Esc、點選單外都會收起
+ await page.getByRole('button',{name:'關閉選單'}).click();await expect(nav).toBeHidden();
+ await trigger.click();await page.keyboard.press('Escape');await expect(nav).toBeHidden();
+ await trigger.click();await page.mouse.click(180,700);await expect(nav).toBeHidden();await expect(page).toHaveURL(new RegExp(base+'(#main)?$'));
  await trigger.click();await nav.getByRole('link',{name:'研究計畫'}).click();await expect(page).toHaveURL(new RegExp('/collaboration/projects/$'));
- await page.getByRole('button',{name:'開啟選單'}).click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('研究計畫');
- await page.keyboard.press('Escape');await page.goto(base+'international/');
- await page.getByRole('button',{name:'開啟選單'}).click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('最新消息');
+ await expect(nav).toBeHidden();
+ await trigger.click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('研究計畫');
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
+ await page.goto(base+'international/');await trigger.click();await expect(nav.locator('a[aria-current="page"]')).toHaveText('最新消息');
 });
 
-test('中等寬度保留水平主選單，頁首不溢出不換行',async({page})=>{
+test('平板與小筆電是上方橫列主選單：寬時單列，窄時為頁首第二列，不溢出',async({page})=>{
  const check=async(prefix:string,width:number,horizontal:boolean)=>{
   await page.setViewportSize({width,height:800});await page.goto(base+prefix);
-  const nav=page.locator('.desktop-nav');const trigger=page.locator('.menu-trigger');
+  const nav=page.locator('.desktop-nav');
+  await expect(nav).toBeVisible();await expect(page.locator('.menu-trigger')).toBeHidden();
   if(horizontal){
-   await expect(nav).toBeVisible();await expect(trigger).toBeHidden();await expect(page.locator('.header-contact')).toBeVisible();
-   await expect(nav.locator('.primary-nav-list>li')).toHaveCount(5);
+   await expect(nav).toBeVisible();await expect(page.locator('.header-contact')).toBeVisible();
+   await expect(nav.locator('.primary-nav-list>li:visible')).toHaveCount(5);
    // 每個項目單行、觸控高度至少44px
    // 主選單只有單層連結：沒有下拉子選單
    await expect(nav.locator('button,[aria-haspopup],[aria-expanded]')).toHaveCount(0);
-   for(const item of await nav.locator('.primary-nav-list>li>a').all()){
+   for(const item of await nav.locator('.primary-nav-list>li>a:visible').all()){
     const box=await item.boundingBox();expect(box!.height,`${prefix} ${width}`).toBeGreaterThanOrEqual(44);expect(box!.height).toBeLessThan(60);
    }
-  }else{await expect(nav).toBeHidden();await expect(trigger).toBeVisible();}
+  }else{
+   // 第二列：聯絡我們併入主選單，選單在品牌下方、不需左右捲動
+   await expect(page.locator('.header-contact')).toBeHidden();
+   await expect(nav.locator('.primary-nav-list>li:visible')).toHaveCount(6);
+   const below=await page.evaluate(()=>document.querySelector('.desktop-nav')!.getBoundingClientRect().top>=document.querySelector('.brand')!.getBoundingClientRect().bottom-1);expect(below,`${prefix} ${width}`).toBe(true);
+   expect(await nav.locator('ul').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+   for(const item of await nav.locator('.primary-nav-list>li>a').all())expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(40);
+  }
   const fit=await page.locator('.site-header__inner').evaluate(inner=>{
    const bounds=inner.getBoundingClientRect();
    const boxes=[...inner.querySelectorAll<HTMLElement>('.brand,.desktop-nav .primary-nav-list>li,.language-switch--header a,.header-contact')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
@@ -82,13 +100,13 @@ test('中等寬度保留水平主選單，頁首不溢出不換行',async({page}
    return {overlap,inside:boxes.every(b=>b.left>=bounds.left-1&&b.right<=bounds.right+1&&b.top>=0&&b.bottom<=(inner.parentElement as HTMLElement).getBoundingClientRect().bottom+1),height:(inner.parentElement as HTMLElement).getBoundingClientRect().height};
   });
   expect(fit.overlap,`${prefix} ${width} 重疊`).toBe(false);expect(fit.inside,`${prefix} ${width} 超出頁首`).toBe(true);
-  expect(fit.height).toBeLessThanOrEqual(80);
+  expect(fit.height).toBeLessThanOrEqual(horizontal?80:170);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${prefix} ${width}`).toBe(true);
  };
  for(const width of [860,900,1024,1180,1440])await check('',width,true);
- await check('',859,false);
+ for(const width of [601,768,859])await check('',width,false);
  for(const width of [1024,1180,1440])await check('en/',width,true);
- for(const width of [860,900,1023])await check('en/',width,false);
+ for(const width of [601,768,860,900,1023])await check('en/',width,false);
 });
 
 test('交流年份篩選、消息分類空結果重設與共用詳細網址',async({page})=>{
@@ -194,15 +212,24 @@ test('課程方向及聯絡信箱可讀可用',async({page})=>{
   await page.goto(base+language+'education/');
   await expect(page.locator('.training-tracks .card')).toHaveCount(2);
   await expect(page.locator('main')).not.toContainText(/依公告辦理|計畫書撰寫中|Subject to announcement/);
-  // 六個課程模組直接展開：不需點擊即可看到技術重點與實作項目
+  // 桌機六個課程模組直接展開：不需點擊即可看到技術重點與實作項目，也不顯示收合按鈕
   const modules=page.locator('#modules .module');await expect(modules).toHaveCount(6);
-  await expect(page.locator('#modules details,#modules summary')).toHaveCount(0);
+  await expect(page.locator('#modules summary').first()).toBeHidden();
   for(const module of await modules.all()){
    await expect(module.locator('.module__focus li')).toHaveCount(3);
    await expect(module.locator('.module__focus li').last()).toBeVisible();await expect(module.locator('.module__exercise p')).toBeVisible();
   }
   await expect(page.locator('#related .event-row')).toHaveCount(3);
  }
+ // 手機寬度：課程模組先顯示名稱與摘要，技術重點收合，點開後可見
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(base+'education/');
+ const first=page.locator('#modules .module').first();
+ await expect(first.locator('.module__intro')).toBeVisible();
+ await expect(first.locator('.module__focus')).toBeHidden();
+ await first.locator('summary').click();
+ await expect(first.locator('.module__focus li').last()).toBeVisible();
+ await page.setViewportSize({width:1280,height:800});
  await page.goto(base+'contact/');await expect(page.locator('main').getByRole('link',{name:'kangli@ntu.edu.tw'})).toHaveAttribute('href','mailto:kangli@ntu.edu.tw');
 });
 
@@ -276,6 +303,8 @@ test('研究計畫全部展開並由資料計算概覽，產學合作摘要連�
  for(const language of ['','en/']){
   await page.goto(base+language+'collaboration/projects/');
   await expect(page.locator('[data-project]')).toHaveCount(projects.length);
+  // 單一清單：不依團隊分段，也沒有頁內目錄
+  await expect(page.locator('.project-list')).toHaveCount(1);await expect(page.locator('.page-body h2')).toHaveCount(0);await expect(page.locator('.page-toc')).toHaveCount(0);
   await expect(page.locator('main details,main summary')).toHaveCount(0);
   await expect(page.locator('[data-project-stat="total"]')).toHaveText(String(projects.length));
   for(const status of ['ongoing','completed','historical']){
@@ -339,12 +368,16 @@ test('關於中心單頁：錨點列、舊子頁網址轉到錨點、頁首無�
   const member=page.locator('.advisory-current tbody tr').first();
   expect(await member.evaluate(e=>getComputedStyle(e).display)).toBe('block');
   for(const link of await anchors.locator('a').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await page.locator('.menu-trigger').click();
-  const mobile=page.getByRole('navigation',{name:language?'Mobile navigation':'手機導覽'});
-  await expect(mobile.getByRole('link')).toHaveCount(7);await expect(mobile.locator('button')).toHaveCount(0);
-  await expect(mobile.locator('a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/');
+  await page.getByRole('button',{name:language?'Open menu':'開啟選單'}).click();
+  const mainNav=page.getByRole('navigation',{name:language?'Mobile navigation':'手機導覽'});
+  await expect(mainNav.getByRole('link')).toHaveCount(6);await expect(mainNav.locator('button')).toHaveCount(0);
+  await expect(mainNav.locator('a[aria-current="page"]')).toHaveAttribute('href',base+language+'about/');
+  await page.keyboard.press('Escape');await expect(mainNav).toBeHidden();
+  // 手機諮詢委員先列 6 位，「顯示全部」後列出完整名單
+  const rows=page.locator('.advisory-current tbody tr');const total=await rows.count();
+  await expect(page.locator('.advisory-current tbody tr:visible')).toHaveCount(6);
+  await page.locator('#advisory-committee .list-toggle').click();await expect(page.locator('.advisory-current tbody tr:visible')).toHaveCount(total);
   expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
-  await mobile.locator('a[aria-current="page"]').click();await expect(page.getByRole('dialog')).toHaveCount(0);
  }
  // 沒有 JavaScript：舊網址直接呈現完整合併頁，錨點列是一般頁內連結
  const context=await browser.newContext({javaScriptEnabled:false});
@@ -486,10 +519,10 @@ test('二十一組中英頁面切換保留同頁，英文正文無漏譯',async(
  await expect(page.locator('.agenda-time')).toHaveText(['Topic 1','Topic 2','Topic 3','Topic 4']);
 });
 
-test('英文手機選單與無JS完整專文可閱讀',async({page,browser})=>{
+test('英文手機主選單與無JS完整專文可閱讀',async({page,browser})=>{
  await page.setViewportSize({width:360,height:900});await page.goto(base+'en/');
  await page.getByRole('button',{name:'Open menu'}).click();
- const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav.getByRole('link')).toHaveCount(7);
+ const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav.getByRole('link')).toHaveCount(6);
  await nav.getByRole('link',{name:'Education'}).click();await expect(page).toHaveURL(origin+base+'en/education/');
  const context=await browser.newContext({javaScriptEnabled:false});
  try{
@@ -512,4 +545,25 @@ test('GitHub根404回應英文未知路徑時安全接管',async({page,request})
  await page.goto(base+'en/unknown-language-page/');await expect(page.locator('html')).toHaveAttribute('lang','en');
  await expect(page.locator('main h1')).toHaveText('Page not found');expect(errors).toEqual([]);
  await page.getByRole('link',{name:'Back to home',exact:true}).click();await expect(page).toHaveURL(origin+base+'en/');
+});
+
+test('手機版：頁內目錄固定、活動精簡列、首頁卡片直排',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(base+'education/');
+ // 390px 字級：內文 16px、頁面標題約 26px
+ expect(await page.locator('.page-section p').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeCloseTo(16,0);
+ expect(await page.locator('main h1').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThan(24);
+ // 往下捲：單列頁首留著，頁內目錄緊貼在頁首下方
+ for(let i=0;i<10;i++){await page.mouse.wheel(0,300);await page.waitForTimeout(50);}
+ const toc=page.locator('.page-toc');await expect(toc).toBeVisible();
+ await expect(page.getByRole('button',{name:'開啟選單'})).toBeInViewport();
+ await expect.poll(async()=>{const header=await page.locator('.site-header').evaluate(e=>e.getBoundingClientRect().bottom);return Math.abs((await toc.boundingBox())!.y-header);}).toBeLessThanOrEqual(2);
+ await page.goto(base+'news/');
+ const row=page.locator('.event-row').first();
+ await expect(row.locator('.event-row__summary')).toBeHidden();
+ expect((await row.locator('.event-thumb').boundingBox())!.width).toBeLessThanOrEqual(100);
+ await page.goto(base);
+ const cards=page.locator('.home-missions .card');
+ const xs=await cards.evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().left)));expect(new Set(xs).size).toBe(1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
 });
