@@ -303,6 +303,8 @@ test('研究計畫全部展開並由資料計算概覽，產學合作摘要連�
  for(const language of ['','en/']){
   await page.goto(base+language+'collaboration/projects/');
   await expect(page.locator('[data-project]')).toHaveCount(projects.length);
+  // 單一清單：不依團隊分段，也沒有頁內目錄
+  await expect(page.locator('.project-list')).toHaveCount(1);await expect(page.locator('.page-body h2')).toHaveCount(0);await expect(page.locator('.page-toc')).toHaveCount(0);
   await expect(page.locator('main details,main summary')).toHaveCount(0);
   await expect(page.locator('[data-project-stat="total"]')).toHaveText(String(projects.length));
   for(const status of ['ongoing','completed','historical']){
